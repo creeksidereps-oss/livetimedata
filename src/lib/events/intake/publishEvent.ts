@@ -17,6 +17,7 @@ import { areEventsDuplicates } from "@/lib/events/dedup";
 import { resolveLocation, type LocationHints, type VerifiedLocation } from "@/lib/events/location/resolveLocation";
 import { distanceKm, isRealCoordinate, normalizeGeoText } from "@/lib/events/location/geoReference";
 import { canonicalUrl } from "@/lib/events/crawl/discover";
+import { formatTimeFromDate } from "@/lib/events/crawl/helpers";
 
 export type IntakeOrigin =
   | "crawler" | "rescrape" | "spider_daemon" | "discover_entity" | "admin_scraper" | "trigger" // automated
@@ -248,6 +249,19 @@ async function evaluateAndWrite(sub: EventSubmission): Promise<IntakeResult> {
   const pending: string[] = [];
   if (!loc.ok) pending.push("location_" + loc.reason);
   if (tp === "title_is_venue") pending.push(tp);
+
+  // If startTime is missing, check if sub.eventDate is an ISO string with a time component:
+  if (!startTime && typeof sub.eventDate === "string" && /[T ]\d{2}:\d{2}/.test(sub.eventDate)) {
+    const extracted = formatTimeFromDate(sub.eventDate, location?.timezone || null);
+    if (extracted) startTime = extracted;
+  }
+
+  // All-Day / Operating hours for cultural exhibitions, museums, galleries, and zoos:
+  const isCulturalExhibit = /\b(exhibition|exhibit|museum|art gallery|zoo|sculpture garden|botanical garden|trail walk|walking tour)\b/i.test(`${title} ${sub.category || ""} ${venue}`);
+  if (!startTime && isCulturalExhibit && kind === "event") {
+    startTime = "All Day";
+  }
+
   const sp = startTimeProblem(startTime);
   // Sale listings: start time is optional per owner rule (leave blank, no AI fabrication). Standard events require a confirmed time.
   if (sp && kind !== "sale") pending.push(sp);

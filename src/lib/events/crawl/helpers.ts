@@ -191,12 +191,27 @@ function to12h(h: number, m: number): string {
  *   - the time is 00:00 (publishers use it as a "no time" placeholder),
  *   - the time is given in UTC ("Z"), because the event's local time is then unknown.
  */
-export function formatTimeFromDate(isoStr?: string | null): string {
+export function formatTimeFromDate(isoStr?: string | null, targetTz?: string | null): string {
   if (!isoStr) return "";
   const s = String(isoStr).trim();
   const timeMatch = s.match(/[T ](\d{2}):(\d{2})(?::\d{2}(?:\.\d+)?)?\s*(Z|[+-]\d{2}:?\d{2})?$/i) || s.match(/[T ](\d{2}):(\d{2})/);
   if (!timeMatch) return "";
-  if (/Z$/i.test(s)) return "";
+
+  // If timestamp is UTC ("Z") and a target timezone is provided, format into local timezone
+  if (/Z$/i.test(s) && targetTz) {
+    try {
+      const d = new Date(s);
+      if (!isNaN(d.getTime())) {
+        return new Intl.DateTimeFormat("en-US", {
+          timeZone: targetTz,
+          hour: "numeric",
+          minute: "2-digit",
+          hour12: true,
+        }).format(d);
+      }
+    } catch { /* fallback to wall-clock */ }
+  }
+
   const h = parseInt(timeMatch[1], 10);
   const m = parseInt(timeMatch[2], 10);
   if (!Number.isFinite(h) || !Number.isFinite(m) || h > 23 || m > 59) return "";
