@@ -415,7 +415,7 @@ export function isValidCalendarSourceUrl(urlStr: string): boolean {
     const blockedKeywords = [
       "facebook.", "instagram.", "twitter.", "x.com", "linkedin.", "tiktok.", "youtube.", "pinterest.", "snapchat.",
       "reddit.", "threads.net", "seatgeek.", "ticketmaster.", "livenation.", "stubhub.", "vividseats.", "gotickets.", "axs.com",
-      "dice.fm", "etix.", "ticketweb.", "eventbrite.", "bandsintown.", "songkick.", "seated.", "windy.com",
+      "dice.fm", "etix.", "ticketweb.", "eventbrite.", "bandsintown.", "songkick.", "seated.", "purplepass.", "windy.com",
     ];
     if (blockedKeywords.some((bk) => host.includes(bk) || host === bk.replace(/\.$/, ""))) return false;
 

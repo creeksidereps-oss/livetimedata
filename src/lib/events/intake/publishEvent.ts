@@ -170,10 +170,10 @@ export async function publishEvent(sub: EventSubmission): Promise<IntakeResult> 
 
 async function evaluateAndWrite(sub: EventSubmission): Promise<IntakeResult> {
   const human = HUMAN_ORIGINS.has(sub.origin);
-  const title = String(sub.title || "").replace(/\s+/g, " ").trim();
-  const venue = String(sub.venue || "").replace(/\s+/g, " ").trim();
+  let title = String(sub.title || "").replace(/\s+/g, " ").trim();
+  let venue = String(sub.venue || "").replace(/\s+/g, " ").trim();
   let address = String(sub.venueAddress || "").replace(/\s+/g, " ").trim();
-  const details = String(sub.details || "").trim();
+  let details = String(sub.details || "").trim();
   const kind = sub.kind || detectKind(title, sub.category);
   let startTime = String(sub.startTime || "").trim();
   if (kind === "sale" && /\b(tbd|tba|to be (announced|determined))\b/i.test(startTime)) {
@@ -197,6 +197,48 @@ async function evaluateAndWrite(sub: EventSubmission): Promise<IntakeResult> {
     if (!human) return { outcome: "rejected", reasons: ["location_" + loc.reason], detail: loc.detail };
   }
   const location = loc.ok ? loc.location : undefined;
+
+  // Canonical venue normalization for institutional campuses:
+  // e.g. 500 W. Broad Street in Statesville, NC is Mitchell Community College
+  const fullAddrText = `${address} ${sub.location.address || ""}`;
+  const is500WBroad = /500\s+W(\.|est)?\s+Broad\s+St/i.test(fullAddrText);
+  const isStatesvilleMitchell = (is500WBroad && (/(statesville|28677)/i.test(`${fullAddrText} ${sub.location.city || ""}`) || location?.citySlug === "statesville")) ||
+    (/mitchellcc\.edu/i.test(sub.source || sub.sourceUrl || sub.officialInfoUrl || "") && /(statesville|500\s+w(\.|est)?\s+broad)/i.test(`${fullAddrText} ${venue} ${title}`));
+
+  if (isStatesvilleMitchell && !venue.toLowerCase().includes("mitchell community college")) {
+    if (!venue || /^(statesville\s+campus)$/i.test(venue)) {
+      venue = "Mitchell Community College - Statesville Campus";
+    } else {
+      venue = `Mitchell Community College - ${venue.replace(/^mitchell\s+cc\s*[-–—:]?\s*/i, "")}`;
+    }
+    if (!sub.hostingEntity) {
+      sub.hostingEntity = "Mitchell Community College";
+    }
+  }
+
+  // Statesville Woman's Club (SWC) - 515 West End Ave, Statesville, NC
+  const is515WestEnd = /515\s+West\s+End(\s+Ave)?/i.test(fullAddrText);
+  const isStatesvilleSWC = (is515WestEnd && (/(statesville|28677)/i.test(`${fullAddrText} ${sub.location.city || ""}`) || location?.citySlug === "statesville")) ||
+    (/statesvillewomansclub\.org/i.test(sub.source || sub.sourceUrl || sub.officialInfoUrl || "") || (/\bswc\b/i.test(venue) && /(statesville|28677)/i.test(`${fullAddrText} ${sub.location.city || ""}`)));
+
+  if (isStatesvilleSWC) {
+    if (!venue || /^(swc|swc\s+clubhouse|clubhouse)$/i.test(venue.trim())) {
+      venue = "Statesville Woman's Club";
+    } else if (!venue.toLowerCase().includes("statesville woman")) {
+      venue = `Statesville Woman's Club - ${venue.replace(/^swc\s*[-–—:]?\s*/i, "")}`;
+    }
+    if (!sub.hostingEntity) {
+      sub.hostingEntity = "Statesville Woman's Club";
+    }
+    if (/\bswc\b/i.test(title)) {
+      title = title.replace(/\bSWC\b/g, "Statesville Woman's Club");
+    }
+    if (details && !details.toLowerCase().includes("statesville woman")) {
+      details = `${details}\n\nLocation: Statesville Woman's Club (515 West End Ave, Statesville, NC).`;
+    } else if (!details) {
+      details = "Held at the Statesville Woman's Club (515 West End Ave, Statesville, NC).";
+    }
+  }
 
   // date must be today or later in the event's own timezone
   if (isoDate < isoDateInTz(new Date(), location?.timezone || null)) return { outcome: "rejected", reasons: ["date_in_past"], location };
@@ -254,22 +296,30 @@ async function evaluateAndWrite(sub: EventSubmission): Promise<IntakeResult> {
   if (location) {
     const { rows } = await pool.query(
       `SELECT id, title, venue, venue_address, start_time, event_date, details, category, source,
-              event_flyer_url, official_info_url, registration_url
+              event_flyer_url, official_info_url, registration_url, status
          FROM events WHERE city_slug = $1 AND event_date::date = $2::date LIMIT 200`,
       [location.citySlug, isoDate]
     );
     for (const cand of rows) {
       if (areEventsDuplicates(cand, { title, venue, venue_address: address, start_time: startTime || null, event_date: isoDate, details, category: sub.category || null, source: sub.source || null }).isDuplicate) {
-        // backfill only empty fields on the existing record
+        const newStartTime = (!startTimeProblem(startTime) && startTime) ? startTime : null;
+        const newAddress = (hasStreetAddress(address) && address) ? address : null;
+
+        // Auto-heal pending_review events when a duplicate crawl provides confirmed start_time and valid address
+        const shouldPromoteLive = cand.status === "pending_review" && (newStartTime || cand.start_time) && !startTimeProblem(newStartTime || cand.start_time);
+
         await pool.query(
           `UPDATE events SET
              event_flyer_url   = COALESCE(NULLIF(event_flyer_url,''), $2),
              official_info_url = COALESCE(NULLIF(official_info_url,''), $3),
              registration_url  = COALESCE(NULLIF(registration_url,''), $4),
              venue_address     = COALESCE(NULLIF(venue_address,''), $5),
+             start_time        = COALESCE(NULLIF(start_time,''), $6),
+             status            = CASE WHEN $7::boolean THEN 'live' ELSE status END,
+             rejection_reason  = CASE WHEN $7::boolean THEN NULL ELSE rejection_reason END,
              updated_at = NOW()
            WHERE id = $1`,
-          [cand.id, sub.eventFlyerUrl || null, cleanOfficialUrl, sub.registrationUrl || null, address || null]
+          [cand.id, sub.eventFlyerUrl || null, cleanOfficialUrl, sub.registrationUrl || null, newAddress, newStartTime, shouldPromoteLive]
         );
         return { outcome: "duplicate", id: cand.id, reasons: ["duplicate_of_" + cand.id], location };
       }

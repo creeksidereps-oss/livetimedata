@@ -164,6 +164,47 @@ function makeIso(date: Date) {
   return date.toISOString().slice(0, 10);
 }
 
+function formatVenueName(venue?: string | null, address?: string | null, cityName?: string | null): string {
+  const v = (venue || "").trim();
+  const a = (address || "").trim();
+  if (v.toUpperCase() === "SWC" || (/515\s+West\s+End/i.test(a) && /(statesville|28677)/i.test(`${a} ${cityName || ""}`))) {
+    return "Statesville Woman's Club";
+  }
+  if (/500\s+W(\.|est)?\s+Broad\s+St/i.test(a) && /(statesville|28677)/i.test(`${a} ${cityName || ""}`)) {
+    if (!v || /^(statesville\s+campus)$/i.test(v)) {
+      return "Mitchell Community College - Statesville Campus";
+    }
+    if (!v.toLowerCase().includes("mitchell community college")) {
+      return `Mitchell Community College - ${v}`;
+    }
+  }
+  return v;
+}
+
+function formatEventTitle(title?: string | null, venue?: string | null, address?: string | null): string {
+  let t = (title || "").trim();
+  const v = (venue || "").trim();
+  const a = (address || "").trim();
+  if (v === "Statesville Woman's Club" || v.toUpperCase() === "SWC" || /515\s+West\s+End/i.test(a)) {
+    if (/\bswc\b/i.test(t)) {
+      t = t.replace(/\bSWC\b/g, "Statesville Woman's Club");
+    }
+  }
+  return t;
+}
+
+function formatEventDetails(details?: string | null, venue?: string | null, address?: string | null): string {
+  let d = (details || "").trim();
+  const v = (venue || "").trim();
+  const a = (address || "").trim();
+  if (v === "Statesville Woman's Club" || v.toUpperCase() === "SWC" || /515\s+West\s+End/i.test(a)) {
+    if (!d.toLowerCase().includes("statesville woman")) {
+      d = d ? `${d}\n\nLocation: Statesville Woman's Club (515 West End Ave, Statesville, NC).` : "Held at the Statesville Woman's Club (515 West End Ave, Statesville, NC).";
+    }
+  }
+  return d;
+}
+
 function normalizeCategories(dbCategory: string, title?: string, venue?: string): CategoryKey[] {
   if (!dbCategory && !title && !venue) return ["Other"];
   const parts = dbCategory ? dbCategory.split(/[,;]+/).map(s => s.trim()) : [];
@@ -568,12 +609,12 @@ function buildTenDayBucketData(rawEvents: DBEventItem[]): DayBucket[] {
 
     const parsedItems: EventItem[] = filteredDbItems.map((e) => ({
       id: e.id,
-      title: e.title,
+      title: formatEventTitle(e.title, e.venue, e.venue_address),
       source: e.source,
       time: e.startTime,
-      venue: e.venue,
+      venue: formatVenueName(e.venue, e.venue_address, e.cityName),
       categories: normalizeCategories(e.category, e.title, e.venue),
-      details: e.details,
+      details: formatEventDetails(e.details, e.venue, e.venue_address),
       affiliateUrl: e.affiliateUrl,
       venue_address: e.venue_address,
       hosting_entity: e.hosting_entity,
@@ -1884,14 +1925,14 @@ export default function EventsBlock({ cityName, stateName: incomingStateName, sh
 
   const toModalEventItem = (event: any): EventItem => ({
     id: event.id,
-    title: event.title || "",
+    title: formatEventTitle(event.title, event.venue, event.venue_address) || "",
     source: event.source || "Database",
     time: event.time || event.startTime || (event as any).start_time || "Time TBA",
-    venue: event.venue || "Local Venue",
+    venue: formatVenueName(event.venue, event.venue_address, event.cityName) || "Local Venue",
     categories: Array.isArray(event.categories) && event.categories.length > 0 
       ? event.categories 
       : normalizeCategories(event.category || (event as any).category_name || "", event.title || "", event.venue || ""),
-    details: event.details || "",
+    details: formatEventDetails(event.details, event.venue, event.venue_address) || "",
     affiliateUrl: event.affiliateUrl || (event as any).affiliate_url,
     venue_address: event.venue_address,
     hosting_entity: event.hosting_entity,
@@ -2075,12 +2116,12 @@ export default function EventsBlock({ cityName, stateName: incomingStateName, sh
 
       const parsedItems: EventItem[] = filteredDbItems.map((e) => ({
         id: e.id,
-        title: e.title,
+        title: formatEventTitle(e.title, e.venue, e.venue_address),
         source: e.source,
         time: e.startTime,
-        venue: e.venue,
+        venue: formatVenueName(e.venue, e.venue_address, e.cityName),
         categories: normalizeCategories(e.category, e.title, e.venue),
-        details: e.details,
+        details: formatEventDetails(e.details, e.venue, e.venue_address),
         affiliateUrl: e.affiliateUrl,
         venue_address: e.venue_address,
         hosting_entity: e.hosting_entity,
@@ -2135,12 +2176,12 @@ export default function EventsBlock({ cityName, stateName: incomingStateName, sh
       })
       .map((e) => ({
         id: e.id,
-        title: e.title,
+        title: formatEventTitle(e.title, e.venue, e.venue_address),
         source: e.source,
         time: e.startTime,
-        venue: e.venue,
+        venue: formatVenueName(e.venue, e.venue_address, e.cityName),
         categories: normalizeCategories(e.category, e.title, e.venue),
-        details: e.details,
+        details: formatEventDetails(e.details, e.venue, e.venue_address),
         affiliateUrl: e.affiliateUrl,
         venue_address: e.venue_address,
         hosting_entity: e.hosting_entity,
@@ -3799,7 +3840,7 @@ export default function EventsBlock({ cityName, stateName: incomingStateName, sh
           if (!ev) {
             const rawEv = dbEvents.find(e => String(e.id) === String(openEventId));
             if (rawEv) {
-              ev = { id: rawEv.id, title: rawEv.title, source: rawEv.source, time: rawEv.startTime, venue: rawEv.venue, categories: normalizeCategories(rawEv.category, rawEv.title, rawEv.venue), details: rawEv.details, affiliateUrl: rawEv.affiliateUrl, venue_address: rawEv.venue_address, hosting_entity: rawEv.hosting_entity, contact_email: rawEv.contact_email, contact_phone: rawEv.contact_phone, official_info_url: rawEv.official_info_url, social_urls: rawEv.social_urls, registration_url: rawEv.registration_url, event_flyer_url: rawEv.event_flyer_url, eventDate: rawEv.eventDate, cityName: rawEv.cityName, stateName: rawEv.stateName, countryCode: rawEv.countryCode } as EventItem;
+              ev = { id: rawEv.id, title: formatEventTitle(rawEv.title, rawEv.venue, rawEv.venue_address), source: rawEv.source, time: rawEv.startTime, venue: formatVenueName(rawEv.venue, rawEv.venue_address, rawEv.cityName), categories: normalizeCategories(rawEv.category, rawEv.title, rawEv.venue), details: formatEventDetails(rawEv.details, rawEv.venue, rawEv.venue_address), affiliateUrl: rawEv.affiliateUrl, venue_address: rawEv.venue_address, hosting_entity: rawEv.hosting_entity, contact_email: rawEv.contact_email, contact_phone: rawEv.contact_phone, official_info_url: rawEv.official_info_url, social_urls: rawEv.social_urls, registration_url: rawEv.registration_url, event_flyer_url: rawEv.event_flyer_url, eventDate: rawEv.eventDate, cityName: rawEv.cityName, stateName: rawEv.stateName, countryCode: rawEv.countryCode } as EventItem;
             }
           }
           const eventFooterActions = ev ? (

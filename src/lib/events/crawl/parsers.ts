@@ -114,6 +114,16 @@ export function jsonLdLocation(location: any): {
     out.lat = toNum(geo.latitude);
     out.lon = toNum(geo.longitude);
   }
+  if (/500\s+W(\.|est)?\s+Broad\s+St/i.test(out.address || "") && /(statesville|28677)/i.test(out.address || "")) {
+    if (!out.venue || /^(statesville\s+campus)$/i.test(out.venue)) {
+      out.venue = "Mitchell Community College - Statesville Campus";
+    } else if (!out.venue.toLowerCase().includes("mitchell community college")) {
+      out.venue = `Mitchell Community College - ${out.venue}`;
+    }
+  }
+  if (out.venue.toUpperCase() === "SWC" || (/515\s+West\s+End/i.test(out.address || "") && /(statesville|28677)/i.test(out.address || ""))) {
+    out.venue = "Statesville Woman's Club";
+  }
   return out;
 }
 
@@ -145,8 +155,14 @@ export function parseJsonLdEvents($: CheerioAPI, pageUrl: string, emails?: Set<s
     const loc = jsonLdLocation(obj.location);
     if (loc.virtualOnly) return;
 
-    const title = cleanStr(obj.name);
-    const details = cleanHtmlEntitiesAndTags(obj.description || "");
+    let title = cleanStr(obj.name);
+    let details = cleanHtmlEntitiesAndTags(obj.description || "");
+    if (/statesvillewomansclub\.org/i.test(pageUrl) || loc.venue === "Statesville Woman's Club" || /515\s+West\s+End/i.test(loc.address || "")) {
+      if (/\bswc\b/i.test(title)) title = title.replace(/\bSWC\b/g, "Statesville Woman's Club");
+      if (!details.toLowerCase().includes("statesville woman")) {
+        details = details ? `${details}\n\nLocation: Statesville Woman's Club (515 West End Ave, Statesville, NC).` : "Held at the Statesville Woman's Club (515 West End Ave, Statesville, NC).";
+      }
+    }
     const eventDate = isoDateFromSource(String(obj.startDate));
     if (!eventDate) return;
 
