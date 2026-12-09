@@ -233,8 +233,8 @@ export default function RightRail({ cityName, stateName, countryName, lat, lon, 
     async function fetchRailCams() {
       try {
         const urlParams = new URLSearchParams(window.location.search);
-        const stateParam = urlParams.get("admin1") || "";
-        const countryParam = urlParams.get("country") || "";
+        const stateParam = urlParams.get("admin1") || stateName || "";
+        const countryParam = urlParams.get("country") || countryName || "";
         
         const res = await fetch('/api/webcams/fetch', {
           method: 'POST',
@@ -242,7 +242,7 @@ export default function RightRail({ cityName, stateName, countryName, lat, lon, 
           body: JSON.stringify({ cityName, stateName: stateParam, countryName: countryParam })
         });
         const data = await res.json();
-        if (data.ok && data.rightRailCams && data.rightRailCams.length > 0) {
+        if (data.ok && Array.isArray(data.rightRailCams)) {
           setRailCams(data.rightRailCams);
         }
 
@@ -265,7 +265,7 @@ export default function RightRail({ cityName, stateName, countryName, lat, lon, 
     return () => {
       if (timer) clearTimeout(timer);
     };
-  }, [cityName]);
+  }, [cityName, stateName, countryName]);
 
   useEffect(() => {
     if (stateName) setCurrentState(stateName);

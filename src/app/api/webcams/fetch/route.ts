@@ -1,7 +1,76 @@
 import { NextResponse } from "next/server";
 import { sql } from "@vercel/postgres";
+import { normalizeAdminRegion } from "@/lib/geoIdentity";
 
 export const runtime = "edge";
+
+async function fetchExactCityCams(
+  cityName: string,
+  stateFull: string,
+  stateCode: string,
+  countryName: string,
+  limit?: number
+): Promise<any[]> {
+  if (!cityName) return [];
+
+  const { rows } = await sql`
+    SELECT * FROM webcams
+    WHERE (
+      city_name ILIKE ${cityName}
+      OR TRANSLATE(LOWER(city_name), 'áéíóúüñàèìòùâêîôûãõç', 'aeiouunaeiouaeiouaoc')
+         = TRANSLATE(LOWER(${cityName}), 'áéíóúüñàèìòùâêîôûãõç', 'aeiouunaeiouaeiouaoc')
+    )
+      AND status IN ('live', 'approved')
+    ORDER BY display_order DESC, view_count DESC
+    LIMIT 60
+  `;
+
+  const reqFull = stateFull.toLowerCase();
+  const reqCode = stateCode.toLowerCase();
+  const reqCountry = (countryName || "").trim().toLowerCase();
+
+  const filtered = rows.filter((row: any) => {
+    const rowStateRaw = String(row.state_name || "").trim();
+    const rowCountryRaw = String(row.country || "").trim();
+    const rowStateLower = rowStateRaw.toLowerCase();
+    const rowCountryLower = rowCountryRaw.toLowerCase();
+
+    // If the request specifies a state/province, never match rows from a DIFFERENT state.
+    if (reqFull) {
+      if (rowStateLower) {
+        const rowNorm = normalizeAdminRegion(rowStateRaw, rowCountryRaw || countryName);
+        const rFull = (rowNorm.fullName || rowStateRaw).toLowerCase();
+        const rCode = (rowNorm.code || "").toLowerCase();
+
+        const stateMatches =
+          rowStateLower === reqFull ||
+          (reqCode && rowStateLower === reqCode) ||
+          rFull === reqFull ||
+          (reqCode && rCode && rCode === reqCode) ||
+          (reqCode && rFull === reqCode) ||
+          (rCode && rCode === reqFull);
+
+        if (!stateMatches) {
+          // Allow rows where legacy ingestion put the country name into state_name (e.g. 'United Kingdom')
+          if (!(reqCountry && rowStateLower === reqCountry)) {
+            return false;
+          }
+        }
+      } else if (reqCountry && rowCountryLower && rowCountryLower !== reqCountry) {
+        return false;
+      }
+      return true;
+    }
+
+    // No state specified: check country if both are present
+    if (reqCountry && rowCountryLower && rowCountryLower !== reqCountry) {
+      return false;
+    }
+    return true;
+  });
+
+  return limit ? filtered.slice(0, limit) : filtered;
+}
 
 export async function POST(req: Request) {
   try {
@@ -10,67 +79,38 @@ export async function POST(req: Request) {
     // The Concentric Circle Fetching Logic
     
     const isKingsMountain = cityName ? cityName.toLowerCase().trim() === 'kings mountain' : false;
+    const normRegion = stateName ? normalizeAdminRegion(stateName, countryName) : { fullName: "", code: "" };
+    const stateFull = normRegion.fullName || String(stateName || "").trim();
+    const stateCode = normRegion.code || "";
 
     // Priority 1: Exact City Matches FIRST, then State/Region Matches for Row 1
     let exactCityMatches: any[] = [];
     let regional: any[] = [];
     if (cityName) {
-      // First, get exact city matches. Ensure we don't grab identical city names from other states/countries!
-      if (countryName && stateName) {
-        const { rows: strictRows } = await sql`
-          SELECT * FROM webcams 
-          WHERE city_name ILIKE ${cityName} 
-          AND (
-            state_name ILIKE ${stateName} 
-            OR country ILIKE ${countryName}
-            OR state_name ILIKE ${countryName}
-            OR state_name IS NULL OR state_name = ''
-          )
-          AND status IN ('live', 'approved')
-          ORDER BY display_order DESC, view_count DESC LIMIT 12
-        `;
-        exactCityMatches = strictRows;
-      } else if (stateName) {
-        const { rows: strictRows } = await sql`
-          SELECT * FROM webcams 
-          WHERE city_name ILIKE ${cityName} 
-          AND (state_name ILIKE ${stateName} OR state_name IS NULL OR state_name = '')
-          AND status IN ('live', 'approved')
-          ORDER BY display_order DESC, view_count DESC LIMIT 12
-        `;
-        exactCityMatches = strictRows;
-      } else {
-        const { rows: cityRows } = await sql`
-          SELECT * FROM webcams 
-          WHERE city_name ILIKE ${cityName} AND status IN ('live', 'approved')
-          ORDER BY display_order DESC, view_count DESC LIMIT 12
-        `;
-        exactCityMatches = cityRows;
-      }
-
-      // Safe fallback if strict combination produced 0 results
-      if (exactCityMatches.length === 0) {
-        const { rows: fallbackCity } = await sql`
-          SELECT * FROM webcams 
-          WHERE city_name ILIKE ${cityName} AND status IN ('live', 'approved')
-          ORDER BY display_order DESC, view_count DESC LIMIT 12
-        `;
-        exactCityMatches = fallbackCity;
-      }
+      exactCityMatches = await fetchExactCityCams(cityName, stateFull, stateCode, countryName || "", 12);
       regional = [...exactCityMatches];
     }
     
-    // Then fill the remaining with state matches if needed (disabled for Kings Mountain to remove default videos)
-    if (!isKingsMountain && stateName && regional.length < 24) {
+    // Then fill the remaining with state matches ONLY if the city has no exact matches
+    if (!isKingsMountain && exactCityMatches.length === 0 && stateFull && regional.length < 24) {
       const needed = 24 - regional.length;
-      const { rows: stateRows } = await sql`
-        SELECT * FROM webcams 
-        WHERE (state_name ILIKE ${stateName} OR state_name ILIKE ${countryName || ''})
-        AND state_name IS NOT NULL AND state_name != ''
-        AND city_name NOT ILIKE ${cityName}
-        AND status IN ('live', 'approved')
-        ORDER BY display_order DESC, view_count DESC LIMIT ${needed}
-      `;
+      const { rows: stateRows } = stateCode
+        ? await sql`
+            SELECT * FROM webcams 
+            WHERE (state_name ILIKE ${stateFull} OR state_name ILIKE ${stateCode})
+            AND state_name IS NOT NULL AND state_name != ''
+            AND city_name NOT ILIKE ${cityName}
+            AND status IN ('live', 'approved')
+            ORDER BY display_order DESC, view_count DESC LIMIT ${needed}
+          `
+        : await sql`
+            SELECT * FROM webcams 
+            WHERE (state_name ILIKE ${stateFull} OR state_name ILIKE ${countryName || ''})
+            AND state_name IS NOT NULL AND state_name != ''
+            AND city_name NOT ILIKE ${cityName}
+            AND status IN ('live', 'approved')
+            ORDER BY display_order DESC, view_count DESC LIMIT ${needed}
+          `;
       regional = [...regional, ...stateRows];
     }
 
@@ -162,51 +202,10 @@ export async function POST(req: Request) {
     const featuredTour = tourRows.length > 0 ? tourRows[0] : null;
 
     // Right Rail Cams (wildlife-cam, weather-cam, etc.)
-    // We fetch all live webcams for the city, so RightRail.tsx can perform exact matches first,
-    // and then use the remaining ones as fallbacks for empty slots.
+    // Fetch exact city webcams first (respecting state/country boundaries so same-name cities in other states never leak).
     let rightRailCams: any[] = [];
     if (cityName) {
-      if (countryName && stateName) {
-        const { rows } = await sql`
-          SELECT * FROM webcams 
-          WHERE city_name ILIKE ${cityName} 
-          AND (
-            state_name ILIKE ${stateName} 
-            OR country ILIKE ${countryName}
-            OR state_name ILIKE ${countryName}
-            OR state_name IS NULL OR state_name = ''
-          )
-          AND status IN ('live', 'approved')
-          ORDER BY display_order DESC, view_count DESC
-        `;
-        rightRailCams = rows;
-      } else if (stateName) {
-        const { rows } = await sql`
-          SELECT * FROM webcams 
-          WHERE city_name ILIKE ${cityName} 
-          AND (state_name ILIKE ${stateName} OR state_name IS NULL OR state_name = '')
-          AND status IN ('live', 'approved')
-          ORDER BY display_order DESC, view_count DESC
-        `;
-        rightRailCams = rows;
-      } else {
-        const { rows } = await sql`
-          SELECT * FROM webcams 
-          WHERE city_name ILIKE ${cityName} AND status IN ('live', 'approved')
-          ORDER BY display_order DESC, view_count DESC
-        `;
-        rightRailCams = rows;
-      }
-
-      // Safe fallback: if city has webcams in database, never let state mismatch hide them!
-      if (rightRailCams.length === 0) {
-        const { rows: exactCity } = await sql`
-          SELECT * FROM webcams 
-          WHERE city_name ILIKE ${cityName} AND status IN ('live', 'approved')
-          ORDER BY display_order DESC, view_count DESC
-        `;
-        rightRailCams = exactCity;
-      }
+      rightRailCams = await fetchExactCityCams(cityName, stateFull, stateCode, countryName || "");
     }
 
     // Smart Lazy Loading Scraper:
@@ -236,14 +235,10 @@ export async function POST(req: Request) {
           const scrapeRes = await fetch(scraperUrl.toString(), {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ cityName, stateName })
+            body: JSON.stringify({ cityName, stateName: stateFull || stateName })
           });
           if (scrapeRes.ok) {
-            const { rows: newlyScraped } = await sql`
-              SELECT * FROM webcams 
-              WHERE city_name ILIKE ${cityName} AND status IN ('live', 'approved')
-              ORDER BY display_order DESC, view_count DESC
-            `;
+            const newlyScraped = await fetchExactCityCams(cityName, stateFull, stateCode, countryName || "");
             if (newlyScraped.length > 0) {
               rightRailCams = newlyScraped;
               if (local.length === 0) local = newlyScraped.slice(0, 12);
@@ -255,14 +250,25 @@ export async function POST(req: Request) {
       }
     }
 
-    // If city STILL has no webcams, fallback to state/region or country to prevent empty boxes (SEO requirement)
-    if (!isKingsMountain && rightRailCams.length === 0 && (stateName || countryName)) {
-      if (stateName) {
-        const { rows: stateFallbacks } = await sql`
-          SELECT * FROM webcams 
-          WHERE (state_name ILIKE ${stateName} OR state_name ILIKE ${countryName || ''}) AND status IN ('live', 'approved')
-          ORDER BY display_order DESC, view_count DESC
-        `;
+    // Fallback to state/region or country ONLY when the city has zero webcams of its own.
+    // As soon as 1+ webcams exist for this city, the fallback is automatically disabled.
+    if (!isKingsMountain && rightRailCams.length === 0 && (stateFull || countryName)) {
+      if (stateFull) {
+        const { rows: stateFallbacks } = stateCode
+          ? await sql`
+              SELECT * FROM webcams 
+              WHERE (state_name ILIKE ${stateFull} OR state_name ILIKE ${stateCode})
+                AND status IN ('live', 'approved')
+              ORDER BY display_order DESC, view_count DESC
+              LIMIT 24
+            `
+          : await sql`
+              SELECT * FROM webcams 
+              WHERE (state_name ILIKE ${stateFull} OR state_name ILIKE ${countryName || ''})
+                AND status IN ('live', 'approved')
+              ORDER BY display_order DESC, view_count DESC
+              LIMIT 24
+            `;
         rightRailCams = stateFallbacks;
       }
       if (rightRailCams.length === 0 && countryName) {
@@ -270,6 +276,7 @@ export async function POST(req: Request) {
           SELECT * FROM webcams 
           WHERE country ILIKE ${countryName} AND status IN ('live', 'approved')
           ORDER BY display_order DESC, view_count DESC
+          LIMIT 24
         `;
         rightRailCams = countryFallbacks;
       }
