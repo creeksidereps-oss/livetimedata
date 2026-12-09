@@ -63,6 +63,8 @@ export function isListingShaped(url: string): boolean {
   return false;
 }
 
+const FACET_FILTER_RE = /(?:^|[&?])(f|facet|facets|filter|filters)(?:\[|%5b)\d*(?:\]|%5d)=/i;
+
 /** Same-site listing pages linked from this page (candidate hub spiders). */
 export function findHubLinks($: CheerioAPI, pageUrl: string, eventUrls: Set<string>): string[] {
   const self = canonicalUrl(pageUrl);
@@ -72,6 +74,7 @@ export function findHubLinks($: CheerioAPI, pageUrl: string, eventUrls: Set<stri
     if (/^(mailto:|tel:|javascript:|#)/i.test(href)) return;
     const c = canonicalUrl(href, pageUrl);
     if (!c || c === self || eventUrls.has(c)) return;
+    if (FACET_FILTER_RE.test(c)) return;
     if (!isSameSite(c, pageUrl) || !isValidCalendarSourceUrl(c) || !isListingShaped(c)) return;
     // A link with page or date settings is the same calendar's next/previous page, never a new source.
     if (pagingInfo(c).paged) return;
@@ -82,7 +85,7 @@ export function findHubLinks($: CheerioAPI, pageUrl: string, eventUrls: Set<stri
 
 // Query keys that page through one listing, and keys that pick a date / month of one calendar.
 const PAGE_KEYS = /^(page|pg|paged|ao_pg|p|pagenum|page_num|pagenumber|tribe_paged|sf_paged|_page|offset|skip|start_index|startindex)$/i;
-const DATE_KEYS = /^(month|mon|m|year|yr|y|date|day|d|week|wk|start|start_date|startdate|end|end_date|enddate|from|to|ym|yearmonth|cal_month|cal_year|calmonth|calyear|ao_month|ao_year|event_month|event_year|eventmonth|eventyear|cal_m|cal_y|em|ey|tribe-bar-date|eventdate|eventdisplay|view_date|viewdate|selected_date|mode|datefrom|dateto|date_from|date_to|startdt|enddt)$/i;
+const DATE_KEYS = /^(month|mon|m|year|yr|y|date|day|d|week|wk|start|start_date|startdate|end|end_date|enddate|from|to|ym|yearmonth|cal|calendar|calender|cal_month|cal_year|calmonth|calyear|ao_month|ao_year|event_month|event_year|eventmonth|eventyear|cal_m|cal_y|em|ey|tribe-bar-date|eventdate|eventdisplay|view_date|viewdate|selected_date|mode|datefrom|dateto|date_from|date_to|startdt|enddt)$/i;
 
 /**
  * Page / date settings carried by a URL (query keys or /page/N/ path).
@@ -96,7 +99,17 @@ export function pagingInfo(url: string): { paged: boolean; past: boolean; dated?
   let year: number | undefined, month: number | undefined, day: number | undefined;
   for (const [k, v] of u.searchParams.entries()) {
     if (PAGE_KEYS.test(k)) paged = true;
-    if (!DATE_KEYS.test(k)) continue;
+    const isoLike = v.match(/^(\d{4})-(\d{1,2})(?:-(\d{1,2}))?$/);
+    if (!DATE_KEYS.test(k)) {
+      // Catch any unrecognised date-picker query param (e.g. ?calender=2215-04 or ?datum=1836-06)
+      if (isoLike && +isoLike[2] >= 1 && +isoLike[2] <= 12) {
+        paged = true;
+        year = +isoLike[1];
+        month = +isoLike[2];
+        day = isoLike[3] ? +isoLike[3] : undefined;
+      }
+      continue;
+    }
     paged = true;
     const full = v.match(/^(\d{4})-(\d{1,2})(?:-(\d{1,2}))?/);
     if (full) { year = +full[1]; month = +full[2]; day = full[3] ? +full[3] : undefined; continue; }
@@ -145,7 +158,7 @@ export function findPaginationLinks($: CheerioAPI, pageUrl: string): string[] {
   const add = (href?: string, requireSameCalendar = false) => {
     if (!href) return;
     const c = canonicalUrl(href, pageUrl);
-    if (!c || c === self || !isSameSite(c, pageUrl)) return;
+    if (!c || c === self || !isSameSite(c, pageUrl) || FACET_FILTER_RE.test(c)) return;
     const info = pagingInfo(c);
     if (info.past) return;
     if (requireSameCalendar && (!info.paged || stripPaging(c) !== base)) return;

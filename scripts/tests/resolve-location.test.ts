@@ -32,6 +32,9 @@ const cases: [string, LocationHints, Expect][] = [
   ["Region name alone is not a city", { address: "North Carolina" }, { ok: false, reason: "no_location_info" }],
   ["Saipan, MP (2-letter ISO code is a country, not a city)", { address: "Paseo de Marianas, Garapan, Saipan, MP" }, { ok: true, cc: "MP" }],
   ["Rincón, PR -> never Costa Rica (2 Rincóns in PR -> must not guess)", { city: "Rincón", region: "PR" }, { ok: false, reason: "ambiguous" }],
+  ["Saint Louis, MO (St./Saint prefix variant)", { city: "Saint Louis", region: "MO", address: "12580 Rott Road, Saint Louis, MO 63127" }, { ok: true, cc: "US", name: /st\.?\s*louis/i, admin1: /missouri/i }],
+  ["Bethlehem, PA 18018 (postal disambiguates 2 PA Bethlehems)", { city: "Bethlehem", region: "PA", country: "United States", address: "73 West Church St, Bethlehem, PA 18018, United States" }, { ok: true, cc: "US", name: /bethlehem/i, admin1: /pennsylvania/i }],
+  ["Roswell, 30075, US (postal disambiguates GA vs NM)", { city: "Roswell", country: "United States", address: "814 Mimosa Blvd, Roswell, 30075, United States" }, { ok: true, cc: "US", name: /roswell/i, admin1: /georgia/i }],
 ];
 
 const rules: [string, unknown, unknown][] = [

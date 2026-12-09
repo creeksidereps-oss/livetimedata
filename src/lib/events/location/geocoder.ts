@@ -19,7 +19,17 @@ export interface GeoCandidate {
   provider: "openmeteo" | "geonames";
 }
 
+export interface PostalMatch {
+  postalCode: string;
+  placeName: string;
+  admin1: string | null;
+  countryCode: string;
+  lat: number;
+  lon: number;
+}
+
 const memory = new Map<string, GeoCandidate[]>();
+const postalMemory = new Map<string, PostalMatch[]>();
 const CACHE_DAYS = 90;
 
 async function readCache(key: string): Promise<GeoCandidate[] | null> {
@@ -165,4 +175,52 @@ export async function geocodeCityName(name: string, countryCode?: string | null)
   // Primary answered "no such place" (and backup agreed or is unavailable): cache the empty answer.
   await writeCache(key, []);
   return [];
+}
+
+/**
+ * Look up coordinates/region for an explicit postal code stated by the source page (GeoNames, cached 90d).
+ * Used ONLY to disambiguate between already-matched city candidates (never to invent a city).
+ */
+export async function lookupPostalCode(postalCode: string, countryCode?: string | null): Promise<PostalMatch[] | null> {
+  const clean = postalCode.trim().replace(/\s+/g, " ");
+  if (clean.length < 3 || clean.length > 16) return [];
+  const cc = (countryCode || "").trim().toUpperCase();
+  const key = `pc1|${clean.toLowerCase()}|${cc}`;
+  if (postalMemory.has(key)) return postalMemory.get(key)!;
+  try {
+    const { rows } = await pool.query(
+      `SELECT result FROM geo_lookup_cache WHERE query_key = $1 AND created_at > NOW() - ($2 || ' days')::interval`,
+      [key, String(CACHE_DAYS)]
+    );
+    if (rows[0] && Array.isArray(rows[0].result)) {
+      postalMemory.set(key, rows[0].result);
+      return rows[0].result;
+    }
+  } catch { /* cache miss */ }
+
+  const username = process.env.GEONAMES_USERNAME;
+  if (!username) return null;
+  let url = `https://secure.geonames.org/postalCodeSearchJSON?postalcode=${encodeURIComponent(clean)}&maxRows=10&username=${encodeURIComponent(username)}`;
+  if (cc) url += `&country=${encodeURIComponent(cc)}`;
+  const data = await fetchJson(url);
+  if (!data || !Array.isArray(data.postalCodes)) return null;
+  const out: PostalMatch[] = data.postalCodes
+    .filter((r: any) => r.countryCode && Number.isFinite(Number(r.lat)) && Number.isFinite(Number(r.lng)))
+    .map((r: any) => ({
+      postalCode: String(r.postalCode || clean),
+      placeName: String(r.placeName || ""),
+      admin1: r.adminName1 ? String(r.adminName1) : null,
+      countryCode: String(r.countryCode).toUpperCase(),
+      lat: Number(r.lat),
+      lon: Number(r.lng),
+    }));
+  postalMemory.set(key, out);
+  try {
+    await pool.query(
+      `INSERT INTO geo_lookup_cache (query_key, result, created_at) VALUES ($1, $2, NOW())
+       ON CONFLICT (query_key) DO UPDATE SET result = EXCLUDED.result, created_at = NOW()`,
+      [key, JSON.stringify(out)]
+    );
+  } catch { /* non-fatal */ }
+  return out;
 }

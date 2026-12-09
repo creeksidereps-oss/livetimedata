@@ -12,8 +12,8 @@
 import type { CheerioAPI } from "cheerio";
 import type { ExtractedEvent, ExtractionStrategy } from "./types";
 import {
-  addEmail, categorizeEvent, cleanHtmlEntitiesAndTags, isTicketBrokerUrl, isValidCalendarSourceUrl, cleanStr, collectEmails, formatTimeFromDate, isAdultContent,
-  isClearlyPast, isGenericCalendarHeader, isNonEventTitle, isOnlineOrVirtualEvent, isoDateFromSource, joinAddress,
+  addEmail, categorizeEvent, cleanHtmlEntitiesAndTags, hasAnyLocation, isTicketBrokerUrl, isValidCalendarSourceUrl, cleanStr, collectEmails, formatTimeFromDate, isAdultContent,
+  isClearlyPast, isGenericCalendarHeader, isInternalTeamActivity, isNonEventTitle, isOnlineOrVirtualEvent, isoDateFromSource, joinAddress,
   parseHumanDateString, parseStartTime, toNum,
 } from "./helpers";
 
@@ -30,7 +30,7 @@ function absUrl(u: unknown, base: string): string | undefined {
 function acceptable(ev: Pick<ExtractedEvent, "title" | "details" | "venue" | "eventDate" | "officialInfoUrl">): boolean {
   if (!ev.title || ev.title.length < 3 || ev.title.length > 250) return false;
   if (!ev.eventDate || isClearlyPast(ev.eventDate)) return false; // current & future only
-  if (isNonEventTitle(ev.title)) return false;
+  if (isNonEventTitle(ev.title) || isInternalTeamActivity(ev.title)) return false;
   if (isOnlineOrVirtualEvent(ev.title, ev.details, ev.venue, ev.officialInfoUrl)) return false;
   if (isAdultContent(`${ev.title} ${ev.details} ${ev.officialInfoUrl || ""}`)) return false;
   return true;
@@ -127,6 +127,37 @@ export function jsonLdLocation(location: any): {
   return out;
 }
 
+/**
+ * Extract street address and/or coordinates from an event detail page's own "Open in Google Maps" link.
+ * Only used on single-event pages whose JSON-LD lacked a real location (e.g. Craft CMS / SEOmatic echoing
+ * the event title into location.address). Never fabricates or reads site-wide header/footer org addresses.
+ */
+function extractGoogleMapsLocation($: CheerioAPI): { address?: string; lat?: number; lon?: number } {
+  let address: string | undefined;
+  let lat: number | undefined;
+  let lon: number | undefined;
+  $('a[href*="maps.google."], a[href*="google.com/maps"]').each((_, el) => {
+    const href = $(el).attr("href") || "";
+    let u: URL;
+    try { u = new URL(href); } catch { return; }
+    const rawQ = u.searchParams.get("q") || u.searchParams.get("query") || u.searchParams.get("destination") || u.searchParams.get("daddr") || "";
+    const decoded = rawQ.replace(/\r?\n+/g, ", ").replace(/\s+/g, " ").replace(/,\s*,+/g, ",").replace(/^,\s*|,\s*$/g, "").trim();
+    if (!decoded) return;
+    const coordMatch = decoded.match(/^(-?\d{1,2}\.\d{3,})\s*,\s*(-?\d{1,3}\.\d{3,})$/);
+    if (coordMatch) {
+      const a = Number(coordMatch[1]), b = Number(coordMatch[2]);
+      if (Number.isFinite(a) && Number.isFinite(b) && Math.abs(a) <= 90 && Math.abs(b) <= 180 && !(a === 0 && b === 0)) {
+        if (lat === undefined) { lat = a; lon = b; }
+      }
+      return;
+    }
+    if (!address && decoded.length >= 10 && decoded.length <= 200 && /\d/.test(decoded) && decoded.includes(",") && !/^https?:/i.test(decoded)) {
+      address = decoded;
+    }
+  });
+  return { address, lat, lon };
+}
+
 export function parseJsonLdEvents($: CheerioAPI, pageUrl: string, emails?: Set<string>): ExtractedEvent[] {
   const found: ExtractedEvent[] = [];
 
@@ -145,8 +176,30 @@ export function parseJsonLdEvents($: CheerioAPI, pageUrl: string, emails?: Set<s
       if (obj.location && typeof obj.location === "object") addEmail(obj.location.email, emails);
     }
 
-    if (obj.subEvent) (Array.isArray(obj.subEvent) ? obj.subEvent : [obj.subEvent]).forEach(processObj);
-    if (Array.isArray(obj.subEvents)) obj.subEvents.forEach(processObj);
+    const rawSubs = [
+      ...(obj.subEvent ? (Array.isArray(obj.subEvent) ? obj.subEvent : [obj.subEvent]) : []),
+      ...(Array.isArray(obj.subEvents) ? obj.subEvents : []),
+    ];
+    if (rawSubs.length > 0) {
+      const before = found.length;
+      for (const sub of rawSubs) {
+        if (sub && typeof sub === "object") {
+          processObj({
+            "@type": obj["@type"],
+            location: obj.location,
+            description: obj.description,
+            image: obj.image,
+            organizer: obj.organizer,
+            offers: obj.offers,
+            eventAttendanceMode: obj.eventAttendanceMode,
+            ...sub,
+          });
+        }
+      }
+      // If the parent event expanded into concrete scheduled subEvent performances,
+      // skip emitting the redundant multi-day container wrapper.
+      if (found.length > before) return;
+    }
 
     if (!isEventType(obj["@type"]) || !obj.name || !obj.startDate) return;
     if (String(obj.eventAttendanceMode || "").includes("OnlineEventAttendanceMode")) return;
@@ -156,6 +209,14 @@ export function parseJsonLdEvents($: CheerioAPI, pageUrl: string, emails?: Set<s
     if (loc.virtualOnly) return;
 
     let title = cleanStr(obj.name);
+    // Guard against CMS JSON-LD bugs (e.g. Craft/SEOmatic) that echo the event title into location.address / location.name
+    const titleLower = title.toLowerCase();
+    if (loc.address && loc.address.toLowerCase() === titleLower && !/\d/.test(loc.address) && !loc.address.includes(",")) {
+      loc.address = undefined;
+    }
+    if (loc.venue && loc.venue.toLowerCase() === titleLower && !loc.address && !loc.city) {
+      loc.venue = "";
+    }
     let details = cleanHtmlEntitiesAndTags(obj.description || "");
     if (/statesvillewomansclub\.org/i.test(pageUrl) || loc.venue === "Statesville Woman's Club" || /515\s+West\s+End/i.test(loc.address || "")) {
       if (/\bswc\b/i.test(title)) title = title.replace(/\bSWC\b/g, "Statesville Woman's Club");
@@ -186,7 +247,8 @@ export function parseJsonLdEvents($: CheerioAPI, pageUrl: string, emails?: Set<s
 
     const offers = Array.isArray(obj.offers) ? obj.offers[0] : obj.offers;
     const types = Array.isArray(obj["@type"]) ? obj["@type"] : [obj["@type"]];
-    const isMusicEvent = types.some((t: any) => /MusicEvent/i.test(String(t || ""))) || Boolean(performerName);
+    const isNonMusicTypedEvent = types.some((t: any) => /TheaterEvent|ComedyEvent|DanceEvent|SportsEvent|ChildrensEvent|EducationEvent|ExhibitionEvent|LiteraryEvent|FoodEvent|VisualArtsEvent/i.test(String(t || "")));
+    const isMusicEvent = types.some((t: any) => /MusicEvent/i.test(String(t || ""))) || (Boolean(performerName) && !isNonMusicTypedEvent);
     const isMusicVenue = /fillmore|houseofblues|wiltern|depotslc|historytoronto|musichall|themasquerade|first-avenue|bowerypresents/i.test(pageUrl) ||
       /fillmore|house of blues|the wiltern|the depot|history toronto|music hall|concert hall|amphitheat/i.test(loc.venue);
     const ev = make({
@@ -224,6 +286,16 @@ export function parseJsonLdEvents($: CheerioAPI, pageUrl: string, emails?: Set<s
       /* malformed JSON-LD block: skip */
     }
   });
+  // Single-event detail page fallback: if JSON-LD had no usable location (or had a title-echo address cleared),
+  // read the event's own Google Maps link published on that page.
+  if (found.length === 1 && !hasAnyLocation(found[0])) {
+    const mapLoc = extractGoogleMapsLocation($);
+    if (mapLoc.address) found[0].address = mapLoc.address;
+    if (mapLoc.lat !== undefined && mapLoc.lon !== undefined) {
+      found[0].lat = mapLoc.lat;
+      found[0].lon = mapLoc.lon;
+    }
+  }
   return found;
 }
 
@@ -758,4 +830,108 @@ export function parseCalendarLinks($: CheerioAPI, pageUrl: string): ExtractedEve
     if (out.length) return out;
   }
   return [];
+}
+
+/**
+ * Parses embedded per-store calendar events from Barnes & Noble store pages
+ * (`https://stores.barnesandnoble.com/store/{id}`), where Next.js RSC streams
+ * `monthEvents -> weekEvents -> dayEvents[]` with exact date, time, address, and GPS.
+ */
+export function parseBarnesAndNobleStoreEvents(body: string, pageUrl: string): ExtractedEvent[] {
+  if (!/stores\.barnesandnoble\.com/i.test(pageUrl) || !body.includes("dayEvents")) return [];
+
+  // Unescape Next.js RSC payload chunks: self.__next_f.push([1,"..."])
+  const chunks: string[] = [];
+  for (const m of body.matchAll(/self\.__next_f\.push\(\[1,"([\s\S]*?)"\]\)/g)) {
+    try {
+      chunks.push(JSON.parse('"' + m[1] + '"'));
+    } catch { /* ignore malformed chunk */ }
+  }
+  const full = chunks.length ? chunks.join("") : body;
+
+  const out: ExtractedEvent[] = [];
+  const seen = new Set<string>();
+  let pos = 0;
+
+  while ((pos = full.indexOf('"dayEvents":[', pos)) !== -1) {
+    const start = pos + '"dayEvents":'.length;
+    let depth = 0;
+    let inStr = false;
+    let esc = false;
+    let end = -1;
+    for (let i = start; i < full.length; i++) {
+      const ch = full[i];
+      if (esc) { esc = false; continue; }
+      if (ch === "\\" && inStr) { esc = true; continue; }
+      if (ch === '"') { inStr = !inStr; continue; }
+      if (!inStr) {
+        if (ch === "[") depth++;
+        else if (ch === "]") {
+          depth--;
+          if (depth === 0) { end = i + 1; break; }
+        }
+      }
+    }
+    if (end <= start) break;
+    pos = end;
+
+    let arr: any[];
+    try {
+      arr = JSON.parse(full.slice(start, end));
+    } catch {
+      continue;
+    }
+    if (!Array.isArray(arr)) continue;
+
+    for (const item of arr) {
+      if (!item || typeof item !== "object") continue;
+      if (item.isVirtualEvent === true || item.isInstoreEvent === false) continue;
+
+      const title = cleanStr(item.name);
+      const eventDate = isoDateFromSource(String(item.date || ""));
+      if (!title || !eventDate) continue;
+
+      const startTime = parseStartTime(String(item.time || item.time24 || "")) || cleanStr(item.time);
+      const key = `${item.eventId || title.toLowerCase()}|${eventDate}|${startTime}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+
+      const storeName = cleanStr(item.storeName);
+      const venue = storeName ? `Barnes & Noble - ${storeName}` : "Barnes & Noble";
+      const street = cleanStr(item.storeAddress1);
+      const city = cleanStr(item.city);
+      const state = cleanStr(item.state);
+      const zip = cleanStr(item.zip);
+      const regionPostal = [state, zip].filter(Boolean).join(" ");
+      const address = joinAddress(street, city, regionPostal, "US");
+      const details = cleanHtmlEntitiesAndTags(item.descriptionText || "");
+      const lat = toNum(item.latitude);
+      const lon = toNum(item.longitude);
+      const officialInfoUrl = item.eventId
+        ? `https://stores.barnesandnoble.com/event/${encodeURIComponent(String(item.eventId))}`
+        : pageUrl;
+
+      const ev = make({
+        title,
+        details,
+        venue,
+        organizerName: "Barnes & Noble",
+        startTime,
+        eventDate,
+        city: city || undefined,
+        region: state || undefined,
+        country: "US",
+        address: address || undefined,
+        lat,
+        lon,
+        contactPhone: cleanStr(item.storePhone) || undefined,
+        sourceUrl: pageUrl,
+        officialInfoUrl,
+        strategy: "embedded_json",
+      });
+      if (acceptable(ev)) out.push(ev);
+    }
+  }
+
+  return out;
 }

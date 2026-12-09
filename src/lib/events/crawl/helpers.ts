@@ -43,17 +43,19 @@ export function categorizeEvent(title: string, description: string, venue?: stri
   if (/\b(audition|auditions|casting call|open call|call for actors|call for performers|call for dancers|call for singers|actor tryouts|dance tryouts|audition notice)\b/i.test(text)) {
     return "Auditions";
   }
-  // Theatre & Performing Arts
-  if (/\b(theater|theatre|comedy|stand-up|musical|play|improv|ballet|dance performance|opera|drama)\b/i.test(text)) {
+  // Sports & Recreation (includes K-12/youth sports, competitive/school dance teams, and club tournaments)
+  if (
+    /\b(football|baseball|basketball|soccer|ice hockey|field hockey|hockey|volleyball|softball|wrestling|lacrosse|gymnastics|water polo|cross country|track\s*(?:&|and)\s*field|track meet|track invitational|swim\s*(?:&|and)\s*dive|swim meet|swimming|diving meet|tennis|golf|bowling|badminton|fencing|rowing|rugby|pickleball|rodeo|archery|clay target|trap shooting|cheerleading|cheer\s*(?:&|and)\s*dance|cheer competition|dance team|dance competition|dance invitational|dance championship|drill team|pom squad|poms|varsity spirit|uda|nda|uca|5k|10k|run|marathon|race|tournament|invitational|scrimmage|dual meet|varsity|junior varsity|athletics|robotics|vex robotics|first robotics|scholastic chess|chess tournament|chess championship)\b/i.test(text)
+  ) {
+    return "Sports & Recreation";
+  }
+  // Theatre & Performing Arts (dramas, musicals, plays, ballet, stage dance recitals)
+  if (/\b(theater|theatre|comedy|stand-up|musical|play|improv|ballet|dance performance|dance recital|opera|drama|one[- ]act)\b/i.test(text)) {
     return "Theatre & Performing Arts";
   }
   // Arts & Culture
   if (/\b(art|gallery|exhibition|craft fair|art crawl|museum|cultural|sculpture|pottery show)\b/i.test(text)) {
     return "Arts & Culture";
-  }
-  // Sports & Recreation
-  if (/\b(football|baseball|basketball|soccer|hockey|5k|10k|run|marathon|race|golf|wrestling|tournament|softball)\b/i.test(text)) {
-    return "Sports & Recreation";
   }
   // Family Friendly
   if (/\b(kids|family|storytime|puppet|trunk or treat|halloween for kids|family fun|children|toddler)\b/i.test(text)) {
@@ -168,13 +170,38 @@ export function isAdultContent(text: string): boolean {
 }
 
 /**
- * Titles that are not events: operating hours and academic / administrative deadlines.
+ * Titles that are not public events: operating hours, academic/administrative deadlines,
+ * and internal K-12 school schedule noise (workdays, early release, testing, staff meetings).
  */
 export function isNonEventTitle(title: string): boolean {
   return (
     /\b(hours of operation|operating hours|facility hours|open daily|park hours|visitor center hours|guest services hours|box office hours|business hours)\b/i.test(title) ||
-    /\b(refund|last day to withdraw|withdraw deadline|grades due|session begin|session end|last day to receive|tuition due|payment deadline|add\/drop|drop\/add|census date|grade of ["']?w["']?|withdrawal processing)\b/i.test(title)
+    /\b(refund|last day to withdraw|withdraw deadline|grades due|session begin|session end|last day to receive|tuition due|payment deadline|add\/drop|drop\/add|census date|grade of ["']?w["']?|withdrawal processing)\b/i.test(title) ||
+    /\b(teacher workday|staff development|in-?service day|professional development day|early release|early dismissal|half[- ]day|no school|schools? closed|report cards?|progress reports?|grading period|end of (?:quarter|semester|grading|9 weeks)|picture day|picture retake|parent[- ]teacher conferences?|faculty meeting|staff meeting|bus driver|state testing|eog testing|eoc testing|testing window|final exams?|midterm exams?|registration deadline|enrollment deadline)\b/i.test(title)
   );
+}
+
+/**
+ * Athletic / team calendar entries that are internal team activities rather than public spectator competitions
+ * (e.g. GameChanger / ArbiterLive / RankOne / school team practices, conditioning, meetings).
+ */
+export function isInternalTeamActivity(title: string): boolean {
+  if (/\b(game|match|meet|tournament|invitational|scrimmage|championship|playoff|classic|showcase|competition|vs\.?|versus)\b/i.test(title)) {
+    return false;
+  }
+  return /\b(practice|open gym|weight room|weights|conditioning|film session|team meeting|coaches? meeting|parent meeting|booster meeting|uniform (?:handout|fitting|return)|equipment (?:handout|return)|sports physicals|study hall|team dinner)\b/i.test(title);
+}
+
+/**
+ * True when an athletic schedule title explicitly marks an away game/match (no home venue).
+ * Used by school-level adapters to avoid attaching an away game to the crawling school's own address.
+ */
+export function isAwayGameTitle(title: string): boolean {
+  const t = title.trim();
+  if (/\((?:away|a)\)|\[(?:away|a)\]|\baway\s+game\b/i.test(t)) return true;
+  if (/\b(?:vs\.?|versus|\(home\)|\[home\]|\bhome\s+game\b)/i.test(t)) return false;
+  if (/(?:^|\s)@\s+[A-Za-z]/.test(t)) return true;
+  return false;
 }
 
 function to12h(h: number, m: number): string {
@@ -442,6 +469,14 @@ export function isValidCalendarSourceUrl(urlStr: string): boolean {
       path.includes("/confirm") ||
       path.includes("/checkout") ||
       path.includes("/cart") ||
+      path.includes("/event-submission") ||
+      path.includes("/submission-form") ||
+      path.includes("/submit-event") ||
+      /\/[^\/]+\.(?:com|org|net|edu|gov|de|ch|at|it|uk|fr|nl|ca|au|jp)\/?$/i.test(path) ||
+      /(?:^|[&?])(f|facet|facets|filter|filters)(?:\[|%5b)\d*(?:\]|%5d)=/i.test(search) ||
+      search.includes("calender=") ||
+      search.includes("calendar=") ||
+      parsed.searchParams.size >= 3 ||
       search.includes("instance_id=") ||
       /\/(?:day|week|month|year)\/\d{4}/i.test(path) ||
       /\/\d{4}[-/]\d{2}(?:[-/]\d{2})?\/?/i.test(path) ||

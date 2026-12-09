@@ -197,47 +197,6 @@ async function recordLookupNeeded(name: string | undefined | null, type: string,
   return Boolean(r.rows[0]?.inserted);
 }
 
-/**
- * Resolves an entity immediately via the 4-step engine (MusicBrainz -> Wikidata -> DuckDuckGo -> Gemini Parametric)
- * and verifies over HTTP 200 before spawning into the active cascade.
- * ONLY if unresolvable across all 4 steps does it fall back to spider_lookup_needed.
- */
-async function resolveOrRecordLookup(
-  name: string | undefined | null,
-  type: string,
-  ev: any,
-  src: { id: number; url: string },
-  lineage: { parentSourceId: number | null; rootSourceId: number | null; depth: number | null },
-  stats: LifecycleStats
-): Promise<boolean> {
-  const n = (name || "").trim();
-  if (!isResolvableEntity(n)) return false;
-
-  // Step 1: Attempt the 4-step $0 resolver
-  try {
-    const res = await resolveCandidate({
-      name: n,
-      type,
-      city: ev.city || null,
-      state: ev.region || null,
-      sampleEventTitle: ev.title || null,
-    });
-
-    if (res.ok && res.calendarUrl) {
-      const spawned = await spawnSource(res.calendarUrl, n, type, HORIZON_MONTHS, lineage);
-      if (spawned) {
-        stats.entitySourcesSpawned += spawned;
-        return false; // Successfully resolved & spawned! Does not need to go to spider_lookup_needed.
-      }
-    }
-  } catch {
-    // If error in resolution, proceed to record in spider_lookup_needed
-  }
-
-  // Step 2: Unresolvable across all 4 steps -> record to spider_lookup_needed
-  return await recordLookupNeeded(n, type, ev, src);
-}
-
 async function queueProblem(src: { id: number; url: string; name: string | null }, reason: string, detail: string | null): Promise<void> {
   await sql.query(
     `INSERT INTO spider_problem_queue (source_id, url, name, reason, detail)
@@ -286,18 +245,21 @@ async function ingestCrawl(crawl: UrlCrawlResult, src: SourceRow, stats: Lifecyc
   }
 
   // Entities the page names without any URL:
-  // First attempt the 4-step engine (MusicBrainz -> Wikidata -> DuckDuckGo -> Gemini Parametric + Option A verification).
-  // If resolved, immediately spawn as new source. ONLY if unresolvable, log to spider_lookup_needed.
+  // Deduplicate within this crawl and log quickly to spider_lookup_needed (async batch resolution happens in
+  // drainSpiderLookupNeeded so a large event calendar never blocks a worker wave past the Vercel timeout).
+  const seenLookups = new Set<string>();
+  const queueLookup = async (name: string | undefined | null, type: string, ev: any) => {
+    const n = (name || "").trim();
+    if (!isResolvableEntity(n)) return;
+    const key = `${type}|${n.toLowerCase()}|${(ev.city || "").toLowerCase()}`;
+    if (seenLookups.has(key)) return;
+    seenLookups.add(key);
+    if (await recordLookupNeeded(n, type, ev, src)) stats.lookupsNeeded++;
+  };
   for (const ev of crawl.events) {
-    if (ev.venue && !ev.venueUrl) {
-      if (await resolveOrRecordLookup(ev.venue, "venue", ev, src, lineage, stats)) stats.lookupsNeeded++;
-    }
-    if (ev.performerName && !ev.performerUrl) {
-      if (await resolveOrRecordLookup(ev.performerName, "performer", ev, src, lineage, stats)) stats.lookupsNeeded++;
-    }
-    if (ev.organizerName && ev.organizerName !== ev.venue && !ev.organizerUrl) {
-      if (await resolveOrRecordLookup(ev.organizerName, "organization", ev, src, lineage, stats)) stats.lookupsNeeded++;
-    }
+    if (ev.venue && !ev.venueUrl) await queueLookup(ev.venue, "venue", ev);
+    if (ev.performerName && !ev.performerUrl) await queueLookup(ev.performerName, "performer", ev);
+    if (ev.organizerName && ev.organizerName !== ev.venue && !ev.organizerUrl) await queueLookup(ev.organizerName, "organization", ev);
   }
 
   // Same-site hubs (already filtered by the events-or-venues rule and the listing-shape rule). No cap.
@@ -305,9 +267,18 @@ async function ingestCrawl(crawl: UrlCrawlResult, src: SourceRow, stats: Lifecyc
   for (const hub of crawl.subUrls) hubsSpawned += await spawnSource(hub, prettyName(hub), "calendar_hub", HORIZON_MONTHS, lineage);
   stats.subPagesSpawned += hubsSpawned;
 
-  // Pagination not reached inside this run: carried over to the next run.
-  for (const p of crawl.paginationUrls) {
-    await sql.query(`INSERT INTO crawl_frontier (source_id, url, kind) VALUES ($1, $2, 'pagination') ON CONFLICT (source_id, url) DO NOTHING`, [src.id, p]);
+  // Pagination not reached inside this run: batch-insert in chunks of 500 instead of 1-by-1 roundtrips.
+  if (crawl.paginationUrls.length > 0) {
+    const uniquePages = [...new Set(crawl.paginationUrls)];
+    for (let i = 0; i < uniquePages.length; i += 500) {
+      const chunk = uniquePages.slice(i, i + 500);
+      await sql.query(
+        `INSERT INTO crawl_frontier (source_id, url, kind)
+         SELECT $1, u, 'pagination' FROM UNNEST($2::text[]) AS u
+         ON CONFLICT (source_id, url) DO NOTHING`,
+        [src.id, chunk]
+      );
+    }
   }
   return { ingested, retryNeeded, outcomeSummary, hubsSpawned, entitySpawned };
 }
@@ -424,7 +395,7 @@ async function runWithPacer<T>(items: T[], limit: number, fn: (item: T) => Promi
  * Automatically drain a batch of pending rows from spider_lookup_needed on each generation ($0 Google spend).
  * Runs through the 4-step resolver: MusicBrainz -> Wikidata -> DuckDuckGo -> Gemini Parametric -> HTTP 200 verify.
  */
-async function drainSpiderLookupNeeded(limit: number = 20, stats: LifecycleStats, log: (m: string) => void) {
+async function drainSpiderLookupNeeded(limit: number = 20, stats: LifecycleStats, log: (m: string) => void, deadline?: number) {
   try {
     const { rows } = await sql.query(
       `SELECT id, entity_name, entity_type, city_name, state_name, sample_event_title, found_on_source_id
@@ -438,10 +409,11 @@ async function drainSpiderLookupNeeded(limit: number = 20, stats: LifecycleStats
 
     if (rows.length === 0) return;
 
-    for (const row of rows) {
+    await runWithPacer(rows, 5, async (row) => {
+      if (deadline && Date.now() > deadline) return;
       if (!isResolvableEntity(row.entity_name)) {
         await sql.query(`UPDATE spider_lookup_needed SET status = 'skipped_generic', last_seen_at = NOW() WHERE id = $1`, [row.id]);
-        continue;
+        return;
       }
 
       try {
@@ -481,9 +453,44 @@ async function drainSpiderLookupNeeded(limit: number = 20, stats: LifecycleStats
       } catch {
         await sql.query(`UPDATE spider_lookup_needed SET status = 'unresolved', last_seen_at = NOW() WHERE id = $1`, [row.id]);
       }
-    }
+    });
   } catch (err: any) {
     log(`[auto-resolver] Warning: ${err?.message || err}`);
+  }
+}
+
+/** Fast, non-blocking spider_runs insert (uses pg_class estimate for massive crawl_frontier table). */
+async function recordSpiderRun(started: number, stats: LifecycleStats, log: (m: string) => void, workerTag: string) {
+  try {
+    let queue: { due?: number; discovery?: number; next_due?: string | null } = {};
+    let frontierEst: number | null = null;
+    try {
+      const q = await sql.query(
+        `SELECT
+           COUNT(*) FILTER (WHERE next_scrape_due IS NULL OR next_scrape_due <= NOW())::int AS due,
+           COUNT(*) FILTER (WHERE phase = 'discovery')::int AS discovery,
+           MIN(next_scrape_due) FILTER (WHERE next_scrape_due > NOW()) AS next_due
+         FROM sources WHERE status = 'active' AND url LIKE 'http%' AND (source_type IS NULL OR source_type != 'yardsale_aggregator')`
+      );
+      queue = q.rows[0] || {};
+      const f = await sql.query(`SELECT GREATEST(0, reltuples::bigint)::int AS n FROM pg_class WHERE relname = 'crawl_frontier'`);
+      frontierEst = f.rows[0]?.n ?? null;
+      log(`[worker=${workerTag}] queue: ${queue.due ?? 0} due now, ${queue.discovery ?? 0} in discovery, ~${frontierEst ?? 0} frontier rows, next due ${queue.next_due ? new Date(queue.next_due).toISOString() : "none"}`);
+      stats.hasMoreCascade = (queue.discovery ?? 0) > 0 || (queue.due ?? 0) > 0;
+    } catch { /* non-fatal queue snapshot */ }
+
+    await sql.query(
+      `INSERT INTO spider_runs (started_at, finished_at, duration_ms, sources_crawled, sources_failed, events_found, events_ingested,
+         new_entities, sub_pages_spawned, emails_ingested, lookups_needed, log,
+         queue_due, queue_discovery, frontier_pending, next_due_at, entity_sources_spawned, problems_queued, fetch_status, outcomes, handler_outcomes)
+       VALUES (to_timestamp($1 / 1000.0), NOW(), $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18::jsonb, $19::jsonb, $20::jsonb)`,
+      [started, Date.now() - started, stats.sourcesCrawled, stats.sourcesFailed, stats.eventsFound, stats.eventsIngested,
+       stats.newEntities, stats.subPagesSpawned, stats.emailsIngested, stats.lookupsNeeded, stats.log.join("\n"),
+       queue.due ?? null, queue.discovery ?? null, frontierEst, queue.next_due ?? null, stats.entitySourcesSpawned, stats.problemsQueued,
+       JSON.stringify(stats.fetchStatus), JSON.stringify(stats.outcomes), JSON.stringify(stats.handlerOutcomes)]
+    );
+  } catch (err: any) {
+    console.error(`[SPIDER_RUNS_LOG_ERROR:${workerTag}]`, err?.message || err);
   }
 }
 
@@ -500,6 +507,7 @@ export async function runLifecycleRound(opts: {
   startWindowMs?: number;
 } = {}): Promise<LifecycleStats> {
   const started = Date.now();
+  const startDeadline = started + (opts.startWindowMs ?? 7 * 60_000);
   const deadline = started + (opts.fetchDeadlineMs ?? 10 * 60_000);
   const cohortSize = opts.cohortSize ?? parseInt(process.env.SPIDER_COHORT_SIZE || "1000", 10);
   const inFlightLimit = opts.inFlightLimit ?? parseInt(process.env.SPIDER_IN_FLIGHT || "100", 10);
@@ -519,84 +527,59 @@ export async function runLifecycleRound(opts: {
 
   await ensureLifecycleSchema();
 
-  // CONTINUOUS CASCADE LOOP:
-  // Instead of a single one-and-done cohort that exits and leaves the cascade asleep for 15 minutes,
-  // this generation maintains the living cascade: as spiders crawl their entity and spawn child
-  // venues or performers, those newly born discovery spiders are claimed and executed in immediate waves!
-  let wave = 0;
-  const maxWaves = 50;
+  try {
+    // Drain a bounded batch of pending spider_lookup_needed entities up front (parallel x5, capped at 45s)
+    // so new venues continuously flow into discovery even when crawl waves are heavy.
+    await drainSpiderLookupNeeded(20, stats, log, Math.min(startDeadline, started + 45_000));
 
-  while (Date.now() < deadline && wave < maxWaves && stats.sourcesCrawled < cohortSize) {
-    wave++;
-    // Claim next batch of due sources (discovery phase prioritized at top of queue, strictly 1 spider per unique domain)
-    const batchToClaim = Math.min(inFlightLimit, cohortSize - stats.sourcesCrawled);
-    const dueSources = await claimDueSources(batchToClaim);
+    // CONTINUOUS CASCADE LOOP:
+    // Stop starting new waves at startDeadline (7 min) so in-flight crawls always finish before Vercel's 800s timeout.
+    let wave = 0;
+    const maxWaves = 50;
 
-    if (dueSources.length > 0) {
-      log(`cascade wave #${wave}: running ${dueSources.length} spiders on ${dueSources.length} distinct domains (in-flight: ${inFlightLimit})`);
-      const executedSourceIds = new Set<number>();
-      await runWithPacer(dueSources, inFlightLimit, async (src) => {
-        if (Date.now() > deadline) return;
-        executedSourceIds.add(src.id);
-        await crawlOneSource(src, stats, deadline, log);
-      });
+    while (Date.now() < startDeadline && wave < maxWaves && stats.sourcesCrawled < cohortSize) {
+      wave++;
+      // Claim next batch of due sources (discovery phase prioritized at top of queue, strictly 1 spider per unique domain)
+      const batchToClaim = Math.min(inFlightLimit, cohortSize - stats.sourcesCrawled);
+      const dueSources = await claimDueSources(batchToClaim);
 
-      // Starvation Guard: If any claimed sources were not reached before deadline,
-      // immediately revert their next_scrape_due so they can be picked up right away
-      const unexecuted = dueSources.filter((s) => !executedSourceIds.has(s.id)).map((s) => s.id);
-      if (unexecuted.length > 0) {
-        await sql.query(
-          `UPDATE sources SET next_scrape_due = NOW(), updated_at = NOW() WHERE id = ANY($1::int[])`,
-          [unexecuted]
-        );
-      }
-    }
-
-    // Auto-drain pending backlog from spider_lookup_needed via the 4-step $0 engine
-    if (Date.now() < deadline) {
-      await drainSpiderLookupNeeded(15, stats, log);
-    }
-
-    // If no entity sources were due in this wave, check frontier pages
-    if (dueSources.length === 0) {
-      const frontierPages = await claimFrontierPages(15);
-      if (frontierPages.length > 0 && Date.now() < deadline) {
-        await runWithPacer(frontierPages, inFlightLimit, async (page) => {
+      if (dueSources.length > 0) {
+        log(`cascade wave #${wave}: running ${dueSources.length} spiders on ${dueSources.length} distinct domains (in-flight: ${inFlightLimit})`);
+        const executedSourceIds = new Set<number>();
+        await runWithPacer(dueSources, inFlightLimit, async (src) => {
           if (Date.now() > deadline) return;
-          await crawlFrontierPage(page, stats, deadline, log);
+          executedSourceIds.add(src.id);
+          await crawlOneSource(src, stats, deadline, log);
         });
-      } else {
-        // Queue is completely caught up for now!
-        break;
+
+        // Starvation Guard: If any claimed sources were not reached before deadline,
+        // immediately revert their next_scrape_due so they can be picked up right away
+        const unexecuted = dueSources.filter((s) => !executedSourceIds.has(s.id)).map((s) => s.id);
+        if (unexecuted.length > 0) {
+          await sql.query(
+            `UPDATE sources SET next_scrape_due = NOW(), updated_at = NOW() WHERE id = ANY($1::int[])`,
+            [unexecuted]
+          );
+        }
+      }
+
+      // If no entity sources were due in this wave, check frontier pages
+      if (dueSources.length === 0) {
+        const frontierPages = await claimFrontierPages(15);
+        if (frontierPages.length > 0 && Date.now() < startDeadline) {
+          await runWithPacer(frontierPages, inFlightLimit, async (page) => {
+            if (Date.now() > deadline) return;
+            await crawlFrontierPage(page, stats, deadline, log);
+          });
+        } else {
+          // Queue is completely caught up for now!
+          break;
+        }
       }
     }
+  } finally {
+    await recordSpiderRun(started, stats, log, "lifecycle");
   }
-
-  // Queue visibility: what is waiting, so a stall shows up in spider_runs.
-  const q = await sql.query(
-    `SELECT
-       COUNT(*) FILTER (WHERE next_scrape_due IS NULL OR next_scrape_due <= NOW())::int AS due,
-       COUNT(*) FILTER (WHERE phase = 'discovery')::int AS discovery,
-       MIN(next_scrape_due) FILTER (WHERE next_scrape_due > NOW()) AS next_due
-     FROM sources WHERE status = 'active' AND url LIKE 'http%' AND (source_type IS NULL OR source_type != 'yardsale_aggregator')`
-  );
-  const f = await sql.query(`SELECT COUNT(*)::int AS n FROM crawl_frontier WHERE status IN ('pending', 'running')`);
-  const queue = q.rows[0] || {};
-  log(`queue: ${queue.due ?? 0} due now, ${queue.discovery ?? 0} in discovery, ${f.rows[0]?.n ?? 0} frontier pages, next due ${queue.next_due ? new Date(queue.next_due).toISOString() : "none"}`);
-
-  // Flag if more active cascade discovery sources remain
-  stats.hasMoreCascade = (queue.discovery ?? 0) > 0 || (queue.due ?? 0) > 0;
-
-  await sql.query(
-    `INSERT INTO spider_runs (started_at, finished_at, duration_ms, sources_crawled, sources_failed, events_found, events_ingested,
-       new_entities, sub_pages_spawned, emails_ingested, lookups_needed, log,
-       queue_due, queue_discovery, frontier_pending, next_due_at, entity_sources_spawned, problems_queued, fetch_status, outcomes, handler_outcomes)
-     VALUES (to_timestamp($1 / 1000.0), NOW(), $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18::jsonb, $19::jsonb, $20::jsonb)`,
-    [started, Date.now() - started, stats.sourcesCrawled, stats.sourcesFailed, stats.eventsFound, stats.eventsIngested,
-     stats.newEntities, stats.subPagesSpawned, stats.emailsIngested, stats.lookupsNeeded, stats.log.join("\n"),
-     queue.due ?? null, queue.discovery ?? null, f.rows[0]?.n ?? null, queue.next_due ?? null, stats.entitySourcesSpawned, stats.problemsQueued,
-     JSON.stringify(stats.fetchStatus), JSON.stringify(stats.outcomes), JSON.stringify(stats.handlerOutcomes)]
-  );
   return stats;
 }
 
@@ -612,6 +595,7 @@ export async function runFrontierRound(opts: {
   startWindowMs?: number;
 } = {}): Promise<LifecycleStats> {
   const started = Date.now();
+  const startDeadline = started + (opts.startWindowMs ?? 7 * 60_000);
   const deadline = started + (opts.fetchDeadlineMs ?? 10 * 60_000);
   const cohortSize = opts.cohortSize ?? parseInt(process.env.SPIDER_COHORT_SIZE || "1000", 10);
   const inFlightLimit = opts.inFlightLimit ?? parseInt(process.env.SPIDER_IN_FLIGHT || "100", 10);
@@ -629,19 +613,23 @@ export async function runFrontierRound(opts: {
 
   await ensureLifecycleSchema();
 
-  let wave = 0;
-  const maxWaves = 50;
-  while (Date.now() < deadline && wave < maxWaves && stats.frontierPagesCrawled < cohortSize) {
-    wave++;
-    const batchToClaim = Math.min(inFlightLimit, cohortSize - stats.frontierPagesCrawled);
-    const pages = await claimFrontierPages(batchToClaim);
-    if (!pages.length) break;
+  try {
+    let wave = 0;
+    const maxWaves = 50;
+    while (Date.now() < startDeadline && wave < maxWaves && stats.frontierPagesCrawled < cohortSize) {
+      wave++;
+      const batchToClaim = Math.min(inFlightLimit, cohortSize - stats.frontierPagesCrawled);
+      const pages = await claimFrontierPages(batchToClaim);
+      if (!pages.length) break;
 
-    log(`frontier wave #${wave}: running ${pages.length} deep pages on ${pages.length} distinct domains`);
-    await runWithPacer(pages, inFlightLimit, async (page) => {
-      if (Date.now() > deadline) return;
-      await crawlFrontierPage(page, stats, deadline, log);
-    });
+      log(`frontier wave #${wave}: running ${pages.length} deep pages on ${pages.length} distinct domains`);
+      await runWithPacer(pages, inFlightLimit, async (page) => {
+        if (Date.now() > deadline) return;
+        await crawlFrontierPage(page, stats, deadline, log);
+      });
+    }
+  } finally {
+    await recordSpiderRun(started, stats, log, "frontier");
   }
 
   return stats;
@@ -659,6 +647,7 @@ export async function runRecrawlRound(opts: {
   startWindowMs?: number;
 } = {}): Promise<LifecycleStats> {
   const started = Date.now();
+  const startDeadline = started + (opts.startWindowMs ?? 7 * 60_000);
   const deadline = started + (opts.fetchDeadlineMs ?? 10 * 60_000);
   const cohortSize = opts.cohortSize ?? parseInt(process.env.SPIDER_COHORT_SIZE || "1000", 10);
   const inFlightLimit = opts.inFlightLimit ?? parseInt(process.env.SPIDER_IN_FLIGHT || "100", 10);
@@ -676,19 +665,23 @@ export async function runRecrawlRound(opts: {
 
   await ensureLifecycleSchema();
 
-  let wave = 0;
-  const maxWaves = 50;
-  while (Date.now() < deadline && wave < maxWaves && stats.sourcesCrawled < cohortSize) {
-    wave++;
-    const batchToClaim = Math.min(inFlightLimit, cohortSize - stats.sourcesCrawled);
-    const dueSources = await claimDueRecrawls(batchToClaim);
-    if (!dueSources.length) break;
+  try {
+    let wave = 0;
+    const maxWaves = 50;
+    while (Date.now() < startDeadline && wave < maxWaves && stats.sourcesCrawled < cohortSize) {
+      wave++;
+      const batchToClaim = Math.min(inFlightLimit, cohortSize - stats.sourcesCrawled);
+      const dueSources = await claimDueRecrawls(batchToClaim);
+      if (!dueSources.length) break;
 
-    log(`recrawl wave #${wave}: running ${dueSources.length} venues on ${dueSources.length} distinct domains`);
-    await runWithPacer(dueSources, inFlightLimit, async (src) => {
-      if (Date.now() > deadline) return;
-      await crawlOneSource(src, stats, deadline, log);
-    });
+      log(`recrawl wave #${wave}: running ${dueSources.length} venues on ${dueSources.length} distinct domains`);
+      await runWithPacer(dueSources, inFlightLimit, async (src) => {
+        if (Date.now() > deadline) return;
+        await crawlOneSource(src, stats, deadline, log);
+      });
+    }
+  } finally {
+    await recordSpiderRun(started, stats, log, "recrawl");
   }
 
   return stats;

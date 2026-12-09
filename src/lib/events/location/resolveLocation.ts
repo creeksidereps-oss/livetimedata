@@ -6,7 +6,7 @@
 // There are NO defaults: no parent-source city, no "Local", no "NC", no "US", no Statesville, no Greenwich.
 // A 2-letter region is never assumed to be a US state; a ccTLD is only used to break a tie.
 
-import { geocodeCityName, nearestPlace, type GeoCandidate } from "./geocoder";
+import { geocodeCityName, lookupPostalCode, nearestPlace, type GeoCandidate } from "./geocoder";
 import { ensureCanonicalCity } from "./citySlug";
 import {
   admin1Matches, ccTldCountry, countryToCode, distanceKm, isCountryName, isIsoCountryCode, isKnownRegionName, isRealCoordinate, normalizeGeoText, regionMeanings,
@@ -61,34 +61,81 @@ function cleanToken(s?: string | null): string {
   return String(s || "").replace(/\s+/g, " ").trim();
 }
 
-/** Pull city/region/country hints out of a free-text address WITHOUT inventing anything. */
-export function parseAddressHints(address: string): { cityTokens: string[]; region: string | null; country: string | null } {
+function normalizePostal(raw: string): string {
+  const s = cleanToken(raw).toUpperCase();
+  // Strip US ZIP+4 suffix (e.g. "18018-1234" -> "18018") for postal lookup
+  const usZip = s.match(/^(\d{5})-\d{4}$/);
+  return usZip ? usZip[1] : s;
+}
+
+/** Pull city/region/country/postal hints out of a free-text address WITHOUT inventing anything. */
+export function parseAddressHints(address: string): { cityTokens: string[]; region: string | null; country: string | null; postalCode: string | null } {
   const parts = address.split(/[,\n|]+/).map(cleanToken).filter(Boolean);
   let country: string | null = null;
   let region: string | null = null;
+  let postalCode: string | null = null;
   const cityTokens: string[] = [];
   // Country is usually last.
   if (parts.length > 1 && isCountryName(parts[parts.length - 1])) country = parts.pop()!;
   parts.forEach((p, idx) => {
-    // "AK 99827" / "NSW 2000" / "ON M5V 2T6"
-    const regionPostal = p.match(/^([A-Za-z]{2,3})\s+[A-Za-z0-9]{3,}(?:\s?[A-Za-z0-9]{3})?$/);
-    if (regionPostal && regionMeanings(regionPostal[1]).length > 1) { region = regionPostal[1]; return; }
+    // "AK 99827" / "NSW 2000" / "ON M5V 2T6" / "PA 18018-1234"
+    const regionPostal = p.match(/^([A-Za-z]{2,3})\s+([A-Za-z0-9]{3,}(?:[\s-][A-Za-z0-9]{3,4})?)$/);
+    if (regionPostal && regionMeanings(regionPostal[1]).length > 1) {
+      region = regionPostal[1];
+      if (!postalCode && /\d/.test(regionPostal[2])) postalCode = normalizePostal(regionPostal[2]);
+      return;
+    }
     if (/^[A-Za-z]{2,3}$/.test(p) && regionMeanings(p).length > 1) { region = p; return; }
     // Other 2-letter tokens: an ISO country code ("MP" = Northern Mariana Islands, "GU" = Guam) is a country hint,
     // and no 2-letter token is ever treated as a city name.
     if (/^[A-Za-z]{2}$/.test(p)) { if (isIsoCountryCode(p) && !country) country = p.toUpperCase(); return; }
     // Full region names ("North Carolina", "Ontario") are regions, never city candidates.
     if (isKnownRegionName(p)) { region = region || p; return; }
-    // "North Carolina 28677" -> region
-    const regionWithPostal = p.match(/^(.+?)\s+[A-Za-z0-9]{3,}(?:[\s-][A-Za-z0-9]{3,4})?$/);
-    if (regionWithPostal && isKnownRegionName(regionWithPostal[1])) { region = region || regionWithPostal[1]; return; }
+    // "North Carolina 28677" -> region + postal
+    const regionWithPostal = p.match(/^(.+?)\s+([A-Za-z0-9]{3,}(?:[\s-][A-Za-z0-9]{3,4})?)$/);
+    if (regionWithPostal && isKnownRegionName(regionWithPostal[1])) {
+      region = region || regionWithPostal[1];
+      if (!postalCode && /\d/.test(regionWithPostal[2])) postalCode = normalizePostal(regionWithPostal[2]);
+      return;
+    }
     if (idx === 0 && parts.length > 1 && /\d/.test(p)) return; // street line
+    // Capture postal codes before stripping them ("18018", "30075", "SW1A 1AA", "M5V 2T6", "111 22 Stockholm", "75001 Paris")
+    if (!postalCode) {
+      const uk = p.match(/\b([A-Z]{1,2}\d[A-Z\d]?\s?\d[A-Z]{2})\b/i);
+      const ca = p.match(/\b([A-Z]\d[A-Z]\s?\d[A-Z]\d)\b/i);
+      const numPc = p.match(/(?:^|\s)(\d{4,6}(?:-\d{4})?|\d{3}\s\d{2})(?:\s|$)/);
+      if (uk) postalCode = normalizePostal(uk[1]);
+      else if (ca) postalCode = normalizePostal(ca[1]);
+      else if (numPc) postalCode = normalizePostal(numPc[1]);
+    }
     // strip postal codes: "111 22 Stockholm", "75001 Paris", "Stockholm 111 22", "SW1A 1AA"
     const stripped = p.replace(/\b[A-Z]{1,2}\d[A-Z\d]?\s?\d[A-Z]{2}\b/gi, " ").replace(/\b\d[\d\s-]{2,}\b/g, " ").replace(/\s+/g, " ").trim();
     if (stripped && !/\d/.test(stripped) && stripped.length >= 3) cityTokens.push(stripped);
   });
   // Later tokens are more likely to be the locality than earlier ones (venue name, street).
-  return { cityTokens: cityTokens.reverse(), region, country };
+  return { cityTokens: cityTokens.reverse(), region, country, postalCode };
+}
+
+/** Standard geographic prefix spelling variants (e.g. "Saint Louis" <-> "St. Louis", "Fort Worth" <-> "Ft. Worth"). */
+function cityNameVariants(name: string): string[] {
+  const out: string[] = [];
+  const rules: [RegExp, string][] = [
+    [/^saint[\s-]+/i, "St. "],
+    [/^st\.?[\s-]+/i, "Saint "],
+    [/^sainte[\s-]+/i, "Ste. "],
+    [/^ste\.?[\s-]+/i, "Sainte "],
+    [/^fort[\s-]+/i, "Ft. "],
+    [/^ft\.?[\s-]+/i, "Fort "],
+    [/^mount[\s-]+/i, "Mt. "],
+    [/^mt\.?[\s-]+/i, "Mount "],
+  ];
+  for (const [re, rep] of rules) {
+    if (re.test(name)) {
+      const alt = name.replace(re, rep).trim();
+      if (alt && normalizeGeoText(alt) !== normalizeGeoText(name)) out.push(alt);
+    }
+  }
+  return out;
 }
 
 function nameMatches(query: string, list: GeoCandidate[]): { cands: GeoCandidate[]; exact: boolean } {
@@ -123,7 +170,7 @@ async function verify(c: GeoCandidate, method: string): Promise<LocationResult> 
 
 async function resolveName(
   name: string,
-  ctx: { region: string | null; countryCode: string | null; lat: number | null; lon: number | null; tld: string | null },
+  ctx: { region: string | null; countryCode: string | null; postalCode: string | null; lat: number | null; lon: number | null; tld: string | null },
   method: string
 ): Promise<LocationResult> {
   const raw = await geocodeCityName(name, ctx.countryCode);
@@ -160,6 +207,20 @@ async function resolveName(
   let clusters = cluster(cands);
   if (clusters.length === 1) return verify(clusters[0], method);
 
+  // Disambiguate using an explicit postal code stated in the source address (global via GeoNames).
+  if (ctx.postalCode) {
+    const postals = await lookupPostalCode(ctx.postalCode, ctx.countryCode);
+    if (postals && postals.length) {
+      const validPostals = ctx.region
+        ? postals.filter((p) => admin1Matches(p.admin1, p.countryCode, ctx.region!))
+        : postals;
+      const byPostal = clusters.filter((c) =>
+        validPostals.some((p) => p.countryCode === c.countryCode && distanceKm(p.lat, p.lon, c.lat, c.lon) <= COORD_MATCH_KM)
+      );
+      if (byPostal.length === 1) return verify(byPostal[0], `${method}+postal`);
+    }
+  }
+
   if (ctx.tld) {
     const byTld = clusters.filter((c) => c.countryCode === ctx.tld);
     if (byTld.length === 1) return verify(byTld[0], `${method}+cctld`);
@@ -176,10 +237,17 @@ export async function resolveLocation(h: LocationHints): Promise<LocationResult>
   const lat = hasCoords ? Number(h.lat) : null;
   const lon = hasCoords ? Number(h.lon) : null;
 
-  const parsed = address ? parseAddressHints(address) : { cityTokens: [], region: null, country: null };
+  const parsed = address ? parseAddressHints(address) : { cityTokens: [], region: null, country: null, postalCode: null };
   const region = cleanToken(h.region) || parsed.region || null;
   const countryCode = countryToCode(h.country) || countryToCode(parsed.country) || null;
-  const ctx = { region: region && !PLACEHOLDER.test(region) ? region : null, countryCode, lat, lon, tld: ccTldCountry(h.sourceUrl) };
+  const ctx = {
+    region: region && !PLACEHOLDER.test(region) ? region : null,
+    countryCode,
+    postalCode: parsed.postalCode || null,
+    lat,
+    lon,
+    tld: ccTldCountry(h.sourceUrl),
+  };
 
   const names: { name: string; method: string }[] = [];
   if (city && !PLACEHOLDER.test(city) && !/^\d+$/.test(city)) names.push({ name: city, method: "source_city" });
@@ -202,6 +270,14 @@ export async function resolveLocation(h: LocationHints): Promise<LocationResult>
     if (r.ok) return r;
     if (r.reason === "provider_unavailable") return r; // retry later rather than mis-resolve
     firstFailure ||= r;
+    // Try standard geographic prefix variants ("Saint Louis" <-> "St. Louis", "Fort Worth" <-> "Ft. Worth")
+    if (r.reason === "not_found" || r.reason === "region_mismatch") {
+      for (const alt of cityNameVariants(n.name)) {
+        const ra = await resolveName(alt, ctx, n.method);
+        if (ra.ok) return ra;
+        if (ra.reason === "provider_unavailable") return ra;
+      }
+    }
   }
   return firstFailure!;
 }

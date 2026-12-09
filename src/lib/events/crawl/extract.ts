@@ -12,14 +12,24 @@ import * as cheerio from "cheerio";
 import type { CrawlResult, ExtractedEvent, ExtractionStrategy, PageClass } from "./types";
 import { addEmail, collectEmails, hasAnyLocation } from "./helpers";
 import {
-  parseAegFeed, parseCalendarLinks, parseDomCards, parseHtmlTables, parseICalEvents, parseJsonLdEvents, parseSimpleviewDocs,
+  parseAegFeed, parseBarnesAndNobleStoreEvents, parseCalendarLinks, parseDomCards, parseHtmlTables, parseICalEvents, parseJsonLdEvents, parseSimpleviewDocs,
   parseTribeEvents,
 } from "./parsers";
 import { fetchJsonData, fetchPage, type FetchStatus } from "./fetch";
 import { canonicalUrl, classifyPage, collectEntities, detectHandlerQueue, findHubLinks, findPaginationLinks, pagingInfo } from "./discover";
 import { applySiteVenues, collectSiteVenues, readVenueCandidates, readVenueDirectoryLinks, type VenueVerifier } from "./venueLocation";
 import { harvestDetailPages, isSaffireSite, parseEmbeddedJson, sitemapEvents } from "./handlers";
-import { saffireEvents } from "@/lib/discovery/adapters";
+import {
+  boundSchoolEvents,
+  extractBoundDirectorySchools,
+  isBoundSchoolUrl,
+  isBoundStateDirectoryUrl,
+  isTabroomCalendarUrl,
+  isUsChessUpcomingUrl,
+  saffireEvents,
+  tabroomTournaments,
+  usChessTournaments,
+} from "@/lib/discovery/adapters";
 
 const TRIBE_PAGE_GUARD = 200; // loop guard for next_rest_url pagination (repeated-URL protection, not a content cap)
 const DETAIL_CONCURRENCY = 5;
@@ -63,7 +73,14 @@ export function detectTribeApi(html: string, pageUrl: string): string | null {
   return null;
 }
 
-/** iCal feeds the page links to (same site only). */
+const TRUSTED_EXTERNAL_ICAL_HOSTS = [
+  "gc.com", "gobound.com", "arbiterlive.com", "rschooltoday.com", "rankone.com", "rankonesport.com",
+  "rankoneportals.com", "eventlink.com", "bigteams.com", "schedulestar.com", "vnnsports.net",
+  "teamsnap.com", "sportsengine.com", "thrillshare.com", "apptegy.net", "finalsite.com", "edlio.com",
+  "calendar.google.com",
+];
+
+/** iCal feeds the page links to (same site, plus trusted school/athletic iCal hosts such as GameChanger, Bound, Finalsite, Apptegy). */
 export function discoverICalLinks($: cheerio.CheerioAPI, pageUrl: string): string[] {
   const out = new Set<string>();
   let host = "";
@@ -73,7 +90,12 @@ export function discoverICalLinks($: cheerio.CheerioAPI, pageUrl: string): strin
     if (!href) return;
     try {
       const u = new URL(href.replace(/^webcal:/i, "https:"), pageUrl);
-      if (u.hostname.replace(/^www\./, "").endsWith(host) || host.endsWith(u.hostname.replace(/^www\./, ""))) out.add(u.href);
+      const uHost = u.hostname.replace(/^www\./, "").toLowerCase();
+      const sameSite = uHost.endsWith(host) || host.endsWith(uHost);
+      const trustedExternal =
+        TRUSTED_EXTERNAL_ICAL_HOSTS.some((h) => uHost === h || uHost.endsWith(`.${h}`)) &&
+        (/\.ics(\?|$)/i.test(u.pathname + u.search) || /^webcal:/i.test(href) || /ical/i.test(u.pathname + u.search));
+      if (sameSite || trustedExternal) out.add(u.href);
     } catch { /* ignore */ }
   });
   return [...out];
@@ -371,6 +393,78 @@ interface PageParse {
   leftover: string[];
 }
 
+function appendAll<T>(target: T[], items: T[]) {
+  for (let i = 0; i < items.length; i++) target.push(items[i]);
+}
+
+function isTopLevelCalendarUrl(uStr: string): boolean {
+  try {
+    const segs = new URL(uStr).pathname.split("/").filter(Boolean);
+    return segs.length <= 1;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * For ticketing hubs (e.g. ThunderTix) whose listing page JSON-LD only gives one opening-date
+ * summary per production while each same-host `/events/{id}` detail page holds the full
+ * `subEvent[]` schedule of every performance date and showtime, gently expand each show page.
+ */
+async function expandMultiPerformanceShows(
+  body: string,
+  pageUrl: string,
+  events: ExtractedEvent[],
+  emails: Set<string>,
+  deadline?: number
+): Promise<ExtractedEvent[]> {
+  if (!/thundertix\.com/i.test(body) || !events.length) return events;
+  let host = "";
+  try { host = new URL(pageUrl).hostname; } catch { return events; }
+  const out: ExtractedEvent[] = [];
+  const seenDetail = new Set<string>();
+  let fetched = 0;
+
+  for (const ev of events) {
+    const detailUrl = ev.officialInfoUrl;
+    let sameHostDetail = false;
+    if (detailUrl && detailUrl !== pageUrl) {
+      try {
+        const u = new URL(detailUrl);
+        sameHostDetail = u.hostname === host && /\/events\/\d+/.test(u.pathname);
+      } catch { /* ignore */ }
+    }
+    if (!sameHostDetail || !detailUrl || seenDetail.has(detailUrl) || (deadline && Date.now() > deadline)) {
+      out.push(ev);
+      continue;
+    }
+    seenDetail.add(detailUrl);
+    // Gentle pacing so ThunderTix rate-limiter (HTTP 429) is never tripped
+    if (fetched > 0) await new Promise((r) => setTimeout(r, 1200));
+    fetched++;
+    try {
+      const html = await fetchText(detailUrl, 12000);
+      if (!html) { out.push(ev); continue; }
+      const $d = cheerio.load(html);
+      const expanded = parseJsonLdEvents($d, detailUrl, emails);
+      if (expanded.length > 0) {
+        // Carry forward region/address from listing card if the detail page left addressRegion blank
+        for (const sub of expanded) {
+          if (!sub.region && ev.region) sub.region = ev.region;
+          if (!sub.details && ev.details) sub.details = ev.details;
+          if (!sub.eventFlyerUrl && ev.eventFlyerUrl) sub.eventFlyerUrl = ev.eventFlyerUrl;
+          out.push(sub);
+        }
+      } else {
+        out.push(ev);
+      }
+    } catch {
+      out.push(ev);
+    }
+  }
+  return out;
+}
+
 /** Parse one already-fetched page with the extraction strategies, in order (first that yields wins). */
 async function parseOnePage(
   url: string,
@@ -396,7 +490,15 @@ async function parseOnePage(
   collectEmails($("body").text(), emails);
 
   // 1. schema.org JSON-LD
-  use("jsonld", parseJsonLdEvents($, url, emails));
+  let jsonLdEvs = parseJsonLdEvents($, url, emails);
+  if (jsonLdEvs.length && network) {
+    jsonLdEvs = await expandMultiPerformanceShows(body, url, jsonLdEvs, emails, opts.deadline);
+  }
+  use("jsonld", jsonLdEvs);
+  // 1b. Barnes & Noble per-store embedded event calendar
+  if (!events.length && /stores\.barnesandnoble\.com/i.test(url)) {
+    use("embedded_json", parseBarnesAndNobleStoreEvents(body, url));
+  }
   // 2. The Events Calendar REST API (only when the page shows the plugin)
   if (!events.length && network) {
     const api = detectTribeApi(body, url);
@@ -422,12 +524,30 @@ async function parseOnePage(
   if (!events.length && network && /plugins_events_events|asm_list|get_simple_token/.test(body)) {
     try { use("simpleview_api", await simpleviewEvents(url)); } catch (err: any) { console.error(`[SIMPLEVIEW_CRAWL_ERROR] ${err.message}`); }
   }
-  // 5b. Platform feeds (handler 4): Saffire calendars load from the site's own eventsservice.asmx
+  // 5b. Platform feeds (handler 4): Saffire, Bound (K-12 sports/arts), Tabroom (speech & debate), US Chess
   if (!events.length && network && isSaffireSite(body)) {
     try {
       const r = await saffireEvents({ base: new URL(url).origin, monthsAhead: opts.horizonMonths ?? 12 });
       use("adapter_saffire", r.events);
     } catch (err: any) { console.error(`[SAFFIRE_CRAWL_ERROR] ${err.message}`); }
+  }
+  if (!events.length && network && isBoundSchoolUrl(url)) {
+    try {
+      const r = await boundSchoolEvents({ url, html: body, monthsAhead: opts.horizonMonths ?? 12, deadline: opts.deadline });
+      use("adapter_bound", r.events);
+    } catch (err: any) { console.error(`[BOUND_CRAWL_ERROR] ${err.message}`); }
+  }
+  if (!events.length && network && isTabroomCalendarUrl(url)) {
+    try {
+      const r = await tabroomTournaments({ url, html: body, deadline: opts.deadline });
+      use("adapter_tabroom", r.events);
+    } catch (err: any) { console.error(`[TABROOM_CRAWL_ERROR] ${err.message}`); }
+  }
+  if (!events.length && network && isUsChessUpcomingUrl(url)) {
+    try {
+      const r = await usChessTournaments({ url, html: body, deadline: opts.deadline });
+      use("adapter_uschess", r.events);
+    } catch (err: any) { console.error(`[USCHESS_CRAWL_ERROR] ${err.message}`); }
   }
   // 6. "Add to calendar" template links (title + local time + full venue address per performance)
   if (!events.length) use("calendar_link", parseCalendarLinks($, url));
@@ -446,13 +566,14 @@ async function parseOnePage(
   if (!events.length && network) {
     const r = await harvestDetailPages($, url, opts.deadline);
     use("detail_pages", r.events);
-    leftover.push(...r.leftover);
+    appendAll(leftover, r.leftover);
   }
-  // 11. Event sitemap (handler 2): the site's own sitemap lists its event pages (first page of a crawl only)
-  if (!events.length && network && opts.firstPage) {
+  // 11. Event sitemap (handler 2): the site's own sitemap lists its event pages (first page of a root/top-level hub only)
+  // Deep venue/location sub-pages must NOT invoke the domain-wide sitemap (avoids cloning 100k+ URLs per sub-page).
+  if (!events.length && network && opts.firstPage && isTopLevelCalendarUrl(url)) {
     const r = await sitemapEvents(url, opts.deadline);
     use("sitemap", r.events);
-    leftover.push(...r.leftover);
+    appendAll(leftover, r.leftover);
   }
   // 12. Root / portal navigation -> primary calendar hub (when homepage has 0 direct events)
   if (!events.length && network && opts.firstPage && isRootVenueUrl(url)) {
@@ -466,7 +587,7 @@ async function parseOnePage(
           if (hubRes.events.length) {
             use(hubRes.strategies[0] || "dom_card", hubRes.events);
             hubRes.emails.forEach((e) => emails.add(e));
-            leftover.push(...hubRes.leftover);
+            appendAll(leftover, hubRes.leftover);
           }
         }
       } catch { /* ignore */ }
@@ -519,7 +640,9 @@ export async function extractFromContent(
   //     Past months are never followed (findPaginationLinks drops them).
   const horizon = opts.horizonMonths ?? 12;
   const withinHorizon = (u: string) => { const i = pagingInfo(u); return !i.dated || (i.monthsAhead ?? 0) <= horizon; };
-  const apiStrategy = strategies.some((s) => s === "tribe_rest" || s === "simpleview_api" || s === "ical" || s === "adapter_saffire" || s === "sitemap");
+  const apiStrategy = strategies.some(
+    (s) => s === "tribe_rest" || s === "simpleview_api" || s === "ical" || s === "adapter_saffire" || s === "adapter_bound" || s === "adapter_tabroom" || s === "adapter_uschess" || s === "sitemap"
+  );
   const pagination = findPaginationLinks($, url).filter(withinHorizon);
   const leftover: string[] = [...first.leftover];
   const hubPages: { url: string; $: cheerio.CheerioAPI }[] = [{ url, $ }];
@@ -530,11 +653,11 @@ export async function extractFromContent(
       const next = queue.shift()!;
       if (visited.has(next)) continue;
       visited.add(next);
-      if (opts.deadline && Date.now() > opts.deadline) { leftover.push(next, ...queue.filter((q) => !visited.has(q))); break; }
+      if (opts.deadline && Date.now() > opts.deadline) { leftover.push(next); appendAll(leftover, queue.filter((q) => !visited.has(q))); break; }
       const html = await fetchText(next);
       if (!html) continue;
       const p = await parseOnePage(next, html, network, { deadline: opts.deadline, horizonMonths: opts.horizonMonths });
-      leftover.push(...p.leftover);
+      appendAll(leftover, p.leftover);
       const fresh = p.events.filter((e) => !seen.has(eventKey(e)));
       const $p = cheerio.load(html);
       if (!fresh.length) {
@@ -549,7 +672,7 @@ export async function extractFromContent(
       for (const n of findPaginationLinks($p, next).filter(withinHorizon)) if (!visited.has(n)) queue.push(n);
     }
   } else if (!network) {
-    leftover.push(...pagination);
+    appendAll(leftover, pagination);
   }
 
   // Detail-page location enrichment (event's own page only)
@@ -564,6 +687,21 @@ export async function extractFromContent(
     const r = applySiteVenues(events, venues);
     venueLocationStatus = r.status;
     siteVenues = venues.map((v) => ({ name: v.name, address: v.address, citySlug: v.citySlug, evidenceUrl: v.evidenceUrl }));
+  }
+
+  // Bound state school directory (/{state}/schools): spawns each school's calendar hub
+  if (isBoundStateDirectoryUrl(url)) {
+    const boundSchools = extractBoundDirectorySchools(body, url);
+    return {
+      events,
+      subUrls: boundSchools,
+      paginationUrls: [],
+      entities: [],
+      extractedEmails: [...emails],
+      strategies,
+      pageClass: boundSchools.length ? "hub" : "empty",
+      pageTitle,
+    };
   }
 
   // Entities and hubs.
