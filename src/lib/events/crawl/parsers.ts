@@ -16,6 +16,7 @@ import {
   isClearlyPast, isGenericCalendarHeader, isInternalTeamActivity, isNonEventTitle, isOnlineOrVirtualEvent, isoDateFromSource, joinAddress,
   parseHumanDateString, parseStartTime, toNum,
 } from "./helpers";
+import { classifyTourEvent, categoryForTourClassification } from "../tourClassifier";
 
 function absUrl(u: unknown, base: string): string | undefined {
   if (typeof u !== "string" || !u.trim()) return undefined;
@@ -251,11 +252,18 @@ export function parseJsonLdEvents($: CheerioAPI, pageUrl: string, emails?: Set<s
     const isMusicEvent = types.some((t: any) => /MusicEvent/i.test(String(t || ""))) || (Boolean(performerName) && !isNonMusicTypedEvent);
     const isMusicVenue = /fillmore|houseofblues|wiltern|depotslc|historytoronto|musichall|themasquerade|first-avenue|bowerypresents/i.test(pageUrl) ||
       /fillmore|house of blues|the wiltern|the depot|history toronto|music hall|concert hall|amphitheat/i.test(loc.venue);
+    const tourCls = classifyTourEvent(title, details, loc.venue);
+    const jsonLdCategory =
+      tourCls !== "none" && tourCls !== "concert_tour"
+        ? (categoryForTourClassification(tourCls) ?? undefined)
+        : (isMusicEvent || isMusicVenue)
+          ? "Concerts & Live Music"
+          : undefined;
     const ev = make({
       title,
       details,
       venue: loc.venue,
-      category: (isMusicEvent || isMusicVenue) ? "Concerts & Live Music" : undefined,
+      category: jsonLdCategory,
       startTime: formatTimeFromDate(String(obj.startDate)),
       eventDate,
       city: loc.city,
@@ -931,6 +939,204 @@ export function parseBarnesAndNobleStoreEvents(body: string, pageUrl: string): E
       });
       if (acceptable(ev)) out.push(ev);
     }
+  }
+
+  return out;
+}
+
+/**
+ * Parses IKEA's official Ingka Store Events JSON API
+ * (`https://customer.prod.store-events.ingka.com/api/v1.0/events?countryCode=us&status=ACTIVE`).
+ * Strictly keeps PHYSICAL in-store events and expands each ACTIVE timeslot.
+ */
+export function parseIkeaStoreEventsJson(body: string, pageUrl: string): ExtractedEvent[] {
+  if (!/store-events\.ingka\.com\/api\/v1\.0\/events/i.test(pageUrl)) return [];
+  let data: any;
+  try {
+    data = JSON.parse(body);
+  } catch {
+    return [];
+  }
+  const items: any[] = Array.isArray(data) ? data : (Array.isArray(data?.events) ? data.events : []);
+  const out: ExtractedEvent[] = [];
+  const seen = new Set<string>();
+
+  for (const item of items) {
+    if (!item || typeof item !== "object") continue;
+    if (String(item.visibilityState || "").toUpperCase() !== "ACTIVE") continue;
+    if (String(item.location?.type || "").toUpperCase() !== "PHYSICAL") continue;
+
+    const detailsMap = item.eventDetails || {};
+    const langKey = detailsMap.en ? "en" : Object.keys(detailsMap)[0];
+    const det = langKey ? detailsMap[langKey] : null;
+    if (!det) continue;
+
+    const title = cleanStr(det.eventName);
+    if (!title) continue;
+    const desc = cleanHtmlEntitiesAndTags(det.eventDescription || det.eventIntroduction || "");
+
+    const store = item.location?.store || {};
+    const storeName = cleanStr(store.storeName) || "IKEA";
+    const street = cleanStr(store.street || item.location?.streetAddress);
+    const city = cleanStr(store.city || item.location?.city);
+    const zip = cleanStr(store.zipCode || item.location?.postalCode);
+    const country = cleanStr(store.countryCode || item.countryCode || item.location?.country).toUpperCase() || undefined;
+    // IKEA US/CA storeName often ends with ", WA" / ", TX" / ", ON"
+    const regionMatch = storeName.match(/,\s*([A-Z]{2})\b/);
+    const region = regionMatch ? regionMatch[1] : undefined;
+    const regionPostal = [region, zip].filter(Boolean).join(" ");
+    const address = joinAddress(street, city, regionPostal, country);
+    const lat = toNum(item.location?.latitude);
+    const lon = toNum(item.location?.longitude);
+    const realLat = lat && lat !== 0 ? lat : undefined;
+    const realLon = lon && lon !== 0 ? lon : undefined;
+
+    const langPath = langKey || "en";
+    const countryPath = (country || "US").toLowerCase();
+    const officialInfoUrl = item.actualUrl
+      ? `https://www.ikea.com/${countryPath}/${langPath}${item.actualUrl}`
+      : `https://www.ikea.com/${countryPath}/${langPath}/stores/events/`;
+    const flyer = typeof item.eventImagePath === "string" && /^https?:\/\//i.test(item.eventImagePath) ? item.eventImagePath : undefined;
+
+    const slots: any[] = Array.isArray(item.timeSlots) ? item.timeSlots : [];
+    for (const slot of slots) {
+      if (!slot || (slot.visibilityState && String(slot.visibilityState).toUpperCase() !== "ACTIVE")) continue;
+      const eventDate = isoDateFromSource(String(slot.startDate || ""));
+      if (!eventDate) continue;
+      const startTime = formatTimeFromDate(String(slot.startDate || ""));
+      const endTime = slot.endDate ? formatTimeFromDate(String(slot.endDate)) : "";
+      const timeStr = startTime && endTime && endTime !== startTime ? `${startTime} - ${endTime}` : startTime;
+      const key = `${item.id || title.toLowerCase()}|${storeName.toLowerCase()}|${eventDate}|${timeStr}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+
+      const ev = make({
+        title,
+        details: desc,
+        venue: storeName,
+        organizerName: "IKEA",
+        startTime: timeStr,
+        eventDate,
+        city: city || undefined,
+        region,
+        country,
+        address: address || undefined,
+        lat: realLat,
+        lon: realLon,
+        sourceUrl: pageUrl,
+        officialInfoUrl,
+        eventFlyerUrl: flyer,
+        strategy: "embedded_json",
+      });
+      if (acceptable(ev)) out.push(ev);
+    }
+  }
+
+  return out;
+}
+
+const ALAMO_SPECIAL_EVENT_RE =
+  /\b(movie party|sing[- ]along|quote[- ]along|trivia|feast|brunch|q\s*&\s*a|live|festival|marathon|cereal party|tea party|cinema club|terror tuesday|weird wednesday|secret screening|master pancake|video vortex|champagne cinema|kids camp|sensory friendly|family party|holiday party)\b/i;
+
+/**
+ * Parses special live/community events (Movie Parties, Sing-Alongs, Trivia, Brunch/Feasts,
+ * Q&As, Cinema Club, Film Festivals) from Alamo Drafthouse's official Mother v2 market schedule JSON.
+ * Skips routine everyday film showtimes.
+ */
+export function parseAlamoDrafthouseMarketJson(body: string, pageUrl: string): ExtractedEvent[] {
+  if (!/drafthouse\.com\/s\/mother\/v2\/schedule\/market\//i.test(pageUrl)) return [];
+  let json: any;
+  try {
+    json = JSON.parse(body);
+  } catch {
+    return [];
+  }
+  const data = json?.data;
+  if (!data || !Array.isArray(data.presentations) || !Array.isArray(data.sessions)) return [];
+
+  const marketArr = Array.isArray(data.market) ? data.market : data.market ? [data.market] : [];
+  const marketSlug = marketArr[0]?.slug || "";
+  const cinemaMap = new Map<string, any>();
+  for (const m of marketArr) {
+    for (const c of m?.cinemas || []) {
+      if (c?.id) cinemaMap.set(String(c.id), c);
+    }
+  }
+
+  const presMap = new Map<string, any>();
+  for (const p of data.presentations) {
+    if (!p?.slug) continue;
+    const title = cleanStr(p.show?.title);
+    const slug = String(p.slug || "");
+    const headline = cleanStr(p.show?.headline);
+    const isSpecial = ALAMO_SPECIAL_EVENT_RE.test(`${slug.replace(/-/g, " ")} ${title} ${headline}`);
+    if (isSpecial) presMap.set(slug, p);
+  }
+
+  const out: ExtractedEvent[] = [];
+  const seen = new Set<string>();
+
+  for (const s of data.sessions) {
+    if (!s || s.isHidden || String(s.status || "").toUpperCase() === "PAST") continue;
+    const p = presMap.get(s.presentationSlug);
+    if (!p) continue;
+
+    const cinema = cinemaMap.get(String(s.cinemaId));
+    if (!cinema) continue;
+
+    const rawTitle = cleanStr(p.show?.title);
+    const slugWords = String(p.slug || "").toLowerCase();
+    let title = rawTitle;
+    if (slugWords.includes("movie-party") && !/movie party/i.test(title)) {
+      title = `${title} Movie Party`;
+    } else if (slugWords.includes("cinema-club") && !/cinema club/i.test(title)) {
+      title = `Alamo Cinema Club: ${title}`;
+    } else if (slugWords.includes("brunch") && !/brunch/i.test(title)) {
+      title = `${title} Brunch Screening`;
+    }
+
+    const eventDate = isoDateFromSource(String(s.showTimeClt || s.businessDateClt || ""));
+    const startTime = formatTimeFromDate(String(s.showTimeClt || ""));
+    if (!title || !eventDate || !startTime) continue;
+
+    const key = `${cinema.id}|${title.toLowerCase()}|${eventDate}|${startTime}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+
+    const venue = `Alamo Drafthouse Cinema - ${cleanStr(cinema.name)}`;
+    const street = cleanStr(cinema.street1);
+    const city = cleanStr(cinema.city);
+    const state = cleanStr(cinema.state);
+    const zip = cleanStr(cinema.postalCode);
+    const regionPostal = [state, zip].filter(Boolean).join(" ");
+    const address = joinAddress(street, city, regionPostal, "US");
+    const details = cleanHtmlEntitiesAndTags(p.show?.headline || p.show?.synopsis || "");
+    const flyer = p.show?.landscapeHeroImage?.uri || p.show?.posterImage?.uri || undefined;
+    const officialInfoUrl = marketSlug
+      ? `https://drafthouse.com/${marketSlug}/show/${encodeURIComponent(p.slug)}`
+      : pageUrl;
+
+    const ev = make({
+      title,
+      details,
+      venue,
+      category: "Arts & Entertainment",
+      organizerName: "Alamo Drafthouse Cinema",
+      startTime,
+      eventDate,
+      city: city || undefined,
+      region: state || undefined,
+      country: "US",
+      address: address || undefined,
+      lat: toNum(cinema.latitude),
+      lon: toNum(cinema.longitude),
+      contactPhone: cleanStr(cinema.phone) || undefined,
+      sourceUrl: pageUrl,
+      officialInfoUrl,
+      eventFlyerUrl: typeof flyer === "string" && /^https?:\/\//i.test(flyer) ? flyer : undefined,
+      strategy: "embedded_json",
+    });
+    if (acceptable(ev)) out.push(ev);
   }
 
   return out;

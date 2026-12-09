@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
 import { areEventsDuplicates, extractStreetNumber } from "../../src/lib/events/dedup";
 import { parseFranchiseLocationsInput } from "../../src/lib/events/franchise/parseLocations";
-import { parseBarnesAndNobleStoreEvents } from "../../src/lib/events/crawl/parsers";
+import {
+  parseAlamoDrafthouseMarketJson,
+  parseBarnesAndNobleStoreEvents,
+  parseIkeaStoreEventsJson,
+} from "../../src/lib/events/crawl/parsers";
 
 let passed = 0;
 let failed = 0;
@@ -181,6 +185,67 @@ test("parseBarnesAndNobleStoreEvents: extracts future in-store events and drops 
   assert.equal(evs[0].city, "Alexandria");
   assert.equal(evs[0].region, "VA");
   assert.equal(evs[0].officialInfoUrl, "https://stores.barnesandnoble.com/event/bn-1001");
+});
+
+test("parseIkeaStoreEventsJson: extracts PHYSICAL IKEA events and skips ONLINE/INACTIVE", () => {
+  const payload = JSON.stringify([
+    {
+      id: "ikea-1",
+      visibilityState: "ACTIVE",
+      countryCode: "us",
+      location: {
+        type: "PHYSICAL",
+        store: { storeName: "IKEA Renton, WA", street: "601 SW 41st Street", city: "Renton", zipCode: "98057", countryCode: "us" },
+      },
+      timeSlots: [{ startDate: "2027-01-16T10:00:00", endDate: "2027-01-16T12:00:00", visibilityState: "ACTIVE" }],
+      eventDetails: { en: { eventName: "Leka's Kids Club Craft", eventDescription: "Free family workshop in-store." } },
+    },
+    {
+      id: "ikea-online",
+      visibilityState: "ACTIVE",
+      countryCode: "us",
+      location: { type: "ONLINE", store: { storeName: "IKEA Online" } },
+      timeSlots: [{ startDate: "2027-01-16T10:00:00", visibilityState: "ACTIVE" }],
+      eventDetails: { en: { eventName: "Virtual Kitchen Seminar", eventDescription: "Online event." } },
+    },
+  ]);
+  const evs = parseIkeaStoreEventsJson(payload, "https://customer.prod.store-events.ingka.com/api/v1.0/events?countryCode=us&status=ACTIVE");
+  assert.equal(evs.length, 1);
+  assert.equal(evs[0].title, "Leka's Kids Club Craft");
+  assert.equal(evs[0].eventDate, "2027-01-16");
+  assert.equal(evs[0].startTime, "10:00 AM - 12:00 PM");
+  assert.equal(evs[0].region, "WA");
+  assert.equal(evs[0].country, "US");
+});
+
+test("parseAlamoDrafthouseMarketJson: extracts Movie Parties & skips plain movie showtimes", () => {
+  const payload = JSON.stringify({
+    data: {
+      market: [
+        {
+          slug: "raleigh",
+          cinemas: [
+            { id: "2201", name: "Raleigh", street1: "2116-D New Bern Ave.", city: "Raleigh", state: "NC", postalCode: "27610", latitude: 35.7785, longitude: -78.605 },
+          ],
+        },
+      ],
+      presentations: [
+        { slug: "movie-party-elf-sing-along", show: { title: "Elf", headline: "Sing-along Movie Party!" } },
+        { slug: "regular-action-film", show: { title: "Regular Action Film", headline: "Standard screening." } },
+      ],
+      sessions: [
+        { cinemaId: "2201", presentationSlug: "movie-party-elf-sing-along", status: "ONSALE", showTimeClt: "2027-01-16T19:00:00", isHidden: false },
+        { cinemaId: "2201", presentationSlug: "regular-action-film", status: "ONSALE", showTimeClt: "2027-01-16T21:00:00", isHidden: false },
+      ],
+    },
+  });
+  const evs = parseAlamoDrafthouseMarketJson(payload, "https://drafthouse.com/s/mother/v2/schedule/market/raleigh");
+  assert.equal(evs.length, 1);
+  assert.equal(evs[0].title, "Elf Movie Party");
+  assert.equal(evs[0].eventDate, "2027-01-16");
+  assert.equal(evs[0].startTime, "7:00 PM");
+  assert.equal(evs[0].city, "Raleigh");
+  assert.equal(evs[0].region, "NC");
 });
 
 console.log(`\n${passed} passed, ${failed} failed`);

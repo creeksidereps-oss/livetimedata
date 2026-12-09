@@ -12,7 +12,7 @@ import * as cheerio from "cheerio";
 import type { CrawlResult, ExtractedEvent, ExtractionStrategy, PageClass } from "./types";
 import { addEmail, collectEmails, hasAnyLocation } from "./helpers";
 import {
-  parseAegFeed, parseBarnesAndNobleStoreEvents, parseCalendarLinks, parseDomCards, parseHtmlTables, parseICalEvents, parseJsonLdEvents, parseSimpleviewDocs,
+  parseAegFeed, parseAlamoDrafthouseMarketJson, parseBarnesAndNobleStoreEvents, parseCalendarLinks, parseDomCards, parseHtmlTables, parseICalEvents, parseIkeaStoreEventsJson, parseJsonLdEvents, parseSimpleviewDocs,
   parseTribeEvents,
 } from "./parsers";
 import { fetchJsonData, fetchPage, type FetchStatus } from "./fetch";
@@ -483,6 +483,14 @@ async function parseOnePage(
 
   if (/^\s*BEGIN:VCALENDAR/i.test(body)) {
     use("ical", parseICalEvents(body, url));
+    return { events, emails, strategies, tableSubUrls, leftover };
+  }
+  if (/store-events\.ingka\.com\/api\/v1\.0\/events/i.test(url)) {
+    use("embedded_json", parseIkeaStoreEventsJson(body, url));
+    return { events, emails, strategies, tableSubUrls, leftover };
+  }
+  if (/drafthouse\.com\/s\/mother\/v2\/schedule\/market\//i.test(url)) {
+    use("embedded_json", parseAlamoDrafthouseMarketJson(body, url));
     return { events, emails, strategies, tableSubUrls, leftover };
   }
   const $ = cheerio.load(body);

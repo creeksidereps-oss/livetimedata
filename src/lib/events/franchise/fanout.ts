@@ -27,6 +27,8 @@ export interface FranchiseEventPayload {
   userName?: string | null;
   userEmail?: string | null;
   userPhone?: string | null;
+  /** Optional ISO-2 country filter (e.g. ["US","CA"] or ["GB","IE"]) for global franchises */
+  countryCodes?: string[] | null;
   /** Optional seed event address to skip exact duplicate on the seed store */
   seedEventId?: number | null;
 }
@@ -47,13 +49,18 @@ export async function enqueueFranchiseFanout(
   const fRes = await pool.query(`SELECT id, name FROM franchises WHERE id = $1`, [franchiseId]);
   if (!fRes.rows[0]) return { ok: false, error: `Franchise #${franchiseId} not found.` };
 
+  const countryCodes = Array.isArray(payload.countryCodes)
+    ? payload.countryCodes.map((c) => String(c || "").trim().toUpperCase()).filter((c) => /^[A-Z]{2}$/.test(c))
+    : [];
+
   const countRes = await pool.query(
     `SELECT COUNT(*)::int AS cnt
      FROM franchise_locations
      WHERE franchise_id = $1
        AND is_active = TRUE
-       AND COALESCE(street_address, local_address, '') ~ '\\d'`,
-    [franchiseId]
+       AND COALESCE(street_address, local_address, '') ~ '\\d'
+       AND ($2::text[] IS NULL OR UPPER(COALESCE(country_code, '')) = ANY($2::text[]))`,
+    [franchiseId, countryCodes.length ? countryCodes : null]
   );
   const totalLocations = countRes.rows[0]?.cnt || 0;
   if (totalLocations === 0) {
@@ -75,6 +82,7 @@ export async function enqueueFranchiseFanout(
     userName: payload.userName ? String(payload.userName).trim() : null,
     userEmail: payload.userEmail ? String(payload.userEmail).trim() : null,
     userPhone: payload.userPhone ? String(payload.userPhone).trim() : null,
+    countryCodes: countryCodes.length ? countryCodes : null,
   };
 
   const ins = await pool.query(
@@ -168,6 +176,10 @@ export async function processFranchiseFanoutBatch(
   let cursor = Number(job.last_location_id) || 0;
 
   try {
+    const payload = (job.payload || {}) as Record<string, any>;
+    const countryCodes: string[] | null =
+      Array.isArray(payload.countryCodes) && payload.countryCodes.length ? payload.countryCodes : null;
+
     const locsRes = await pool.query(
       `SELECT id, store_name, street_address, city_name, state_name, postal_code, country_code,
               latitude, longitude, store_url, local_address
@@ -176,12 +188,12 @@ export async function processFranchiseFanoutBatch(
          AND is_active = TRUE
          AND id > $2
          AND COALESCE(street_address, local_address, '') ~ '\\d'
+         AND ($4::text[] IS NULL OR UPPER(COALESCE(country_code, '')) = ANY($4::text[]))
        ORDER BY id ASC
        LIMIT $3`,
-      [job.franchise_id, cursor, batchSize]
+      [job.franchise_id, cursor, batchSize, countryCodes]
     );
 
-    const payload = (job.payload || {}) as Record<string, any>;
     const eventDateStr =
       job.event_date instanceof Date ? job.event_date.toISOString().slice(0, 10) : String(job.event_date).slice(0, 10);
 
@@ -251,8 +263,9 @@ export async function processFranchiseFanoutBatch(
          AND is_active = TRUE
          AND id > $2
          AND COALESCE(street_address, local_address, '') ~ '\\d'
+         AND ($3::text[] IS NULL OR UPPER(COALESCE(country_code, '')) = ANY($3::text[]))
        LIMIT 1`,
-      [job.franchise_id, cursor]
+      [job.franchise_id, cursor, countryCodes]
     );
     const completed = remRes.rows.length === 0;
     const errorNote = sampleErrors.length ? sampleErrors.join(" | ").slice(0, 1500) : null;
