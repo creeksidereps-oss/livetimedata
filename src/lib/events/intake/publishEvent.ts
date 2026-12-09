@@ -328,7 +328,7 @@ async function evaluateAndWrite(sub: EventSubmission): Promise<IntakeResult> {
              official_info_url = COALESCE(NULLIF(official_info_url,''), $3),
              registration_url  = COALESCE(NULLIF(registration_url,''), $4),
              venue_address     = COALESCE(NULLIF(venue_address,''), $5),
-             start_time        = COALESCE(NULLIF(start_time,''), $6),
+             start_time        = COALESCE(NULLIF(start_time,''), $6, start_time),
              status            = CASE WHEN $7::boolean THEN 'live' ELSE status END,
              rejection_reason  = CASE WHEN $7::boolean THEN NULL ELSE rejection_reason END,
              updated_at = NOW()
