@@ -313,26 +313,103 @@ export function MassReleaseButton({ items }: { items: any[] }) {
   );
 }
 
-export function FranchiseBuilder({ items }: { items: any[] }) {
+export function FranchiseBuilder({ items, jobs = [] }: { items: any[]; jobs?: any[] }) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [eventsUrl, setEventsUrl] = useState('');
   const [locations, setLocations] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
-  
+  const [statusMsg, setStatusMsg] = useState<string | null>(null);
+
+  // Direct Franchise Event Fan-Out Form
+  const [fanFranchiseId, setFanFranchiseId] = useState<string>(items[0]?.id ? String(items[0].id) : '');
+  const [fanTitle, setFanTitle] = useState('');
+  const [fanDate, setFanDate] = useState('');
+  const [fanTime, setFanTime] = useState('');
+  const [fanCategory, setFanCategory] = useState('Family Friendly');
+  const [fanOfficialUrl, setFanOfficialUrl] = useState('');
+  const [fanRegUrl, setFanRegUrl] = useState('');
+  const [fanDetails, setFanDetails] = useState('');
+
   const [selectedFranchiseId, setSelectedFranchiseId] = useState<number | null>(null);
   const [franchiseLocs, setFranchiseLocs] = useState<any[]>([]);
   const [appendLocs, setAppendLocs] = useState('');
-  
+
   const router = useRouter();
 
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsProcessing(true);
+    setStatusMsg(null);
     const { createFranchiseAction } = await import('./actions');
-    await createFranchiseAction(name, email, locations);
-    setName('');
-    setEmail('');
-    setLocations('');
+    const res: any = await createFranchiseAction(name, email, locations, eventsUrl);
+    if (res?.success) {
+      setStatusMsg(res.message || 'Franchise created.');
+      setName('');
+      setEmail('');
+      setEventsUrl('');
+      setLocations('');
+    } else {
+      alert('Error: ' + (res?.error || 'Failed to create franchise'));
+    }
+    setIsProcessing(false);
+    router.refresh();
+  };
+
+  const handleEnqueueFanout = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!fanFranchiseId) return;
+    setIsProcessing(true);
+    setStatusMsg(null);
+    const { createFranchiseFanoutJobAction } = await import('./actions');
+    const res: any = await createFranchiseFanoutJobAction(Number(fanFranchiseId), {
+      title: fanTitle,
+      eventDate: fanDate,
+      startTime: fanTime,
+      category: fanCategory,
+      details: fanDetails,
+      officialInfoUrl: fanOfficialUrl || null,
+      registrationUrl: fanRegUrl || null,
+    });
+    if (res?.success) {
+      setStatusMsg(res.message || 'Fan-out job queued!');
+      setFanTitle('');
+      setFanDate('');
+      setFanTime('');
+      setFanDetails('');
+    } else {
+      alert('Could not queue fan-out: ' + (res?.error || 'Unknown error'));
+    }
+    setIsProcessing(false);
+    router.refresh();
+  };
+
+  const handleRunBatchNow = async (jobId?: number) => {
+    setIsProcessing(true);
+    setStatusMsg(null);
+    const { runFranchiseFanoutBatchNowAction } = await import('./actions');
+    const res: any = await runFranchiseFanoutBatchNowAction(jobId);
+    if (res?.message) setStatusMsg(res.message);
+    if (res?.success === false && res?.error) alert('Batch error: ' + res.error);
+    setIsProcessing(false);
+    router.refresh();
+  };
+
+  const handleCancelJob = async (jobId: number) => {
+    setIsProcessing(true);
+    const { cancelFranchiseFanoutJobAction } = await import('./actions');
+    await cancelFranchiseFanoutJobAction(jobId);
+    setIsProcessing(false);
+    router.refresh();
+  };
+
+  const handleVerifyLocs = async (franchiseId: number) => {
+    setIsProcessing(true);
+    setStatusMsg(null);
+    const { verifyFranchiseLocationsAction } = await import('./actions');
+    const res: any = await verifyFranchiseLocationsAction(franchiseId);
+    if (res?.success) setStatusMsg(res.message || 'Verification complete.');
+    else alert('Verify failed: ' + (res?.error || 'Unknown error'));
     setIsProcessing(false);
     router.refresh();
   };
@@ -367,91 +444,267 @@ export function FranchiseBuilder({ items }: { items: any[] }) {
     e.preventDefault();
     if (!selectedFranchiseId) return;
     setIsProcessing(true);
+    setStatusMsg(null);
     const { appendFranchiseLocationsAction, getFranchiseLocationsAction } = await import('./actions');
-    await appendFranchiseLocationsAction(selectedFranchiseId, appendLocs);
-    setAppendLocs('');
-    
-    // Refresh the list
-    const res = await getFranchiseLocationsAction(selectedFranchiseId);
-    if (res.success) setFranchiseLocs(res.locations || []);
-    
+    const res: any = await appendFranchiseLocationsAction(selectedFranchiseId, appendLocs);
+    if (res?.success) {
+      setStatusMsg(res.message || 'Locations added.');
+      setAppendLocs('');
+      const refreshed = await getFranchiseLocationsAction(selectedFranchiseId);
+      if (refreshed.success) setFranchiseLocs(refreshed.locations || []);
+    } else {
+      alert('Append failed: ' + (res?.error || 'Unknown error'));
+    }
     setIsProcessing(false);
     router.refresh();
   };
 
-  return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-        <h2 className="text-lg font-black text-slate-900 mb-4 uppercase">Create Franchise Library</h2>
-        <form onSubmit={handleCreate} className="space-y-4">
-          <div>
-            <label className="block text-xs font-bold text-gray-700 mb-1 uppercase">Franchise Name</label>
-            <input required type="text" value={name} onChange={e => setName(e.target.value)} placeholder="e.g. Bass Pro Shops" className="w-full p-2 border rounded" />
-          </div>
-          <div>
-            <label className="block text-xs font-bold text-gray-700 mb-1 uppercase">Corporate Email</label>
-            <input required type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="e.g. corporate@basspro.com" className="w-full p-2 border rounded" />
-          </div>
-          <div>
-            <label className="block text-xs font-bold text-gray-700 mb-1 uppercase">Paste Location List (City, State)</label>
-            <textarea required value={locations} onChange={e => setLocations(e.target.value)} placeholder="Charlotte NC, Raleigh NC..." rows={6} className="w-full p-2 border rounded text-sm" />
-          </div>
-          <button disabled={isProcessing} type="submit" className="w-full bg-slate-900 text-white font-bold py-3 rounded-lg uppercase">
-            {isProcessing ? 'Building Library...' : 'Build Franchise Library'}
-          </button>
-        </form>
-      </div>
+  const selectedChain = items.find((f) => String(f.id) === fanFranchiseId);
 
-      <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-        <h2 className="text-lg font-black text-slate-900 mb-4 uppercase">Existing Libraries</h2>
-        <div className="space-y-3 max-h-[700px] overflow-y-auto">
-          {items.map(f => (
-            <div key={f.id} className="p-3 border rounded bg-gray-50">
-              <div className="flex justify-between items-center">
-                <div>
-                  <h3 className="font-bold text-gray-900">{f.name}</h3>
-                  <p className="text-xs text-gray-500">{f.corporate_email}</p>
-                </div>
-                <div className="flex flex-col items-end gap-1">
-                  <span className="bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-0.5 rounded">
-                    {f.location_count || 0} Locations
-                  </span>
-                  <button 
-                    onClick={() => handleManage(f.id)} 
-                    disabled={isProcessing}
-                    className="text-[10px] bg-slate-200 hover:bg-slate-300 text-slate-800 px-2 py-0.5 rounded font-bold uppercase transition"
-                  >
-                    {selectedFranchiseId === f.id ? 'Close' : 'Manage'}
-                  </button>
-                </div>
-              </div>
-              
-              {selectedFranchiseId === f.id && (
-                <div className="mt-4 pt-4 border-t border-gray-200">
-                  <h4 className="text-xs font-bold uppercase text-slate-700 mb-2">Locations List</h4>
-                  <div className="max-h-[200px] overflow-y-auto border rounded bg-white p-2 text-xs mb-3">
-                    {franchiseLocs.length === 0 ? <p className="text-gray-400 italic">No locations found.</p> : (
-                      franchiseLocs.map(loc => (
-                        <div key={loc.id} className="flex justify-between items-center py-1 border-b last:border-0 hover:bg-gray-50">
-                          <span className="truncate pr-2">{loc.city_name}, {loc.state_name} <span className="text-gray-400">({loc.local_address})</span></span>
-                          <button onClick={() => handleDeleteLoc(loc.id)} disabled={isProcessing} className="text-red-600 hover:text-red-800 font-bold px-1">X</button>
-                        </div>
-                      ))
-                    )}
-                  </div>
-                  
-                  <form onSubmit={handleAppendLocs} className="space-y-2 border-t pt-3">
-                    <label className="block text-[10px] font-bold text-gray-700 uppercase">Append More Locations</label>
-                    <textarea required value={appendLocs} onChange={e => setAppendLocs(e.target.value)} placeholder="Paste new locations here..." rows={3} className="w-full p-2 border rounded text-xs" />
-                    <button disabled={isProcessing} type="submit" className="w-full bg-blue-600 text-white font-bold py-1.5 rounded text-xs uppercase">
-                      Add to Library
-                    </button>
-                  </form>
-                </div>
+  return (
+    <div className="space-y-6">
+      {statusMsg && (
+        <div className="p-3 bg-emerald-50 border border-emerald-300 text-emerald-900 rounded-xl text-xs font-bold">
+          {statusMsg}
+        </div>
+      )}
+
+      {/* Row 1: Direct Franchise Event Fan-Out Publisher & Live Cron Queue */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="bg-white p-6 rounded-xl border-2 border-indigo-200 shadow-sm">
+          <h2 className="text-lg font-black text-slate-900 mb-1 uppercase">Queue Franchise-Wide Event</h2>
+          <p className="text-xs text-slate-500 mb-4">
+            Drains automatically via the 5-minute staggered cron (150 stores/batch, ~1,800/hr) through <code>publishEvent()</code>.
+          </p>
+          <form onSubmit={handleEnqueueFanout} className="space-y-3">
+            <div>
+              <label className="block text-[11px] font-bold text-gray-700 mb-1 uppercase">Franchise Chain</label>
+              <select
+                required
+                value={fanFranchiseId}
+                onChange={(e) => {
+                  setFanFranchiseId(e.target.value);
+                  const found = items.find((f) => String(f.id) === e.target.value);
+                  if (found?.events_url && !fanOfficialUrl) setFanOfficialUrl(found.events_url);
+                }}
+                className="w-full p-2 border rounded text-sm font-semibold"
+              >
+                <option value="">-- Select Franchise --</option>
+                {items.map((f) => (
+                  <option key={f.id} value={f.id}>
+                    {f.name} ({f.verified_count || 0}/{f.location_count || 0} verified stores)
+                  </option>
+                ))}
+              </select>
+              {selectedChain?.schedule_notes && (
+                <p className="text-[11px] text-indigo-700 mt-1">{selectedChain.schedule_notes}</p>
               )}
             </div>
-          ))}
-          {items.length === 0 && <p className="text-sm text-gray-500">No franchises added yet.</p>}
+            <div>
+              <label className="block text-[11px] font-bold text-gray-700 mb-1 uppercase">Official Event Title</label>
+              <input required type="text" value={fanTitle} onChange={(e) => setFanTitle(e.target.value)} placeholder="e.g. Lowe's Kids Workshop: Build a Holiday Sleigh" className="w-full p-2 border rounded text-sm" />
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <div>
+                <label className="block text-[11px] font-bold text-gray-700 mb-1 uppercase">Verified Event Date</label>
+                <input required type="date" value={fanDate} onChange={(e) => setFanDate(e.target.value)} className="w-full p-2 border rounded text-sm" />
+              </div>
+              <div>
+                <label className="block text-[11px] font-bold text-gray-700 mb-1 uppercase">Confirmed Start Time</label>
+                <input required type="text" value={fanTime} onChange={(e) => setFanTime(e.target.value)} placeholder="e.g. 10:00 AM - 1:00 PM" className="w-full p-2 border rounded text-sm" />
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <div>
+                <label className="block text-[11px] font-bold text-gray-700 mb-1 uppercase">Category</label>
+                <input type="text" value={fanCategory} onChange={(e) => setFanCategory(e.target.value)} className="w-full p-2 border rounded text-sm" />
+              </div>
+              <div>
+                <label className="block text-[11px] font-bold text-gray-700 mb-1 uppercase">Official Events URL</label>
+                <input type="url" value={fanOfficialUrl} onChange={(e) => setFanOfficialUrl(e.target.value)} placeholder="https://www.lowes.com/..." className="w-full p-2 border rounded text-sm" />
+              </div>
+            </div>
+            <div>
+              <label className="block text-[11px] font-bold text-gray-700 mb-1 uppercase">Registration URL (optional)</label>
+              <input type="url" value={fanRegUrl} onChange={(e) => setFanRegUrl(e.target.value)} placeholder="https://..." className="w-full p-2 border rounded text-sm" />
+            </div>
+            <div>
+              <label className="block text-[11px] font-bold text-gray-700 mb-1 uppercase">Official Event Description</label>
+              <textarea required value={fanDetails} onChange={(e) => setFanDetails(e.target.value)} rows={3} placeholder="Real description from the chain's official event page..." className="w-full p-2 border rounded text-sm" />
+            </div>
+            <button disabled={isProcessing || !fanFranchiseId} type="submit" className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-lg uppercase text-xs tracking-wider disabled:opacity-50">
+              {isProcessing ? 'Queueing...' : 'Enqueue Franchise Fan-Out'}
+            </button>
+          </form>
+        </div>
+
+        <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+          <div className="flex justify-between items-center mb-4">
+            <h2 className="text-lg font-black text-slate-900 uppercase">Fan-Out Cron Queue</h2>
+            <button
+              onClick={() => handleRunBatchNow()}
+              disabled={isProcessing}
+              className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white text-[10px] font-bold uppercase rounded disabled:opacity-50"
+            >
+              Run Next Batch Now
+            </button>
+          </div>
+          <div className="space-y-3 max-h-[460px] overflow-y-auto">
+            {jobs.length === 0 ? (
+              <p className="text-sm text-gray-500">No fan-out jobs queued yet.</p>
+            ) : (
+              jobs.map((j) => {
+                const pct = j.total_locations > 0 ? Math.min(100, Math.round((j.processed_count / j.total_locations) * 100)) : 0;
+                return (
+                  <div key={j.id} className="p-3 border rounded-lg bg-gray-50 space-y-1.5">
+                    <div className="flex justify-between items-start gap-2">
+                      <div>
+                        <p className="text-xs font-black text-slate-900">
+                          #{j.id} • {j.franchise_name}: {j.title}
+                        </p>
+                        <p className="text-[11px] text-gray-500">
+                          {j.event_date ? new Date(j.event_date).toISOString().slice(0, 10) : ''} @ {j.start_time}
+                        </p>
+                      </div>
+                      <span
+                        className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded ${
+                          j.status === 'completed'
+                            ? 'bg-emerald-100 text-emerald-800'
+                            : j.status === 'cancelled'
+                            ? 'bg-gray-200 text-gray-700'
+                            : 'bg-amber-100 text-amber-800'
+                        }`}
+                      >
+                        {j.status}
+                      </span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
+                      <div className="bg-indigo-600 h-2 transition-all" style={{ width: `${pct}%` }} />
+                    </div>
+                    <div className="flex flex-wrap justify-between items-center text-[10px] text-gray-600 font-semibold gap-1">
+                      <span>
+                        {j.processed_count}/{j.total_locations} ({pct}%) — Live: {j.published_count} | Dup: {j.duplicate_count} | Pending: {j.pending_count} | Rej: {j.rejected_count}
+                      </span>
+                      {(j.status === 'queued' || j.status === 'running') && (
+                        <div className="flex gap-1.5">
+                          <button onClick={() => handleRunBatchNow(j.id)} disabled={isProcessing} className="text-indigo-700 hover:underline font-bold">
+                            Step
+                          </button>
+                          <button onClick={() => handleCancelJob(j.id)} disabled={isProcessing} className="text-red-600 hover:underline font-bold">
+                            Cancel
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                    {j.error_summary && <p className="text-[10px] text-red-700 break-words">{j.error_summary}</p>}
+                  </div>
+                );
+              })
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Row 2: Create Franchise Library & Existing Store Libraries */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+          <h2 className="text-lg font-black text-slate-900 mb-4 uppercase">Create Franchise Library</h2>
+          <form onSubmit={handleCreate} className="space-y-4">
+            <div>
+              <label className="block text-xs font-bold text-gray-700 mb-1 uppercase">Franchise Name</label>
+              <input required type="text" value={name} onChange={e => setName(e.target.value)} placeholder="e.g. The Home Depot" className="w-full p-2 border rounded" />
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-gray-700 mb-1 uppercase">Corporate / Admin Email</label>
+              <input required type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="e.g. events@chain.com" className="w-full p-2 border rounded" />
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-gray-700 mb-1 uppercase">Official Corporate Events URL (optional)</label>
+              <input type="url" value={eventsUrl} onChange={e => setEventsUrl(e.target.value)} placeholder="https://www.homedepot.com/c/kids" className="w-full p-2 border rounded text-sm" />
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-gray-700 mb-1 uppercase">Paste Store Addresses (Pipe, CSV, or 4-Line Blocks)</label>
+              <textarea value={locations} onChange={e => setLocations(e.target.value)} placeholder="Store Name | 123 Main St | Charlotte | NC | 28202" rows={5} className="w-full p-2 border rounded text-sm" />
+            </div>
+            <button disabled={isProcessing} type="submit" className="w-full bg-slate-900 text-white font-bold py-3 rounded-lg uppercase">
+              {isProcessing ? 'Building Library...' : 'Build Franchise Library'}
+            </button>
+          </form>
+        </div>
+
+        <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+          <h2 className="text-lg font-black text-slate-900 mb-4 uppercase">Existing Libraries</h2>
+          <div className="space-y-3 max-h-[700px] overflow-y-auto">
+            {items.map(f => (
+              <div key={f.id} className="p-3 border rounded bg-gray-50">
+                <div className="flex justify-between items-start gap-2">
+                  <div>
+                    <h3 className="font-bold text-gray-900">{f.name}</h3>
+                    <p className="text-xs text-gray-500">{f.corporate_email}</p>
+                    {f.events_url && (
+                      <a href={f.events_url} target="_blank" rel="noreferrer" className="text-[11px] text-blue-600 hover:underline block truncate max-w-[260px]">
+                        {f.events_url}
+                      </a>
+                    )}
+                    {f.schedule_notes && <p className="text-[10px] text-gray-500 mt-1">{f.schedule_notes}</p>}
+                  </div>
+                  <div className="flex flex-col items-end gap-1 shrink-0">
+                    <span className="bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-0.5 rounded">
+                      {f.verified_count || 0}/{f.location_count || 0} Verified
+                    </span>
+                    <div className="flex gap-1">
+                      {(f.location_count || 0) > (f.verified_count || 0) && (
+                        <button
+                          onClick={() => handleVerifyLocs(f.id)}
+                          disabled={isProcessing}
+                          className="text-[10px] bg-emerald-100 hover:bg-emerald-200 text-emerald-800 px-2 py-0.5 rounded font-bold uppercase transition"
+                        >
+                          Verify
+                        </button>
+                      )}
+                      <button
+                        onClick={() => handleManage(f.id)}
+                        disabled={isProcessing}
+                        className="text-[10px] bg-slate-200 hover:bg-slate-300 text-slate-800 px-2 py-0.5 rounded font-bold uppercase transition"
+                      >
+                        {selectedFranchiseId === f.id ? 'Close' : 'Manage'}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                {selectedFranchiseId === f.id && (
+                  <div className="mt-4 pt-4 border-t border-gray-200">
+                    <h4 className="text-xs font-bold uppercase text-slate-700 mb-2">Locations List ({franchiseLocs.length})</h4>
+                    <div className="max-h-[220px] overflow-y-auto border rounded bg-white p-2 text-xs mb-3">
+                      {franchiseLocs.length === 0 ? <p className="text-gray-400 italic">No locations found.</p> : (
+                        franchiseLocs.map(loc => (
+                          <div key={loc.id} className="flex justify-between items-center py-1 border-b last:border-0 hover:bg-gray-50 gap-2">
+                            <span className="truncate pr-2">
+                              {loc.location_verified_at ? '✓ ' : '⚠ '}
+                              {loc.store_name ? <b>{loc.store_name}: </b> : null}
+                              {loc.local_address || `${loc.city_name}, ${loc.state_name}`}
+                              {loc.location_verify_error && <span className="text-red-600 ml-1">({loc.location_verify_error})</span>}
+                            </span>
+                            <button onClick={() => handleDeleteLoc(loc.id)} disabled={isProcessing} className="text-red-600 hover:text-red-800 font-bold px-1 shrink-0">X</button>
+                          </div>
+                        ))
+                      )}
+                    </div>
+
+                    <form onSubmit={handleAppendLocs} className="space-y-2 border-t pt-3">
+                      <label className="block text-[10px] font-bold text-gray-700 uppercase">Append More Locations (Pipe, CSV, or 4-Line Blocks)</label>
+                      <textarea required value={appendLocs} onChange={e => setAppendLocs(e.target.value)} placeholder="Store Name | 123 Main St | Charlotte | NC | 28202" rows={3} className="w-full p-2 border rounded text-xs" />
+                      <button disabled={isProcessing} type="submit" className="w-full bg-blue-600 text-white font-bold py-1.5 rounded text-xs uppercase">
+                        Add & Verify Locations
+                      </button>
+                    </form>
+                  </div>
+                )}
+              </div>
+            ))}
+            {items.length === 0 && <p className="text-sm text-gray-500">No franchises added yet.</p>}
+          </div>
         </div>
       </div>
     </div>

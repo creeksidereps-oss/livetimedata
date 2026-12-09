@@ -183,10 +183,36 @@ export function calculateTitleSimilarity(titleA: string, titleB: string, venueA?
 }
 
 /**
+ * Extracts a normalized primary street house number from an address's street segment,
+ * supporting both leading ("8192 South Tryon St") and trailing ("Drottninggatan 12") formats.
+ * Returns null if no clear street house number is present (e.g. generic location or highway only).
+ */
+export function extractStreetNumber(address?: string | null): string | null {
+  if (!address) return null;
+  const raw = String(address).trim();
+  if (!raw || raw.toLowerCase() === 'null' || raw.length < 5) return null;
+  // Use the street line (before the first comma or pipe)
+  const streetSeg = raw.split(/[,|\n]/)[0].trim();
+  if (!streetSeg) return null;
+  // Leading house number: "8192 South Tryon St", "100A Main St"
+  const leading = streetSeg.match(/^(\d{1,6})[a-zA-Z]?\s+(?!nd\b|rd\b|st\b|th\b)[a-zA-Z\u00C0-\u024F]/);
+  if (leading) return leading[1];
+  // Trailing house number (European style): "Drottninggatan 12", "Rue de Rivoli 44B"
+  // Exclude highway/route designators like "Hwy 51", "US 70", "Route 66", "Exit 90", "Suite 200"
+  const trailing = streetSeg.match(/\b([a-zA-Z\u00C0-\u024F]{3,})\s+(\d{1,5})[a-zA-Z]?$/);
+  if (trailing && !/^(hwy|highway|route|rte|rt|us|sr|cr|nc|sc|va|tx|ca|fl|ny|exit|mile|suite|ste|apt|unit|bldg|building|room|rm|floor|flr|lot|box|po)$/i.test(trailing[1])) {
+    return trailing[2];
+  }
+  return null;
+}
+
+/**
  * Evaluates whether two event records are duplicate listings of the same event.
  * 
- * CRITICAL RULE:
- * Explicit start times > 30 minutes apart are guaranteed DISTINCT (returns isDuplicate: false).
+ * CRITICAL RULES:
+ * - Explicit start times > 30 minutes apart are guaranteed DISTINCT (returns isDuplicate: false).
+ * - Two different verified street house numbers in the same city (e.g. two franchise stores
+ *   or two yard sales at different addresses) are guaranteed DISTINCT (returns isDuplicate: false).
  */
 export function areEventsDuplicates(evA: EventLike, evB: EventLike): {
   isDuplicate: boolean;
@@ -238,6 +264,19 @@ export function areEventsDuplicates(evA: EventLike, evB: EventLike): {
 
   const sameSpecificVenue = !isGenericA && !isGenericB && venueA.length > 3 && venueB.length > 3 && (venueA.includes(venueB) || venueB.includes(venueA));
   const sameSpecificAddr = addrA.length > 5 && addrB.length > 5 && addrA !== 'null' && addrB !== 'null' && (addrA.includes(addrB) || addrB.includes(addrA));
+
+  // Distinct physical street addresses (e.g. two Lowe's stores in the same city) are NEVER duplicates.
+  if (!sameSpecificAddr) {
+    const numA = extractStreetNumber(addrA);
+    const numB = extractStreetNumber(addrB);
+    if (numA && numB && numA !== numB) {
+      return {
+        isDuplicate: false,
+        confidence: 0,
+        reason: `Different street addresses (${numA} vs ${numB})`,
+      };
+    }
+  }
 
   // 5. Title Similarity with venue stripping
   const sim = calculateTitleSimilarity(evA.title, evB.title, evA.venue, evB.venue);

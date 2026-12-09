@@ -3,6 +3,9 @@
 import { sql } from '@vercel/postgres';
 import { revalidatePath } from 'next/cache';
 import { publishEvent, type IntakeResult } from '@/lib/events/intake/publishEvent';
+import { parseFranchiseLocationsInput } from '@/lib/events/franchise/parseLocations';
+import { verifyFranchiseLocations } from '@/lib/events/franchise/verifyLocations';
+import { enqueueFranchiseFanout, processFranchiseFanoutBatch, type FranchiseEventPayload } from '@/lib/events/franchise/fanout';
 
 // Mock Amazon SES Wrapper
 async function sendSesNotification(email: string, title: string) {
@@ -291,51 +294,41 @@ export async function massReleaseAction(items: any[]) {
   }
 }
 
-export async function createFranchiseAction(name: string, email: string, rawLocations: string) {
+export async function createFranchiseAction(name: string, email: string, rawLocations: string, eventsUrl?: string, scheduleNotes?: string) {
   try {
     const res = await sql`
-      INSERT INTO franchises (name, corporate_email) 
-      VALUES (${name}, ${email}) 
+      INSERT INTO franchises (name, corporate_email, events_url, schedule_notes)
+      VALUES (${name.trim()}, ${email.trim()}, ${eventsUrl?.trim() || null}, ${scheduleNotes?.trim() || null})
       RETURNING id
     `;
     const franchiseId = res.rows[0].id;
 
-    const locs = rawLocations.split(/[\n;]+/).map(s => s.trim()).filter(Boolean);
-    
-    for (const loc of locs) {
-      // If the location has pipe characters (like from a scraped table), try to extract just city/state
-      if (loc.includes('|')) {
-        const parts = loc.split('|').map(s => s.trim());
-        // Usually looks like "City Name | 123 Address | City | State | Zip"
-        // Try to find the 2-letter state
-        let state = parts.find(p => p.length === 2 && /^[A-Z]{2}$/i.test(p));
-        let city = parts[0]; 
-        
-        await sql`
-          INSERT INTO franchise_locations (franchise_id, city_name, state_name, local_address)
-          VALUES (${franchiseId}, ${city}, ${state || null}, ${loc})
-        `;
-      } else {
-        const parts = loc.split(/[\s,]+/);
-        let state = parts.length > 1 ? parts.pop() : '';
-        if (state && state.length !== 2) {
-          parts.push(state);
-          state = '';
-        }
-        const city = parts.join(' ').trim();
-        if (city) {
-          await sql`
-            INSERT INTO franchise_locations (franchise_id, city_name, state_name, local_address)
-            VALUES (${franchiseId}, ${city}, ${state || null}, ${loc})
-          `;
-        }
-      }
+    const { locations, skippedLines } = parseFranchiseLocationsInput(rawLocations || '');
+    let inserted = 0;
+    for (const loc of locations) {
+      await sql`
+        INSERT INTO franchise_locations
+          (franchise_id, store_name, street_address, city_name, state_name, postal_code, country_code, store_url, local_address, is_active)
+        VALUES
+          (${franchiseId}, ${loc.storeName}, ${loc.streetAddress}, ${loc.cityName}, ${loc.stateName}, ${loc.postalCode}, ${loc.countryCode}, ${loc.storeUrl}, ${loc.localAddress}, TRUE)
+      `;
+      inserted++;
     }
+
+    // Verify first batch immediately (remaining can be verified via button or cron)
+    const verify = inserted > 0 ? await verifyFranchiseLocations(franchiseId, { limit: 100, concurrency: 6 }) : null;
     revalidatePath('/admin/curation');
-    return { success: true };
-  } catch (err) {
+    return {
+      success: true,
+      franchiseId,
+      inserted,
+      skipped: skippedLines.length,
+      verified: verify?.verified || 0,
+      message: `Created ${name}: ${inserted} store(s) imported (${skippedLines.length} non-address lines skipped${verify ? `, ${verify.verified}/${verify.checked} verified` : ''}).`,
+    };
+  } catch (err: any) {
     console.error('Create Franchise Failed:', err);
-    return { success: false, error: 'Database error' };
+    return { success: false, error: err?.message || 'Database error' };
   }
 }
 
@@ -345,70 +338,120 @@ export async function adminOverrideMassPublishAction(eventId: number, franchiseI
     const originalEvent = eventRes.rows[0];
     if (!originalEvent) throw new Error("Event not found");
 
-    const locsRes = await sql`SELECT * FROM franchise_locations WHERE franchise_id = ${franchiseId}`;
-    const locations = locsRes.rows;
-    if (locations.length === 0) {
-      throw new Error(`Cannot mass publish: Zero locations found in the franchise library (ID: ${franchiseId}). Please rebuild the Franchise in the Franchises tab.`);
-    }
+    const eventDateStr =
+      originalEvent.event_date instanceof Date
+        ? originalEvent.event_date.toISOString().slice(0, 10)
+        : String(originalEvent.event_date || '').slice(0, 10);
 
-    const counts = { published: 0, pending_review: 0, duplicate: 0, rejected: 0, retry: 0 };
-    const problems: string[] = [];
-    for (const loc of locations) {
-      if (loc.city_name === originalEvent.city_name && loc.state_name === originalEvent.state_name) continue;
+    const enq = await enqueueFranchiseFanout(franchiseId, {
+      title: originalEvent.title,
+      details: originalEvent.details || '',
+      category: originalEvent.category || 'Family Friendly',
+      venue: originalEvent.venue,
+      hostingEntity: originalEvent.hosting_entity,
+      startTime: originalEvent.start_time,
+      eventDate: eventDateStr,
+      officialInfoUrl: originalEvent.official_info_url,
+      registrationUrl: originalEvent.registration_url,
+      affiliateUrl: originalEvent.affiliate_url,
+      eventFlyerUrl: originalEvent.event_flyer_url,
+      contactEmail: originalEvent.contact_email,
+      contactPhone: originalEvent.contact_phone,
+      socialUrls: originalEvent.social_urls,
+      userName: originalEvent.user_name,
+      userEmail: originalEvent.user_email,
+      userPhone: originalEvent.user_phone,
+      seedEventId: eventId,
+    });
 
-      // Location = the franchise location row exactly as entered (no defaults).
-      const localAddress = loc.local_address ? String(loc.local_address).replace(/\s*\|\s*/g, ', ') : null;
-      const result = await publishEvent({
-        origin: 'admin_curation',
-        title: originalEvent.title,
-        details: originalEvent.details,
-        category: originalEvent.category,
-        venue: originalEvent.venue,
-        venueAddress: localAddress,
-        hostingEntity: originalEvent.hosting_entity,
-        startTime: originalEvent.start_time,
-        eventDate: originalEvent.event_date,
-        location: {
-          city: loc.city_name || null,
-          region: loc.state_name || null,
-          address: localAddress,
-        },
-        source: 'Corporate Franchise Fan Out',
-        franchiseId,
-        affiliateUrl: originalEvent.affiliate_url,
-        registrationUrl: originalEvent.registration_url,
-        userName: originalEvent.user_name,
-        userEmail: originalEvent.user_email,
-        userPhone: originalEvent.user_phone,
-        contactEmail: originalEvent.contact_email,
-        contactPhone: originalEvent.contact_phone,
-        officialInfoUrl: originalEvent.official_info_url,
-        socialUrls: originalEvent.social_urls,
-        eventFlyerUrl: originalEvent.event_flyer_url,
-      });
-      counts[result.outcome]++;
-      if (result.outcome !== 'published' && result.outcome !== 'duplicate') {
-        problems.push(`${loc.city_name || '?'}${loc.state_name ? ', ' + loc.state_name : ''}: ${describeIntake(result)}`);
-      }
+    if (!enq.ok) {
+      return { success: false, error: enq.error };
     }
 
     await sql`UPDATE events SET status = 'approved', updated_at = NOW() WHERE id = ${eventId}`;
     revalidatePath('/admin/curation');
-    const summary = `Fan-out: ${counts.published} published, ${counts.pending_review} pending review, ${counts.duplicate} duplicates, ${counts.rejected} rejected, ${counts.retry} retry later.`;
-    if (counts.rejected || counts.retry) {
-      // success:false makes the curation UI alert the admin with the per-location reasons.
-      return { success: false, error: `${summary}\n${problems.join('\n')}`, counts };
-    }
-    return { success: true, counts, message: problems.length ? `${summary}\n${problems.join('\n')}` : summary };
+    return {
+      success: true,
+      jobId: enq.jobId,
+      totalLocations: enq.totalLocations,
+      message: `Queued Franchise Fan-Out Job #${enq.jobId} for ${enq.totalLocations} stores. Our 5-minute staggered cron will publish in safe batches of 150 stores (view live progress in the Franchises tab).`,
+    };
   } catch (error: any) {
     console.error('Admin Override Failed:', error);
     return { success: false, error: error.message || 'Database error' };
   }
 }
 
+export async function createFranchiseFanoutJobAction(franchiseId: number, payload: FranchiseEventPayload) {
+  try {
+    const enq = await enqueueFranchiseFanout(franchiseId, payload);
+    if (!enq.ok) return { success: false, error: enq.error };
+    revalidatePath('/admin/curation');
+    return {
+      success: true,
+      jobId: enq.jobId,
+      totalLocations: enq.totalLocations,
+      message: `Queued Fan-Out Job #${enq.jobId} for ${enq.totalLocations} stores. The 5-minute cron will drain 150 stores per tick automatically.`,
+    };
+  } catch (error: any) {
+    console.error('Create Franchise Fan-Out Job Failed:', error);
+    return { success: false, error: error?.message || 'Database error' };
+  }
+}
+
+export async function runFranchiseFanoutBatchNowAction(jobId?: number) {
+  try {
+    const res = await processFranchiseFanoutBatch({ batchSize: 100, maxDurationMs: 45_000, jobId });
+    revalidatePath('/admin/curation');
+    if (res.idle) {
+      return { success: true, message: 'No queued fan-out jobs ready to process right now.' };
+    }
+    return {
+      success: !res.error,
+      error: res.error,
+      message: `Job #${res.jobId} (${res.franchiseName}): processed ${res.processed} stores (${res.published} live, ${res.duplicate} dup, ${res.pending} pending, ${res.rejected} rejected)${res.completed ? ' — COMPLETED!' : ' — more remaining for next cron tick.'}`,
+    };
+  } catch (error: any) {
+    console.error('Run Fan-Out Batch Failed:', error);
+    return { success: false, error: error?.message || 'Batch error' };
+  }
+}
+
+export async function cancelFranchiseFanoutJobAction(jobId: number) {
+  try {
+    await sql`UPDATE franchise_fanout_jobs SET status = 'cancelled', locked_until = NULL, updated_at = NOW() WHERE id = ${jobId} AND status IN ('queued', 'running')`;
+    revalidatePath('/admin/curation');
+    return { success: true };
+  } catch (error: any) {
+    console.error('Cancel Fan-Out Job Failed:', error);
+    return { success: false, error: error?.message || 'Database error' };
+  }
+}
+
+export async function verifyFranchiseLocationsAction(franchiseId: number) {
+  try {
+    const summary = await verifyFranchiseLocations(franchiseId, { limit: 200, concurrency: 6 });
+    revalidatePath('/admin/curation');
+    return {
+      success: true,
+      message: `Verified ${summary.verified}/${summary.checked} locations (${summary.failed} failed).`,
+      ...summary,
+    };
+  } catch (error: any) {
+    console.error('Verify Franchise Locations Failed:', error);
+    return { success: false, error: error?.message || 'Database error' };
+  }
+}
+
 export async function getFranchiseLocationsAction(franchiseId: number) {
   try {
-    const { rows } = await sql`SELECT * FROM franchise_locations WHERE franchise_id = ${franchiseId} ORDER BY state_name, city_name ASC`;
+    const { rows } = await sql`
+      SELECT id, store_name, street_address, city_name, state_name, postal_code, country_code,
+             local_address, city_slug, location_verified_at, location_verify_error, is_active
+      FROM franchise_locations
+      WHERE franchise_id = ${franchiseId}
+      ORDER BY state_name, city_name, id ASC
+    `;
     return { success: true, locations: rows };
   } catch (error: any) {
     console.error('Failed to get franchise locations:', error);
@@ -429,35 +472,48 @@ export async function deleteFranchiseLocationAction(locationId: number) {
 
 export async function appendFranchiseLocationsAction(franchiseId: number, rawLocations: string) {
   try {
-    const locs = rawLocations.split(/[\n;]+/).map(s => s.trim()).filter(Boolean);
-    
-    for (const loc of locs) {
-      if (loc.includes('|')) {
-        const parts = loc.split('|').map(s => s.trim());
-        let state = parts.find(p => p.length === 2 && /^[A-Z]{2}$/i.test(p));
-        let city = parts[0]; 
-        await sql`
-          INSERT INTO franchise_locations (franchise_id, city_name, state_name, local_address)
-          VALUES (${franchiseId}, ${city}, ${state || null}, ${loc})
-        `;
-      } else {
-        const parts = loc.split(/[\s,]+/);
-        let state = parts.length > 1 ? parts.pop() : '';
-        if (state && state.length !== 2) {
-          parts.push(state);
-          state = '';
-        }
-        const city = parts.join(' ').trim();
-        if (city) {
-          await sql`
-            INSERT INTO franchise_locations (franchise_id, city_name, state_name, local_address)
-            VALUES (${franchiseId}, ${city}, ${state || null}, ${loc})
-          `;
-        }
-      }
+    const { locations, skippedLines } = parseFranchiseLocationsInput(rawLocations || '');
+    if (locations.length === 0) {
+      return { success: false, error: `No valid store street addresses found (${skippedLines.length} lines skipped). Use pipe-delimited, CSV, or 4-line address blocks.` };
     }
+
+    // Load existing normalized street+city keys to avoid inserting duplicate stores
+    const existingRes = await sql`
+      SELECT street_address, city_name, state_name FROM franchise_locations WHERE franchise_id = ${franchiseId}
+    `;
+    const existingKeys = new Set(
+      existingRes.rows.map(
+        (r) => `${String(r.street_address || '').toLowerCase().replace(/[^a-z0-9]/g, '')}|${String(r.city_name || '').toLowerCase().trim()}|${String(r.state_name || '').toLowerCase().trim()}`
+      )
+    );
+
+    let inserted = 0;
+    let duplicates = 0;
+    for (const loc of locations) {
+      const key = `${loc.streetAddress.toLowerCase().replace(/[^a-z0-9]/g, '')}|${loc.cityName.toLowerCase().trim()}|${(loc.stateName || '').toLowerCase().trim()}`;
+      if (existingKeys.has(key)) {
+        duplicates++;
+        continue;
+      }
+      existingKeys.add(key);
+      await sql`
+        INSERT INTO franchise_locations
+          (franchise_id, store_name, street_address, city_name, state_name, postal_code, country_code, store_url, local_address, is_active)
+        VALUES
+          (${franchiseId}, ${loc.storeName}, ${loc.streetAddress}, ${loc.cityName}, ${loc.stateName}, ${loc.postalCode}, ${loc.countryCode}, ${loc.storeUrl}, ${loc.localAddress}, TRUE)
+      `;
+      inserted++;
+    }
+
+    const verify = inserted > 0 ? await verifyFranchiseLocations(franchiseId, { limit: 100, concurrency: 6 }) : null;
     revalidatePath('/admin/curation');
-    return { success: true };
+    return {
+      success: true,
+      inserted,
+      duplicates,
+      skipped: skippedLines.length,
+      message: `Added ${inserted} new store(s) (${duplicates} already existed, ${skippedLines.length} non-address lines skipped${verify ? `, ${verify.verified}/${verify.checked} verified` : ''}).`,
+    };
   } catch (error: any) {
     console.error('Failed to append franchise locations:', error);
     return { success: false, error: error.message };

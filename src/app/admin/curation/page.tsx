@@ -13,6 +13,7 @@ export default async function AdminCurationDashboard({
   const filter = typeof params.filter === 'string' ? params.filter : 'pending';
 
   let items: any[] = [];
+  let fanoutJobs: any[] = [];
   let error: string | null = null;
 
   try {
@@ -58,13 +59,24 @@ export default async function AdminCurationDashboard({
       }
     } else if (tab === 'franchises') {
       const { rows } = await sql`
-        SELECT f.*, COUNT(fl.id) as location_count 
-        FROM franchises f 
-        LEFT JOIN franchise_locations fl ON f.id = fl.franchise_id 
-        GROUP BY f.id 
-        ORDER BY f.created_at DESC
+        SELECT f.*,
+               COUNT(fl.id)::int AS location_count,
+               COUNT(CASE WHEN fl.location_verified_at IS NOT NULL THEN 1 END)::int AS verified_count
+        FROM franchises f
+        LEFT JOIN franchise_locations fl ON f.id = fl.franchise_id AND fl.is_active = TRUE
+        GROUP BY f.id
+        ORDER BY location_count DESC, f.name ASC
       `;
       items = rows;
+
+      const jobsRes = await sql`
+        SELECT j.*, f.name AS franchise_name
+        FROM franchise_fanout_jobs j
+        JOIN franchises f ON f.id = j.franchise_id
+        ORDER BY j.created_at DESC
+        LIMIT 20
+      `;
+      fanoutJobs = jobsRes.rows;
     }
   } catch (err: any) {
     console.error('Raw SQL Fetch Error:', err);
@@ -86,7 +98,7 @@ export default async function AdminCurationDashboard({
             {error}
           </div>
         ) : tab === 'franchises' ? (
-          <FranchiseBuilder items={items} />
+          <FranchiseBuilder items={items} jobs={fanoutJobs} />
         ) : (
           <div>
             {items.length === 0 ? (

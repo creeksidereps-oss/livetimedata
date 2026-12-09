@@ -2,6 +2,7 @@
 // Staggered Spider Lifecycle Worker #3 (Vercel Cron, :10, :25, :40, :55)
 import { NextResponse } from "next/server";
 import { runLifecycleRound } from "@/lib/discovery/spider-lifecycle";
+import { processFranchiseFanoutBatch } from "@/lib/events/franchise/fanout";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 800;
@@ -13,8 +14,12 @@ export async function GET(request: Request) {
   }
 
   try {
+    const franchiseFanout = await processFranchiseFanoutBatch({ batchSize: 150, maxDurationMs: 45_000 }).catch((e) => ({
+      idle: true,
+      error: e?.message || String(e),
+    }));
     const stats = await runLifecycleRound({ startWindowMs: 7 * 60_000, fetchDeadlineMs: 10 * 60_000 });
-    return NextResponse.json({ success: true, ...stats, worker: 3, timestamp: new Date().toISOString() });
+    return NextResponse.json({ success: true, ...stats, franchiseFanout, worker: 3, timestamp: new Date().toISOString() });
   } catch (error: any) {
     console.error("Spider lifecycle worker #3 error:", error);
     return NextResponse.json({ success: false, error: error.message }, { status: 500 });
