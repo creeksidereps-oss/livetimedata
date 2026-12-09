@@ -334,7 +334,33 @@ export async function saffireEvents(cfg: { base: string; monthsAhead?: number })
   return res;
 }
 
+import {
+  boundSchoolEvents,
+  tabroomTournaments,
+  usChessTournaments,
+} from "./school-club-adapters";
+
+export {
+  boundSchoolEvents,
+  tabroomTournaments,
+  usChessTournaments,
+  extractBoundDirectorySchools,
+  extractBoundSchoolMetaFromHtml,
+  isBoundSchoolUrl,
+  isBoundStateDirectoryUrl,
+  isTabroomCalendarUrl,
+  isUsChessUpcomingUrl,
+  parseBoundEventsPayload,
+  parseTabroomDetailHtml,
+  parseTabroomListingTable,
+  parseUsChessDetailHtml,
+  parseUsChessListingPage,
+} from "./school-club-adapters";
+
 export const ADAPTERS: Record<string, (cfg: any) => Promise<AdapterResult>> = {
   simpleview_sitemap: simpleviewSitemap,
   saffire_events: saffireEvents,
+  bound_school: boundSchoolEvents,
+  tabroom_tournaments: tabroomTournaments,
+  uschess_tournaments: usChessTournaments,
 };

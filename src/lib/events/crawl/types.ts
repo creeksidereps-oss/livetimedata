@@ -18,7 +18,10 @@ export type ExtractionStrategy =
   | "sitemap"
   | "embedded_json"
   | "adapter_simpleview_sitemap"
-  | "adapter_saffire";
+  | "adapter_saffire"
+  | "adapter_bound"
+  | "adapter_tabroom"
+  | "adapter_uschess";
 
 export interface ExtractedEvent {
   title: string;
