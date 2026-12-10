@@ -1,9 +1,10 @@
 // src/app/api/cron/refresh-tbd-times/route.ts
 //
 // Daily TBD / TBA Start-Time Refresh Cron (owner Option A policy, Dec 10 2026).
-// Re-crawls source URLs that have upcoming events with unconfirmed/blank start times (prioritizing soonest
-// dates first, when tournament/TV/venue times are announced) and updates `start_time` as soon as an official
-// time appears on the source page. Never fabricates or guesses times; $0 Google spend.
+// Re-crawls all source URLs with upcoming blank/TBD start-time events (prioritizing soonest dates first,
+// when tournament/TV/venue times are announced) and updates `start_time` as soon as an official time
+// appears on the source page. No artificial caps (Rule 10); governed strictly by start/fetch deadlines
+// (Rule 12) with 1 active request per host at a time. Never fabricates times; $0 Google spend.
 
 import { NextResponse } from "next/server";
 import { sql } from "@vercel/postgres";
@@ -49,8 +50,9 @@ export async function GET(request: Request) {
   }
 
   const started = Date.now();
-  const startDeadline = started + 8 * 60_000;  // stop starting new URLs at 8 min
-  const fetchDeadline = started + 10 * 60_000; // stop in-flight page fetches at 10 min
+  const startDeadline = started + 8 * 60_000;  // stop starting new crawls at 8 min (Rule 12)
+  const fetchDeadline = started + 10 * 60_000; // stop in-flight fetches at 10 min
+  const inFlightLimit = parseInt(process.env.SPIDER_IN_FLIGHT || "100", 10);
 
   const stats = {
     sourcesChecked: 0,
@@ -61,76 +63,84 @@ export async function GET(request: Request) {
   };
 
   try {
-    // 1. Prioritize upcoming TBD / blank-time source URLs by soonest event_date first (next 60 days).
-    //    Deduplicate to at most 2 URLs per host per daily run so no single site is hammered.
+    // 1. All upcoming blank/TBD-time source URLs (no row cap, no day-window cap),
+    //    ordered soonest event_date first so imminent games/events are refreshed first.
     const { rows: rawGroups } = await sql.query<TbdSourceGroup>(`
-      WITH tbd_sources AS (
-        SELECT
-          source AS source_url,
-          MIN(event_date::date)::text AS soonest_date,
-          COUNT(*)::int AS tbd_count
-        FROM events
-        WHERE status IN ('live', 'pending_review')
-          AND listing_kind = 'event'
-          AND event_date >= CURRENT_DATE
-          AND event_date <= CURRENT_DATE + INTERVAL '60 days'
-          AND source LIKE 'http%'
-          AND (
-            start_time IS NULL
-            OR TRIM(start_time) = ''
-            OR start_time ~* '\\m(tbd|tba|to be (announced|determined))\\M'
-          )
-        GROUP BY source
-      ),
-      ranked AS (
-        SELECT
-          source_url,
-          soonest_date,
-          tbd_count,
-          ROW_NUMBER() OVER (
-            PARTITION BY regexp_replace(lower(substring(source_url from 'https?://([^/:]+)')), '^www\\.', '')
-            ORDER BY soonest_date ASC, tbd_count DESC
-          ) AS host_rn
-        FROM tbd_sources
-      )
-      SELECT source_url, soonest_date, tbd_count
-      FROM ranked
-      WHERE host_rn <= 2
-      ORDER BY soonest_date ASC, tbd_count DESC
-      LIMIT 400
+      SELECT
+        source AS source_url,
+        MIN(event_date::date)::text AS soonest_date,
+        COUNT(*)::int AS tbd_count
+      FROM events
+      WHERE status IN ('live', 'pending_review')
+        AND listing_kind = 'event'
+        AND event_date >= CURRENT_DATE
+        AND source LIKE 'http%'
+        AND (
+          start_time IS NULL
+          OR TRIM(start_time) = ''
+          OR start_time ~* '\\m(tbd|tba|to be (announced|determined))\\M'
+        )
+      GROUP BY source
+      ORDER BY MIN(event_date::date) ASC, COUNT(*) DESC
     `);
 
     if (rawGroups.length === 0) {
-      return NextResponse.json({ success: true, ...stats, durationMs: Date.now() - started, timestamp: new Date().toISOString() });
+      return NextResponse.json({
+        success: true,
+        ...stats,
+        queuedSources: 0,
+        distinctHosts: 0,
+        durationMs: Date.now() - started,
+        timestamp: new Date().toISOString(),
+      });
     }
 
-    // 2. Crawl with bounded concurrency (10 workers), ensuring at most 1 active request per host at a time.
-    const activeHosts = new Set<string>();
-    const queue = [...rawGroups];
-    const workerCount = Math.min(10, queue.length);
+    // 2. Bucket URLs by host (preserving soonest-date order per host) and process hosts in parallel
+    //    up to SPIDER_IN_FLIGHT (default 100), guaranteeing strictly 1 active request per host at a time.
+    const hostQueues = new Map<string, TbdSourceGroup[]>();
+    for (const g of rawGroups) {
+      const h = hostKey(g.source_url);
+      const list = hostQueues.get(h);
+      if (list) list.push(g);
+      else hostQueues.set(h, [g]);
+    }
 
-    const pickNext = (): TbdSourceGroup | null => {
-      for (let i = 0; i < queue.length; i++) {
-        const h = hostKey(queue[i].source_url);
-        if (!activeHosts.has(h)) {
-          activeHosts.add(h);
-          return queue.splice(i, 1)[0];
+    // Round-robin across hosts by wave so soonest URL on every distinct host runs before a host's 2nd URL
+    const hostEntries = [...hostQueues.values()];
+    const activeHosts = new Set<number>();
+    const cursors = new Array<number>(hostEntries.length).fill(0);
+    let scanPtr = 0;
+
+    const claimNextJob = (): { hostIdx: number; item: TbdSourceGroup } | null => {
+      const n = hostEntries.length;
+      for (let checked = 0; checked < n; checked++) {
+        const idx = (scanPtr + checked) % n;
+        if (activeHosts.has(idx)) continue;
+        const pos = cursors[idx];
+        if (pos < hostEntries[idx].length) {
+          activeHosts.add(idx);
+          cursors[idx] = pos + 1;
+          scanPtr = (idx + 1) % n;
+          return { hostIdx: idx, item: hostEntries[idx][pos] };
         }
       }
       return null;
     };
 
+    const hasRemainingWork = () => cursors.some((pos, idx) => pos < hostEntries[idx].length);
+
+    const workerCount = Math.min(inFlightLimit, hostEntries.length);
     const workers = Array.from({ length: workerCount }, async () => {
-      while (Date.now() < startDeadline && queue.length > 0) {
-        const item = pickNext();
-        if (!item) {
-          // Remaining items share a currently active host; wait briefly and re-check
-          await new Promise((r) => setTimeout(r, 300));
+      while (Date.now() < startDeadline) {
+        const job = claimNextJob();
+        if (!job) {
+          if (!hasRemainingWork()) break;
+          await new Promise((r) => setTimeout(r, 150));
           continue;
         }
-        const h = hostKey(item.source_url);
+        const { hostIdx, item } = job;
         try {
-          const crawl = await crawlUrl(item.source_url, { deadline: fetchDeadline, horizonMonths: 3 });
+          const crawl = await crawlUrl(item.source_url, { deadline: fetchDeadline, horizonMonths: 12 });
           stats.sourcesChecked++;
 
           // Only keep extracted events that now carry a confirmed, valid startTime
@@ -145,19 +155,17 @@ export async function GET(request: Request) {
                AND status IN ('live', 'pending_review')
                AND listing_kind = 'event'
                AND event_date >= CURRENT_DATE
-               AND event_date <= CURRENT_DATE + INTERVAL '60 days'
                AND (
                  start_time IS NULL
                  OR TRIM(start_time) = ''
                  OR start_time ~* '\\m(tbd|tba|to be (announced|determined))\\M'
-               )
-             LIMIT 300`,
+               )`,
             [item.source_url]
           );
           stats.tbdEventsScanned += dbEvents.length;
           if (!dbEvents.length) continue;
 
-          // Group extracted events with confirmed times by ISO date for fast O(1) lookup
+          // Group extracted events with confirmed times by ISO date for O(1) lookup
           const byDate = new Map<string, typeof withTimes>();
           for (const ev of withTimes) {
             const list = byDate.get(ev.eventDate) || [];
@@ -205,7 +213,7 @@ export async function GET(request: Request) {
           stats.sourcesFailed++;
           console.error(`[REFRESH_TBD_ERROR] ${item.source_url}: ${err?.message || err}`);
         } finally {
-          activeHosts.delete(h);
+          activeHosts.delete(hostIdx);
         }
       }
     });
@@ -216,6 +224,8 @@ export async function GET(request: Request) {
       success: true,
       ...stats,
       queuedSources: rawGroups.length,
+      distinctHosts: hostEntries.length,
+      inFlightLimit: workerCount,
       durationMs: Date.now() - started,
       timestamp: new Date().toISOString(),
     });
