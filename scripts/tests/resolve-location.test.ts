@@ -37,6 +37,12 @@ const cases: [string, LocationHints, Expect][] = [
   ["Roswell, 30075, US (postal disambiguates GA vs NM)", { city: "Roswell", country: "United States", address: "814 Mimosa Blvd, Roswell, 30075, United States" }, { ok: true, cc: "US", name: /roswell/i, admin1: /georgia/i }],
   ["Berlin, Berlin (matches 'State of Berlin')", { city: "Berlin", region: "Berlin", country: "DE" }, { ok: true, cc: "DE", name: /berlin/i, admin1: /berlin/i }],
   ["Hamburg, Hamburg (matches 'Free and Hanseatic City of Hamburg')", { city: "Hamburg", region: "Hamburg", country: "DE" }, { ok: true, cc: "DE", name: /hamburg/i, admin1: /hamburg/i }],
+  ["AP abbr: Tuscaloosa, Ala.", { address: "Tuscaloosa, Ala." }, { ok: true, cc: "US", name: /tuscaloosa/i, admin1: /alabama/i }],
+  ["AP abbr: Phoenix, Ariz.", { address: "Phoenix, Ariz." }, { ok: true, cc: "US", name: /phoenix/i, admin1: /arizona/i }],
+  ["AP abbr + venue suffix: Gainesville, Fla. - Alachua County Sports Center", { address: "Gainesville, Fla. - Alachua County Sports Center" }, { ok: true, cc: "US", name: /gainesville/i, admin1: /florida/i }],
+  ["AP abbr: Washington, D.C.", { address: "Washington, D.C." }, { ok: true, cc: "US", name: /washington/i, admin1: /district of columbia/i }],
+  ["Venue suffix in region: New York, NY (Hunter College)", { city: "New York", region: "NY (Hunter College)" }, { ok: true, cc: "US", name: /new york/i, admin1: /new york/i }],
+  ["Venue suffix in region: Cambridge, MA [DuPont Rifle Range]", { city: "Cambridge", region: "MA [DuPont Rifle Range]" }, { ok: true, cc: "US", name: /cambridge/i, admin1: /massachusetts/i }],
 ];
 
 const rules: [string, unknown, unknown][] = [

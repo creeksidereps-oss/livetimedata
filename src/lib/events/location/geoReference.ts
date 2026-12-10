@@ -26,19 +26,29 @@ function addRegions(cc: string, map: Record<string, string>) {
   }
 }
 addRegions("US", {
-  AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado", CT: "Connecticut",
-  DE: "Delaware", FL: "Florida", GA: "Georgia", HI: "Hawaii", ID: "Idaho", IL: "Illinois", IN: "Indiana", IA: "Iowa",
-  KS: "Kansas", KY: "Kentucky", LA: "Louisiana", ME: "Maine", MD: "Maryland", MA: "Massachusetts", MI: "Michigan",
-  MN: "Minnesota", MS: "Mississippi", MO: "Missouri", MT: "Montana", NE: "Nebraska", NV: "Nevada", NH: "New Hampshire",
-  NJ: "New Jersey", NM: "New Mexico", NY: "New York", NC: "North Carolina", ND: "North Dakota", OH: "Ohio",
-  OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania", RI: "Rhode Island", SC: "South Carolina", SD: "South Dakota",
-  TN: "Tennessee", TX: "Texas", UT: "Utah", VT: "Vermont", VA: "Virginia", WA: "Washington", WV: "West Virginia",
-  WI: "Wisconsin", WY: "Wyoming", DC: "District of Columbia", PR: "Puerto Rico",
+  AL: "Alabama", ALA: "Alabama", AK: "Alaska", AZ: "Arizona", ARIZ: "Arizona", AR: "Arkansas", ARK: "Arkansas",
+  CA: "California", CAL: "California", CALIF: "California", CO: "Colorado", COLO: "Colorado", CT: "Connecticut", CONN: "Connecticut",
+  DE: "Delaware", DEL: "Delaware", FL: "Florida", FLA: "Florida", GA: "Georgia", HI: "Hawaii", ID: "Idaho",
+  IL: "Illinois", ILL: "Illinois", IN: "Indiana", IND: "Indiana", IA: "Iowa", KS: "Kansas", KAN: "Kansas", KANS: "Kansas",
+  KY: "Kentucky", LA: "Louisiana", ME: "Maine", MD: "Maryland", MA: "Massachusetts", MASS: "Massachusetts",
+  MI: "Michigan", MICH: "Michigan", MN: "Minnesota", MINN: "Minnesota", MS: "Mississippi", MISS: "Mississippi",
+  MO: "Missouri", MT: "Montana", MONT: "Montana", NE: "Nebraska", NEB: "Nebraska", NEBR: "Nebraska",
+  NV: "Nevada", NEV: "Nevada", NH: "New Hampshire", NJ: "New Jersey", NM: "New Mexico", NY: "New York",
+  NC: "North Carolina", ND: "North Dakota", OH: "Ohio", OK: "Oklahoma", OKLA: "Oklahoma",
+  OR: "Oregon", ORE: "Oregon", OREG: "Oregon", PA: "Pennsylvania", PENN: "Pennsylvania", RI: "Rhode Island",
+  SC: "South Carolina", SD: "South Dakota", TN: "Tennessee", TENN: "Tennessee", TX: "Texas", TEX: "Texas",
+  UT: "Utah", VT: "Vermont", VA: "Virginia", WA: "Washington", WASH: "Washington",
+  WV: "West Virginia", WVA: "West Virginia", WI: "Wisconsin", WIS: "Wisconsin", WISC: "Wisconsin",
+  WY: "Wyoming", WYO: "Wyoming", DC: "District of Columbia", PR: "Puerto Rico",
 });
+// Open-Meteo returns admin1 = "Washington, D.C." for DC (GeoNames returns "District of Columbia").
+addRegions("US", { DC: "Washington, D.C." });
 addRegions("CA", {
-  AB: "Alberta", BC: "British Columbia", MB: "Manitoba", NB: "New Brunswick", NL: "Newfoundland and Labrador",
-  NS: "Nova Scotia", NT: "Northwest Territories", NU: "Nunavut", ON: "Ontario", PE: "Prince Edward Island",
-  QC: "Quebec", SK: "Saskatchewan", YT: "Yukon",
+  AB: "Alberta", ALTA: "Alberta", BC: "British Columbia", MB: "Manitoba", MAN: "Manitoba",
+  NB: "New Brunswick", NL: "Newfoundland and Labrador", NFLD: "Newfoundland and Labrador",
+  NS: "Nova Scotia", NT: "Northwest Territories", NU: "Nunavut", ON: "Ontario", ONT: "Ontario",
+  PE: "Prince Edward Island", PEI: "Prince Edward Island", QC: "Quebec", QUE: "Quebec",
+  SK: "Saskatchewan", SASK: "Saskatchewan", YT: "Yukon",
 });
 addRegions("AU", {
   NSW: "New South Wales", VIC: "Victoria", QLD: "Queensland", WA: "Western Australia", SA: "South Australia",
@@ -50,12 +60,20 @@ addRegions("DE", {
   RP: "Rheinland-Pfalz", SL: "Saarland", SN: "Saxony", ST: "Saxony-Anhalt", SH: "Schleswig-Holstein", TH: "Thuringia",
 });
 
-/** Possible {country, admin1} meanings of a region string (abbreviation or full name). */
+/** Strip trailing venue annotations attached to region strings, e.g. "NY (Hunter College)", "MA [DuPont]", "Fla. - Sports Center". */
+export function stripRegionSuffix(region: string): string {
+  const s = region.trim();
+  const m = s.match(/^([A-Za-z. ]{2,30}?)\s*(?:[-–—|\/]\s+.+|\([^)]*\)\s*|\[[^\]]*\]\s*)$/);
+  return m ? m[1].trim() : s;
+}
+
+/** Possible {country, admin1} meanings of a region string (abbreviation, AP-style with dots, or full name). */
 export function regionMeanings(region?: string | null): { cc: string | null; admin1Norm: string }[] {
   if (!region) return [];
-  const raw = region.trim();
+  const raw = stripRegionSuffix(region);
   if (!raw || /^\d+$/.test(raw)) return []; // numeric FIPS / admin codes are not usable
-  const abbr = REGION_ABBREVIATIONS[raw.toUpperCase().replace(/\./g, "")];
+  const abbrKey = raw.toUpperCase().replace(/[.\s]+/g, "");
+  const abbr = REGION_ABBREVIATIONS[abbrKey];
   const out: { cc: string | null; admin1Norm: string }[] = abbr ? abbr.map((r) => ({ cc: r.cc, admin1Norm: norm(r.admin1) })) : [];
   out.push({ cc: null, admin1Norm: norm(raw) });
   return out;

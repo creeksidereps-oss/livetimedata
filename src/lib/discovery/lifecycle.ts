@@ -38,8 +38,12 @@ export function normalizeEntityName(name: string): string {
  * known country is stored with country_code NULL and deduplicated among other country-less entities.
  */
 export async function upsertEntity(params: UpsertEntityParams) {
-  const normName = normalizeEntityName(params.name);
-  const country = params.countryCode ? params.countryCode.toUpperCase() : null;
+  const safeName = String(params.name || "").trim().slice(0, 200);
+  const normName = normalizeEntityName(safeName).slice(0, 200);
+  const country = params.countryCode ? params.countryCode.toUpperCase().slice(0, 2) : null;
+  const cityName = params.cityName ? params.cityName.slice(0, 100) : undefined;
+  const stateName = params.stateName ? params.stateName.slice(0, 100) : undefined;
+  const websiteUrl = params.websiteUrl ? params.websiteUrl.slice(0, 500) : undefined;
 
   // Search existing entity by normalized name and country
   const existing = await db
@@ -63,9 +67,9 @@ export async function upsertEntity(params: UpsertEntityParams) {
       .set({
         subtype: params.subtype || current.subtype,
         cuisines: mergedCuisines,
-        cityName: params.cityName || current.cityName,
-        stateName: params.stateName || current.stateName,
-        websiteUrl: params.websiteUrl || current.websiteUrl,
+        cityName: cityName || current.cityName,
+        stateName: stateName || current.stateName,
+        websiteUrl: websiteUrl || current.websiteUrl,
         imageUrl: params.imageUrl || current.imageUrl,
         logoUrl: params.logoUrl || current.logoUrl,
         phone: params.phone || current.phone,
@@ -77,29 +81,46 @@ export async function upsertEntity(params: UpsertEntityParams) {
     return current.id;
   }
 
-  // Insert new entity
-  const [inserted] = await db
-    .insert(entities)
-    .values({
-      name: params.name,
-      normalizedName: normName,
-      entityType: params.entityType,
-      subtype: params.subtype || 'food_truck',
-      cuisines: params.cuisines || [],
-      cityName: params.cityName,
-      stateName: params.stateName,
-      countryCode: country,
-      websiteUrl: params.websiteUrl,
-      imageUrl: params.imageUrl,
-      logoUrl: params.logoUrl,
-      phone: params.phone,
-      email: params.email,
-      socialLinks: params.socialLinks || {},
-      verificationStatus: params.verificationStatus || 'published'
-    })
-    .returning({ id: entities.id });
+  // Insert new entity (handle concurrent unique-constraint race cleanly)
+  try {
+    const [inserted] = await db
+      .insert(entities)
+      .values({
+        name: safeName,
+        normalizedName: normName,
+        entityType: params.entityType,
+        subtype: params.subtype || 'food_truck',
+        cuisines: params.cuisines || [],
+        cityName,
+        stateName,
+        countryCode: country,
+        websiteUrl,
+        imageUrl: params.imageUrl,
+        logoUrl: params.logoUrl,
+        phone: params.phone,
+        email: params.email,
+        socialLinks: params.socialLinks || {},
+        verificationStatus: params.verificationStatus || 'published'
+      })
+      .returning({ id: entities.id });
 
-  return inserted.id;
+    return inserted.id;
+  } catch (err: any) {
+    if (err?.code === '23505' || err?.cause?.code === '23505') {
+      const retry = await db
+        .select({ id: entities.id })
+        .from(entities)
+        .where(
+          and(
+            eq(entities.normalizedName, normName),
+            country ? eq(entities.countryCode, country) : isNull(entities.countryCode)
+          )
+        )
+        .limit(1);
+      if (retry[0]) return retry[0].id;
+    }
+    throw err;
+  }
 }
 
 /**

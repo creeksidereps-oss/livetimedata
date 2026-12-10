@@ -24,11 +24,11 @@
   - **Policy:** Never ingest, scrape, approve, or display online events, virtual webinars, Zoom/Webex meetings, remote certificate workshops, or online-only auctions.
   - All yard sales and auctions must have a physical on-site street address.
 
-### Start Time & Curation Requirements (TBD / TBA Policy)
-- **TBD / TBA Start Times (Standard Events):** Never accept or publish standard community events with unconfirmed "TBD" or "TBA" times directly to the live feed.
-- **Sale-Type Listings Exception (set by owner, Nov 17 2026):** Sale events (yard/garage/estate sales, auctions, flea markets) **do not require a start time** to go live. If unstated or marked TBD/TBA, leave start_time blank (never AI fabricate or hallucinate a start time) and publish directly as long as date and physical numeric street address are present.
-- **Curation List (`pending_review`):** Tentative, placeholder, or time-unknown standard events must be held in `pending_review` until an official start time is verified.
-- **Public Feed:** Strictly displays events with verified, confirmed start times or explicit full-day schedules (and sale listings with valid date & physical address).
+### Start Time & Curation Requirements (TBD / TBA Policy — Updated by owner, Dec 10 2026)
+- **TBD / TBA Start Times (Option A — All Events):** Events with unconfirmed, missing, or "TBD"/"TBA" start times **publish directly to `live`** with `start_time` left blank `""` (UI displays `"Time TBA"`; **never** AI-fabricate or hallucinate a start time) as long as date and verified physical location/address rules are satisfied.
+- **Daily TBD Time Refresh (`/api/cron/refresh-tbd-times`):** Runs daily to re-check source pages of upcoming blank/TBD-time events (prioritizing soonest dates first) and automatically fills in the official `start_time` as soon as the organizer/school/venue announces it.
+- **Sale-Type Listings:** Sale events (yard/garage/estate sales, auctions, flea markets) likewise leave unstated start times blank and publish directly as long as date and physical numeric street address are present.
+- **Curation List (`pending_review`):** Still holds events failing other soft rules (e.g. non-specific address, templated description, venue-only title, or ambiguous human-submitted location).
 
 ### Current & Future Events Only (No Expired / Past Events)
 - **Expired / Past Events:** **STRICTLY DISCARD / DO NOT INGEST.**

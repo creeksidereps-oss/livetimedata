@@ -64,6 +64,7 @@ export function isListingShaped(url: string): boolean {
 }
 
 const FACET_FILTER_RE = /(?:^|[&?])(f|facet|facets|filter|filters)(?:\[|%5b)\d*(?:\]|%5d)=/i;
+const VIEW_VARIANT_RE = /(?:^|[&?])(print=true|path=general|shortcode=|event_types(?:\[|%5b))/i;
 
 /** Same-site listing pages linked from this page (candidate hub spiders). */
 export function findHubLinks($: CheerioAPI, pageUrl: string, eventUrls: Set<string>): string[] {
@@ -74,7 +75,7 @@ export function findHubLinks($: CheerioAPI, pageUrl: string, eventUrls: Set<stri
     if (/^(mailto:|tel:|javascript:|#)/i.test(href)) return;
     const c = canonicalUrl(href, pageUrl);
     if (!c || c === self || eventUrls.has(c)) return;
-    if (FACET_FILTER_RE.test(c)) return;
+    if (FACET_FILTER_RE.test(c) || VIEW_VARIANT_RE.test(c)) return;
     if (!isSameSite(c, pageUrl) || !isValidCalendarSourceUrl(c) || !isListingShaped(c)) return;
     // A link with page or date settings is the same calendar's next/previous page, never a new source.
     if (pagingInfo(c).paged) return;

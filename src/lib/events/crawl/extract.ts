@@ -832,8 +832,19 @@ export async function extractFromContent(
 
   // Owner rule: only pages that produced current/future events or venues spawn spiders. Articles never do.
   // Root / portal pages that link to calendar hubs also spawn those hubs.
+  // Full-horizon site-wide platform APIs already read the entire domain's schedule; skip spawning same-site
+  // sub-pages (/sports/*/schedule, campus filter views) that would just re-crawl the same API 100x.
+  const isWholeSiteAdapter = strategies.some(
+    (s) =>
+      s === "adapter_sidearm" ||
+      s === "adapter_presto" ||
+      s === "adapter_localist" ||
+      s === "adapter_livewhale" ||
+      s === "adapter_trumba" ||
+      s === "adapter_saffire"
+  );
   const subUrls = new Set<string>();
-  if ((events.length || venueCount || (isRoot && hubLinks.length > 0)) && pageClass !== "article") {
+  if (!isWholeSiteAdapter && (events.length || venueCount || (isRoot && hubLinks.length > 0)) && pageClass !== "article") {
     for (const p of hubPages) for (const h of findHubLinks(p.$, p.url, eventUrls)) subUrls.add(h);
     for (const p of hubPages) for (const pg of findPaginationLinks(p.$, p.url)) subUrls.delete(pg);
   }

@@ -7,7 +7,7 @@
 //  1. Real title from the source (no id_####, times, bare place names, venue-only titles)
 //  2. Real venue address (specific street address, or venue name + source-published coordinates)
 //  3. Verified city (canonical slug + coordinates + country) via resolveLocation() - no defaults
-//  4. Real date (today or later in the event's own timezone) + confirmed start time (TBD/TBA -> pending_review)
+//  4. Real date (today or later in the event's own timezone); unconfirmed/TBD start times stored blank (never fabricated) and refreshed daily by /api/cron/refresh-tbd-times
 //  5. Real description from the source page (no templates, no AI filler)
 //  6. Crawlable source URL (crawler origins)
 //  7. Not a duplicate
@@ -178,7 +178,8 @@ async function evaluateAndWrite(sub: EventSubmission): Promise<IntakeResult> {
   let details = String(sub.details || "").trim();
   const kind = sub.kind || detectKind(title, sub.category);
   let startTime = String(sub.startTime || "").trim();
-  if (kind === "sale" && /\b(tbd|tba|to be (announced|determined))\b/i.test(startTime)) {
+  // Owner Option A policy (Dec 10, 2026): normalize TBD/TBA placeholders to blank "" (never AI-fabricate a time).
+  if (/\b(tbd|tba|to be (announced|determined))\b/i.test(startTime)) {
     startTime = "";
   }
   const fullText = `${title} ${details} ${venue}`;
@@ -271,8 +272,10 @@ async function evaluateAndWrite(sub: EventSubmission): Promise<IntakeResult> {
   }
 
   const sp = startTimeProblem(startTime);
-  // Sale listings: start time is optional per owner rule (leave blank, no AI fabrication). Standard events require a confirmed time.
-  if (sp && kind !== "sale") pending.push(sp);
+  // Owner Option A policy (Dec 10, 2026): events with unconfirmed/TBD/TBA start times publish directly to `live`
+  // with blank `start_time` (UI renders "Time TBA"; never AI-fabricate times). /api/cron/refresh-tbd-times
+  // re-checks their source pages daily until an official start time is announced.
+  if (sp && sp !== "start_time_unconfirmed" && kind !== "sale") pending.push(sp);
   const dp = descriptionProblem(details, title);
   // Descriptions are optional (owner decision): events are not held for missing or short descriptions. Templated spam is still caught.
   if (dp && dp !== "description_missing" && dp !== "description_too_short") pending.push(dp);

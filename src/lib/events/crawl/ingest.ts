@@ -167,63 +167,72 @@ export async function ingestCrawledEvents(
       if (result.location) verifiedCities.set(result.location.citySlug, result.location);
 
       // Graph: recorded for every real event the page names, whatever the publish outcome.
-      // Entity city only from this event's verified location (none for rejected events).
-      const loc = entityLocation(result.location);
-      const eventId = result.outcome === "published" || result.outcome === "pending_review" || result.outcome === "duplicate" ? result.id ?? null : null;
+      // Isolated in its own try/catch so optional graph/appearance DB hiccups never miscount a published event as an error.
+      try {
+        const loc = entityLocation(result.location);
+        const eventId = result.outcome === "published" || result.outcome === "pending_review" || result.outcome === "duplicate" ? result.id ?? null : null;
 
-      // Venue entity (Iron Podium exception: tiny small gyms do not have calendars; do not spawn venue spiders)
-      let venueEntityId: number | undefined;
-      if (ev.venue) {
-        venueEntityId = await upsertOnce({ name: ev.venue, entityType: "venue", subtype: "venue", websiteUrl: ev.venueUrl, ...loc });
-        lastVenueEntityId = venueEntityId;
-        if (!isIronPodium) {
-          await spawn(ev.venueUrl, ev.venue, "venue", 12);
+        // Venue entity (Iron Podium exception: tiny small gyms do not have calendars; do not spawn venue spiders)
+        let venueEntityId: number | undefined;
+        if (ev.venue) {
+          venueEntityId = await upsertOnce({ name: ev.venue, entityType: "venue", subtype: "venue", websiteUrl: ev.venueUrl, ...loc });
+          lastVenueEntityId = venueEntityId;
+          if (!isIronPodium) {
+            await spawn(ev.venueUrl, ev.venue, "venue", 12);
+          }
         }
-      }
 
-      // Performer entity
-      if (ev.performerName) {
-        const perfId = await upsertOnce({ name: ev.performerName, entityType: "performer", subtype: "performer", websiteUrl: ev.performerUrl, ...loc });
-        await db
-          .insert(performers)
-          .values({ name: ev.performerName, type: "band", tourPageUrl: ev.performerUrl || null, officialSite: ev.performerUrl || null })
-          .onConflictDoUpdate({
-            target: performers.name,
-            set: { tourPageUrl: ev.performerUrl || undefined, officialSite: ev.performerUrl || undefined, updatedAt: new Date() },
-          });
-        await spawn(ev.performerUrl, `${ev.performerName} Tour`, "artist_tour", 12);
-        if (venueEntityId) {
-          await recordRelationship(perfId, "performs_at", venueEntityId, officialInfoUrl, { eventTitle: ev.title, date: ev.eventDate });
+        // Performer entity
+        if (ev.performerName) {
+          const perfName = ev.performerName.slice(0, 200);
+          const perfId = await upsertOnce({ name: perfName, entityType: "performer", subtype: "performer", websiteUrl: ev.performerUrl, ...loc });
+          try {
+            await db
+              .insert(performers)
+              .values({ name: perfName, type: "band", tourPageUrl: ev.performerUrl || null, officialSite: ev.performerUrl || null })
+              .onConflictDoUpdate({
+                target: performers.name,
+                set: { tourPageUrl: ev.performerUrl || undefined, officialSite: ev.performerUrl || undefined, updatedAt: new Date() },
+              });
+          } catch { /* non-fatal performer upsert */ }
+          await spawn(ev.performerUrl, `${perfName} Tour`, "artist_tour", 12);
+          if (venueEntityId) {
+            await recordRelationship(perfId, "performs_at", venueEntityId, officialInfoUrl, { eventTitle: ev.title, date: ev.eventDate });
+          }
+          if (eventId) {
+            try {
+              await db
+                .insert(appearances)
+                .values({
+                  entityId: perfId,
+                  venueEntityId: venueEntityId || null,
+                  eventId,
+                  eventDate: new Date(`${ev.eventDate}T12:00:00Z`),
+                  startTime: ev.startTime || null,
+                  sourceUrl: officialInfoUrl || ev.sourceUrl,
+                  status: "published",
+                })
+                .onConflictDoNothing();
+            } catch { /* non-fatal appearance insert */ }
+          }
         }
-        if (eventId) {
-          await db
-            .insert(appearances)
-            .values({
-              entityId: perfId,
-              venueEntityId: venueEntityId || null,
-              eventId,
-              eventDate: new Date(`${ev.eventDate}T12:00:00Z`),
-              startTime: ev.startTime || null,
-              sourceUrl: officialInfoUrl || ev.sourceUrl,
-              status: "published",
-            })
-            .onConflictDoNothing();
-        }
-      }
 
-      // Organizer entity
-      if (ev.organizerName && ev.organizerName !== ev.venue) {
-        const orgId = await upsertOnce({ name: ev.organizerName, entityType: "organization", subtype: "organization", websiteUrl: ev.organizerUrl, ...loc });
-        if (venueEntityId) {
-          await recordRelationship(orgId, "organized_by", venueEntityId, officialInfoUrl, { eventTitle: ev.title, date: ev.eventDate });
+        // Organizer entity
+        if (ev.organizerName && ev.organizerName !== ev.venue) {
+          const orgId = await upsertOnce({ name: ev.organizerName, entityType: "organization", subtype: "organization", websiteUrl: ev.organizerUrl, ...loc });
+          if (venueEntityId) {
+            await recordRelationship(orgId, "organized_by", venueEntityId, officialInfoUrl, { eventTitle: ev.title, date: ev.eventDate });
+          }
+          await spawn(ev.organizerUrl, ev.organizerName, "organizer", 12);
         }
-        await spawn(ev.organizerUrl, ev.organizerName, "organizer", 12);
-      }
 
-      // Food truck appearances link the mobile vendor to the venue (stored events only)
-      if (eventId && ev.category === "Food Trucks" && venueEntityId) {
-        const vendorId = await upsertOnce({ name: ev.title.split(" at ")[0] || ev.title, entityType: "mobile_food_vendor", subtype: "food_truck", ...loc });
-        await recordRelationship(vendorId, "serves_at", venueEntityId, officialInfoUrl, { eventTitle: ev.title, date: ev.eventDate });
+        // Food truck appearances link the mobile vendor to the venue (stored events only)
+        if (eventId && ev.category === "Food Trucks" && venueEntityId) {
+          const vendorId = await upsertOnce({ name: ev.title.split(" at ")[0] || ev.title, entityType: "mobile_food_vendor", subtype: "food_truck", ...loc });
+          await recordRelationship(vendorId, "serves_at", venueEntityId, officialInfoUrl, { eventTitle: ev.title, date: ev.eventDate });
+        }
+      } catch (graphErr: any) {
+        console.error(`[CRAWL_GRAPH_ERROR] ${ev.title}: ${graphErr?.message || graphErr}`);
       }
     } catch (err: any) {
       stats.outcomes.error++;
