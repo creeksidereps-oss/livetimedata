@@ -6,6 +6,8 @@
 //   - no default venue ("Local Venue", "{city} Venue")
 //   - no default city / state / country
 
+import { classifyTourEvent, categoryForTourClassification } from "../tourClassifier";
+
 /**
  * Normalizes event category based on title, description, and keywords.
  */
@@ -20,12 +22,19 @@ export function categorizeEvent(title: string, description: string, venue?: stri
   if (/\b(food truck|food trucks|food truck rally|brewery food|mobile eats|food trailer|street food)\b/i.test(text)) {
     return "Food Trucks";
   }
-  // Concerts & Live Music
+  // Disambiguate events containing "tour" (or foreign guided-tour terms) BEFORE generic Concert matching,
+  // so facility/park/museum/guided/city/film/sports/comedy/stage tours are never misclassified as Concerts.
+  const tourCls = classifyTourEvent(title, description, venue);
+  if (tourCls !== "none") {
+    const mapped = categoryForTourClassification(tourCls);
+    if (mapped) return mapped;
+  }
+  // Concerts & Live Music (non-tour concerts, or music venues)
   if (
-    /\b(music|concert|band|live music|acoustic|orchestra|choir|singer|jazz|blues|rock|country music|symphony|jam session|acoustic set|north america tour|world tour|u\.?s\.? tour|live tour|tour 20\d\d|album tour|album release|ep release|headlining tour|headline tour|farewell tour|acoustic tour|live in concert|on tour|dragonforce|album)\b/i.test(text) ||
+    /\b(music|concert|band|live music|acoustic|orchestra|choir|singer|jazz|blues|rock|country music|symphony|jam session|acoustic set|album release|ep release|live in concert|dragonforce|album)\b/i.test(text) ||
     /\b\d+(?:th|st|nd|rd)\s+anniversary\b/i.test(title) ||
-    (!/\b(walking|historic|cemetery|homes?|house|garden|farm|brewery|winery|ghost|boat|bike|segway)\b/i.test(text) && (
-      /[-–—:]\s*.*?\b(tour|anniversary|live|presents)\b/i.test(title) ||
+    (!/\b(tour|tours|touring|walking|historic|cemetery|homes?|house|garden|farm|brewery|winery|ghost|boat|bike|segway)\b/i.test(text) && (
+      /[-–—:]\s*.*?\b(anniversary|live|presents)\b/i.test(title) ||
       (venue && /\b(fillmore|house of blues|the wiltern|the depot|the masquerade|history toronto|music hall|concert hall|amphitheat)\b/i.test(venue))
     ))
   ) {

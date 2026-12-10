@@ -18,6 +18,7 @@ import { resolveLocation, type LocationHints, type VerifiedLocation } from "@/li
 import { distanceKm, isRealCoordinate, normalizeGeoText } from "@/lib/events/location/geoReference";
 import { canonicalUrl } from "@/lib/events/crawl/discover";
 import { formatTimeFromDate } from "@/lib/events/crawl/helpers";
+import { resolveTourCategoryOverride } from "@/lib/events/tourClassifier";
 
 export type IntakeOrigin =
   | "crawler" | "rescrape" | "spider_daemon" | "discover_entity" | "admin_scraper" | "trigger" // automated
@@ -239,6 +240,13 @@ async function evaluateAndWrite(sub: EventSubmission): Promise<IntakeResult> {
     } else if (!details) {
       details = "Held at the Statesville Woman's Club (515 West End Ave, Statesville, NC).";
     }
+  }
+
+  // Disambiguate "tour" events centrally at intake so facility/guided/park/museum/film/sports/comedy/stage
+  // tours are never misfiled under Concerts (or dumped in Community & Civic) regardless of spider/adapter.
+  const tourCategoryOverride = resolveTourCategoryOverride(sub.category, title, details, venue);
+  if (tourCategoryOverride) {
+    sub.category = tourCategoryOverride;
   }
 
   // date must be today or later in the event's own timezone

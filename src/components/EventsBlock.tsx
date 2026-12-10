@@ -7,6 +7,7 @@ import PremiumEventModal from "./PremiumEventModal";
 import ShareButton from "./ShareButton";
 import { getLocalizedCategoryLabel } from "@/lib/locale-categories";
 import { isLegitimateHostWebsite, formatDisplayHostUrl, HIDE_ALL_OFFICIAL_LINKS } from "@/lib/events/host-website";
+import { classifyTourEvent } from "@/lib/events/tourClassifier";
 
 type EventsBlockProps = {
   cityName: string;
@@ -514,15 +515,42 @@ function normalizeCategories(dbCategory: string, title?: string, venue?: string)
       if (!matched.includes("Holiday")) matched.push("Holiday");
     }
 
-    // Concerts / Music Tours / Live Music / Band Shows / Music Venues
-    const isNonConcertTour = /\b(walking|walk|historic|history|heritage|cemetery|homes?|house|garden|farm|brewery|winery|distillery|ghost|segway|boat|bike|bicycle|bus tour)\b/i.test(tLow);
-    const isMusicVenue = venue ? /\b(the fillmore|fillmore|house of blues|the wiltern|the depot|the masquerade|history toronto|music hall|concert hall|amphitheat|first avenue|9:30 club|bowery ballroom|webster hall|terminal 5|brooklyn steel|ryman auditorium)\b/i.test(venue) : false;
-    const isConcertTitle = /\b(concert|concerts|live in concert|live music|acoustic set|orchestra|symphony|choir|vocalist|tribute band|dj set|world tour|north america tour|u\.?s\.? tour|live tour|album tour|headline tour|headlining tour|farewell tour|acoustic tour|anniversary tour|tour 20\d\d|tour|dragonforce|album|ep release|album release|record release|anniversary show|special guests?|feat\.?|featuring|live at|live from)\b/i.test(tLow) ||
-      /\b\d+(?:th|st|nd|rd)\s+anniversary\b/i.test(tLow) ||
-      /[-–—:]\s*.*?\b(anniversary|tour|live|album|presents)\b/i.test(tLow);
+    // Disambiguate "tour" events cleanly so facility/park/museum/guided/city/film/sports/comedy/stage
+    // tours NEVER get lumped into Concerts just because of the word "tour".
+    const tourCls = classifyTourEvent(title, undefined, venue, dbCategory);
+    if (tourCls !== "none") {
+      const stripConcerts = () => {
+        const idx = matched.indexOf("Concerts");
+        if (idx !== -1) matched.splice(idx, 1);
+      };
+      if (tourCls === "facility_tour") {
+        stripConcerts();
+        if (!matched.includes("Tours")) matched.push("Tours");
+      } else if (tourCls === "film_tour" || tourCls === "exhibition" || tourCls === "stage_tour") {
+        stripConcerts();
+        if (!matched.includes("Arts")) matched.push("Arts");
+      } else if (tourCls === "sports_tour") {
+        stripConcerts();
+        if (!matched.includes("Sports")) matched.push("Sports");
+      } else if (tourCls === "comedy_tour") {
+        stripConcerts();
+        if (!matched.includes("Comedy")) matched.push("Comedy");
+      } else if (tourCls === "book_tour") {
+        stripConcerts();
+        if (!matched.includes("Lectures")) matched.push("Lectures");
+      } else if (tourCls === "concert_tour") {
+        if (!matched.includes("Concerts")) matched.push("Concerts");
+      }
+    } else {
+      // Non-tour Concerts / Live Music / Band Shows / Music Venues
+      const isMusicVenue = venue ? /\b(the fillmore|fillmore|house of blues|the wiltern|the depot|the masquerade|history toronto|music hall|concert hall|amphitheat|first avenue|9:30 club|bowery ballroom|webster hall|terminal 5|brooklyn steel|ryman auditorium)\b/i.test(venue) : false;
+      const isConcertTitle = /\b(concert|concerts|live in concert|live music|acoustic set|orchestra|symphony|choir|vocalist|tribute band|dj set|dragonforce|album|ep release|album release|record release|anniversary show|special guests?|feat\.?|featuring|live at|live from)\b/i.test(tLow) ||
+        /\b\d+(?:th|st|nd|rd)\s+anniversary\b/i.test(tLow) ||
+        /[-–—:]\s*.*?\b(anniversary|live|album|presents)\b/i.test(tLow);
 
-    if (!isNonConcertTour && (isConcertTitle || isMusicVenue)) {
-      if (!matched.includes("Concerts")) matched.push("Concerts");
+      if (isConcertTitle || isMusicVenue) {
+        if (!matched.includes("Concerts")) matched.push("Concerts");
+      }
     }
 
     // Comedy
