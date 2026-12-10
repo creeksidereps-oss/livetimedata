@@ -30,7 +30,31 @@ export interface PostalMatch {
 
 const memory = new Map<string, GeoCandidate[]>();
 const postalMemory = new Map<string, PostalMatch[]>();
+const inflight = new Map<string, Promise<any>>();
 const CACHE_DAYS = 90;
+let geonamesBlockedUntil = 0;
+
+/** Coalesce concurrent identical lookups so one city/coord/postal is never sent to providers twice in parallel. */
+function dedupe<T>(key: string, fn: () => Promise<T>): Promise<T> {
+  const existing = inflight.get(key);
+  if (existing) return existing as Promise<T>;
+  const p = fn().finally(() => { inflight.delete(key); });
+  inflight.set(key, p);
+  return p;
+}
+
+/** Fetch from GeoNames with credit-limit circuit breaker (status 18/19/20 = daily/hourly/weekly limit). */
+async function fetchGeoNamesJson(url: string, timeoutMs = 8000): Promise<any | null> {
+  if (Date.now() < geonamesBlockedUntil) return null;
+  const data = await fetchJson(url, timeoutMs);
+  if (!data) return null;
+  const code = Number(data?.status?.value);
+  if (code === 18 || code === 19 || code === 20) {
+    geonamesBlockedUntil = Date.now() + 60_000;
+    return null;
+  }
+  return data;
+}
 
 async function readCache(key: string): Promise<GeoCandidate[] | null> {
   if (memory.has(key)) return memory.get(key)!;
@@ -99,7 +123,7 @@ async function geoNames(name: string, countryCode?: string | null): Promise<GeoC
   if (!username) return null;
   let url = `https://secure.geonames.org/searchJSON?name_equals=${encodeURIComponent(name)}&maxRows=50&featureClass=P&style=FULL&username=${encodeURIComponent(username)}`;
   if (countryCode) url += `&country=${encodeURIComponent(countryCode)}`;
-  const data = await fetchJson(url);
+  const data = await fetchGeoNamesJson(url);
   if (!data || !Array.isArray(data.geonames)) return null;
   return data.geonames
     .filter((r: any) => r.countryCode)
@@ -125,27 +149,29 @@ export async function nearestPlace(lat: number, lon: number): Promise<GeoCandida
   const username = process.env.GEONAMES_USERNAME;
   if (!username) return null;
   const key = `rev1|${lat.toFixed(3)}|${lon.toFixed(3)}`;
-  const cached = await readCache(key);
-  if (cached) return cached[0] || null;
-  const data = await fetchJson(
-    `https://secure.geonames.org/findNearbyPlaceNameJSON?lat=${lat}&lng=${lon}&cities=cities1000&radius=25&maxRows=1&style=FULL&username=${encodeURIComponent(username)}`
-  );
-  if (!data || !Array.isArray(data.geonames)) return null;
-  const r = data.geonames[0];
-  const out: GeoCandidate[] = r && r.countryCode ? [{
-    name: String(r.name),
-    admin1: r.adminName1 ? String(r.adminName1) : null,
-    countryCode: String(r.countryCode).toUpperCase(),
-    countryName: r.countryName ? String(r.countryName) : null,
-    lat: Number(r.lat),
-    lon: Number(r.lng),
-    timezone: r.timezone?.timeZoneId || null,
-    population: Number(r.population) || 0,
-    geonameId: Number(r.geonameId) || null,
-    provider: "geonames",
-  }] : [];
-  await writeCache(key, out);
-  return out[0] || null;
+  return dedupe(key, async () => {
+    const cached = await readCache(key);
+    if (cached) return cached[0] || null;
+    const data = await fetchGeoNamesJson(
+      `https://secure.geonames.org/findNearbyPlaceNameJSON?lat=${lat}&lng=${lon}&cities=cities1000&radius=25&maxRows=1&style=FULL&username=${encodeURIComponent(username)}`
+    );
+    if (!data || !Array.isArray(data.geonames)) return null;
+    const r = data.geonames[0];
+    const out: GeoCandidate[] = r && r.countryCode ? [{
+      name: String(r.name),
+      admin1: r.adminName1 ? String(r.adminName1) : null,
+      countryCode: String(r.countryCode).toUpperCase(),
+      countryName: r.countryName ? String(r.countryName) : null,
+      lat: Number(r.lat),
+      lon: Number(r.lng),
+      timezone: r.timezone?.timeZoneId || null,
+      population: Number(r.population) || 0,
+      geonameId: Number(r.geonameId) || null,
+      provider: "geonames",
+    }] : [];
+    await writeCache(key, out);
+    return out[0] || null;
+  });
 }
 
 /**
@@ -157,24 +183,26 @@ export async function geocodeCityName(name: string, countryCode?: string | null)
   const clean = name.trim();
   if (clean.length < 2) return [];
   const key = `v1|${clean.toLowerCase()}|${(countryCode || "").toUpperCase()}`;
-  const cached = await readCache(key);
-  if (cached) return cached;
+  return dedupe(key, async () => {
+    const cached = await readCache(key);
+    if (cached) return cached;
 
-  const primary = await openMeteo(clean, countryCode);
-  if (primary && primary.length) {
-    await writeCache(key, primary);
-    return primary;
-  }
-  const backup = await geoNames(clean, countryCode);
-  if (backup && backup.length) {
-    await writeCache(key, backup);
-    return backup;
-  }
-  // Primary failed (outage) and backup had nothing: don't cache, let the caller retry later.
-  if (primary === null) return null;
-  // Primary answered "no such place" (and backup agreed or is unavailable): cache the empty answer.
-  await writeCache(key, []);
-  return [];
+    const primary = await openMeteo(clean, countryCode);
+    if (primary && primary.length) {
+      await writeCache(key, primary);
+      return primary;
+    }
+    const backup = await geoNames(clean, countryCode);
+    if (backup && backup.length) {
+      await writeCache(key, backup);
+      return backup;
+    }
+    // Primary failed (outage) and backup had nothing: don't cache, let the caller retry later.
+    if (primary === null) return null;
+    // Primary answered "no such place" (and backup agreed or is unavailable): cache the empty answer.
+    await writeCache(key, []);
+    return [];
+  });
 }
 
 /**
@@ -186,41 +214,43 @@ export async function lookupPostalCode(postalCode: string, countryCode?: string 
   if (clean.length < 3 || clean.length > 16) return [];
   const cc = (countryCode || "").trim().toUpperCase();
   const key = `pc1|${clean.toLowerCase()}|${cc}`;
-  if (postalMemory.has(key)) return postalMemory.get(key)!;
-  try {
-    const { rows } = await pool.query(
-      `SELECT result FROM geo_lookup_cache WHERE query_key = $1 AND created_at > NOW() - ($2 || ' days')::interval`,
-      [key, String(CACHE_DAYS)]
-    );
-    if (rows[0] && Array.isArray(rows[0].result)) {
-      postalMemory.set(key, rows[0].result);
-      return rows[0].result;
-    }
-  } catch { /* cache miss */ }
+  return dedupe(key, async () => {
+    if (postalMemory.has(key)) return postalMemory.get(key)!;
+    try {
+      const { rows } = await pool.query(
+        `SELECT result FROM geo_lookup_cache WHERE query_key = $1 AND created_at > NOW() - ($2 || ' days')::interval`,
+        [key, String(CACHE_DAYS)]
+      );
+      if (rows[0] && Array.isArray(rows[0].result)) {
+        postalMemory.set(key, rows[0].result);
+        return rows[0].result;
+      }
+    } catch { /* cache miss */ }
 
-  const username = process.env.GEONAMES_USERNAME;
-  if (!username) return null;
-  let url = `https://secure.geonames.org/postalCodeSearchJSON?postalcode=${encodeURIComponent(clean)}&maxRows=10&username=${encodeURIComponent(username)}`;
-  if (cc) url += `&country=${encodeURIComponent(cc)}`;
-  const data = await fetchJson(url);
-  if (!data || !Array.isArray(data.postalCodes)) return null;
-  const out: PostalMatch[] = data.postalCodes
-    .filter((r: any) => r.countryCode && Number.isFinite(Number(r.lat)) && Number.isFinite(Number(r.lng)))
-    .map((r: any) => ({
-      postalCode: String(r.postalCode || clean),
-      placeName: String(r.placeName || ""),
-      admin1: r.adminName1 ? String(r.adminName1) : null,
-      countryCode: String(r.countryCode).toUpperCase(),
-      lat: Number(r.lat),
-      lon: Number(r.lng),
-    }));
-  postalMemory.set(key, out);
-  try {
-    await pool.query(
-      `INSERT INTO geo_lookup_cache (query_key, result, created_at) VALUES ($1, $2, NOW())
-       ON CONFLICT (query_key) DO UPDATE SET result = EXCLUDED.result, created_at = NOW()`,
-      [key, JSON.stringify(out)]
-    );
-  } catch { /* non-fatal */ }
-  return out;
+    const username = process.env.GEONAMES_USERNAME;
+    if (!username) return null;
+    let url = `https://secure.geonames.org/postalCodeSearchJSON?postalcode=${encodeURIComponent(clean)}&maxRows=10&username=${encodeURIComponent(username)}`;
+    if (cc) url += `&country=${encodeURIComponent(cc)}`;
+    const data = await fetchGeoNamesJson(url);
+    if (!data || !Array.isArray(data.postalCodes)) return null;
+    const out: PostalMatch[] = data.postalCodes
+      .filter((r: any) => r.countryCode && Number.isFinite(Number(r.lat)) && Number.isFinite(Number(r.lng)))
+      .map((r: any) => ({
+        postalCode: String(r.postalCode || clean),
+        placeName: String(r.placeName || ""),
+        admin1: r.adminName1 ? String(r.adminName1) : null,
+        countryCode: String(r.countryCode).toUpperCase(),
+        lat: Number(r.lat),
+        lon: Number(r.lng),
+      }));
+    postalMemory.set(key, out);
+    try {
+      await pool.query(
+        `INSERT INTO geo_lookup_cache (query_key, result, created_at) VALUES ($1, $2, NOW())
+         ON CONFLICT (query_key) DO UPDATE SET result = EXCLUDED.result, created_at = NOW()`,
+        [key, JSON.stringify(out)]
+      );
+    } catch { /* non-fatal */ }
+    return out;
+  });
 }

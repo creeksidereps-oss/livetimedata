@@ -407,6 +407,28 @@ function isTopLevelCalendarUrl(uStr: string): boolean {
 }
 
 /**
+ * True if this URL is a site's root or primary calendar hub (not a /venue/, /category/, /today/, or
+ * ?posts_per_page= sub-page). Prevents site-wide Tribe REST APIs from being re-fetched 150+ times across
+ * every venue/sub-page of the same WordPress site.
+ */
+function isPrimaryCalendarHubUrl(uStr: string): boolean {
+  try {
+    const u = new URL(uStr);
+    if (u.searchParams.has("posts_per_page") || u.searchParams.has("per_page") || u.searchParams.has("page") || u.searchParams.has("paged")) {
+      return false;
+    }
+    const segs = u.pathname.toLowerCase().split("/").filter(Boolean);
+    if (segs.length <= 1) return true;
+    if (segs.some((s) => /^(venue|venues|organizer|organizers|category|categories|tag|tags|page|today|day|week|month|year)$/.test(s))) {
+      return false;
+    }
+    return segs.length === 2 && /^(list|upcoming|all|calendar|events?|shows?)$/.test(segs[1]);
+  } catch {
+    return false;
+  }
+}
+
+/**
  * For ticketing hubs (e.g. ThunderTix) whose listing page JSON-LD only gives one opening-date
  * summary per production while each same-host `/events/{id}` detail page holds the full
  * `subEvent[]` schedule of every performance date and showtime, gently expand each show page.
@@ -507,8 +529,8 @@ async function parseOnePage(
   if (!events.length && /stores\.barnesandnoble\.com/i.test(url)) {
     use("embedded_json", parseBarnesAndNobleStoreEvents(body, url));
   }
-  // 2. The Events Calendar REST API (only when the page shows the plugin)
-  if (!events.length && network) {
+  // 2. The Events Calendar REST API (root/primary calendar hub only — never re-fetch site-wide API from venue/filter sub-pages)
+  if (!events.length && network && opts.firstPage && isPrimaryCalendarHubUrl(url)) {
     const api = detectTribeApi(body, url);
     if (api) use("tribe_rest", await tribeEvents(api, url, emails).catch(() => []));
   }
@@ -565,8 +587,8 @@ async function parseOnePage(
   if (!events.length) use("dom_card", parseDomCards($, url));
   // 8. HTML table / accordion calendars
   if (!events.length && $("table").length) use("html_table", parseHtmlTables($, url, emails, tableSubUrls));
-  // 9. WordPress site with no visible events: try the Tribe REST / iCal export before giving up
-  if (!events.length && network && /wp-content|wp-json/i.test(body)) {
+  // 9. WordPress site with no visible events: try the Tribe REST / iCal export on primary calendar hubs only
+  if (!events.length && network && opts.firstPage && isPrimaryCalendarHubUrl(url) && /wp-content|wp-json/i.test(body)) {
     const probe = await probeDataApis(url, emails, { wordpress: true, simpleview: false });
     if (probe.strategy) use(probe.strategy, probe.events);
   }

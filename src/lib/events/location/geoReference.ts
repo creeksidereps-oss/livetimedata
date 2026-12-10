@@ -69,18 +69,27 @@ export function isKnownRegionName(token: string): boolean {
   return KNOWN_REGION_NAMES.has(norm(token));
 }
 
+const ADMIN_PREFIX_RE = /^(?:free and hanseatic city of|free state of|state of|city of|province of|region of|canton of|department of|metropolitan city of)\s+/;
+function stripAdminPrefix(s: string): string {
+  return s.replace(ADMIN_PREFIX_RE, "").trim();
+}
+
 /** Does a candidate's admin1 match a region string? Compares full names, accent/case-insensitive. */
 export function admin1Matches(candidateAdmin1: string | null | undefined, candidateCc: string, region: string): boolean {
   // US territories etc. are their own ISO countries: "Rincón, PR" means country PR (Puerto Rico).
   if (/^[A-Za-z]{2}$/.test(region.trim()) && region.trim().toUpperCase() === candidateCc) return true;
   const cand = norm(candidateAdmin1 || "");
   if (!cand) return false;
+  const candBare = stripAdminPrefix(cand);
   return regionMeanings(region).some((m) => {
     if ((m.cc && m.cc !== candidateCc) || !m.admin1Norm) return false;
-    if (cand === m.admin1Norm) return true;
+    const targetBare = stripAdminPrefix(m.admin1Norm);
+    if (cand === m.admin1Norm || (candBare && candBare === targetBare)) return true;
     // Prefix matching only for real names (>= 4 chars), never for short codes ("pr" must not match "Provincia ...").
     const shorter = cand.length < m.admin1Norm.length ? cand : m.admin1Norm;
-    return shorter.length >= 4 && (cand.startsWith(m.admin1Norm) || m.admin1Norm.startsWith(cand));
+    if (shorter.length >= 4 && (cand.startsWith(m.admin1Norm) || m.admin1Norm.startsWith(cand))) return true;
+    const shorterBare = candBare.length < targetBare.length ? candBare : targetBare;
+    return shorterBare.length >= 4 && (candBare.startsWith(targetBare) || targetBare.startsWith(candBare));
   });
 }
 

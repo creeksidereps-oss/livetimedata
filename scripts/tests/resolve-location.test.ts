@@ -35,6 +35,8 @@ const cases: [string, LocationHints, Expect][] = [
   ["Saint Louis, MO (St./Saint prefix variant)", { city: "Saint Louis", region: "MO", address: "12580 Rott Road, Saint Louis, MO 63127" }, { ok: true, cc: "US", name: /st\.?\s*louis/i, admin1: /missouri/i }],
   ["Bethlehem, PA 18018 (postal disambiguates 2 PA Bethlehems)", { city: "Bethlehem", region: "PA", country: "United States", address: "73 West Church St, Bethlehem, PA 18018, United States" }, { ok: true, cc: "US", name: /bethlehem/i, admin1: /pennsylvania/i }],
   ["Roswell, 30075, US (postal disambiguates GA vs NM)", { city: "Roswell", country: "United States", address: "814 Mimosa Blvd, Roswell, 30075, United States" }, { ok: true, cc: "US", name: /roswell/i, admin1: /georgia/i }],
+  ["Berlin, Berlin (matches 'State of Berlin')", { city: "Berlin", region: "Berlin", country: "DE" }, { ok: true, cc: "DE", name: /berlin/i, admin1: /berlin/i }],
+  ["Hamburg, Hamburg (matches 'Free and Hanseatic City of Hamburg')", { city: "Hamburg", region: "Hamburg", country: "DE" }, { ok: true, cc: "DE", name: /hamburg/i, admin1: /hamburg/i }],
 ];
 
 const rules: [string, unknown, unknown][] = [
