@@ -12,7 +12,7 @@ import * as cheerio from "cheerio";
 import type { CrawlResult, ExtractedEvent, ExtractionStrategy, FoundEntity, PageClass } from "./types";
 import { addEmail, collectEmails, hasAnyLocation } from "./helpers";
 import {
-  parseAegFeed, parseAlamoDrafthouseMarketJson, parseBarnesAndNobleStoreEvents, parseCalendarLinks, parseDomCards, parseHtmlTables, parseICalEvents, parseIkeaStoreEventsJson, parseJsonLdEvents, parseSimpleviewDocs,
+  parseAegFeed, parseAlamoDrafthouseMarketJson, parseBarnesAndNobleStoreEvents, parseBoardAndBrushEvents, parseCalendarLinks, parseDomCards, parseHtmlTables, parseICalEvents, parseIkeaStoreEventsJson, parseJsonLdEvents, parsePaintingWithATwistEvents, parsePinotsPaletteEvents, parseSimpleviewDocs,
   parseTribeEvents,
 } from "./parsers";
 import { fetchJsonData, fetchPage, type FetchStatus } from "./fetch";
@@ -627,9 +627,18 @@ async function parseOnePage(
     jsonLdEvs = await expandMultiPerformanceShows(body, url, jsonLdEvs, emails, opts.deadline);
   }
   use("jsonld", jsonLdEvs);
-  // 1b. Barnes & Noble per-store embedded event calendar
+  // 1b. Retail & studio chain structured calendars (Barnes & Noble, Pinot's Palette, Painting with a Twist, Board & Brush)
   if (!events.length && /stores\.barnesandnoble\.com/i.test(url)) {
     use("embedded_json", parseBarnesAndNobleStoreEvents(body, url));
+  }
+  if (!events.length && /pinotspalette\.com\/[^/]+\/events/i.test(url)) {
+    use("dom_card", parsePinotsPaletteEvents($, url));
+  }
+  if (!events.length && /paintingwithatwist\.com\/studio\/[^/]+\/calendar/i.test(url)) {
+    use("dom_card", parsePaintingWithATwistEvents($, url));
+  }
+  if (!events.length && /boardandbrush\.com\/[a-z0-9-]+\/?(?:events\/?)?$/i.test(url)) {
+    use("dom_card", parseBoardAndBrushEvents($, url));
   }
   // 2. The Events Calendar REST API (root/primary calendar hub only — never re-fetch site-wide API from venue/filter sub-pages)
   if (!events.length && network && opts.firstPage && isPrimaryCalendarHubUrl(url)) {

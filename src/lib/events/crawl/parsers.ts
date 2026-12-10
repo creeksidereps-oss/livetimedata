@@ -1141,3 +1141,325 @@ export function parseAlamoDrafthouseMarketJson(body: string, pageUrl: string): E
 
   return out;
 }
+
+/** Normalize compact time range strings like "6:30PM - 9PM" -> "6:30 PM - 9:00 PM". */
+function normalizeStudioTimeRange(raw: string): string {
+  const s = cleanStr(raw);
+  if (!s) return "";
+  const fmtOne = (part: string): string => {
+    const m = part.trim().match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)$/i);
+    if (!m) return part.trim();
+    const hh = parseInt(m[1], 10);
+    const mm = m[2] || "00";
+    return `${hh}:${mm} ${m[3].toUpperCase()}`;
+  };
+  const range = s.match(/(\d{1,2}(?::\d{2})?\s*(?:am|pm))\s*[-–—]\s*(\d{1,2}(?::\d{2})?\s*(?:am|pm))/i);
+  if (range) return `${fmtOne(range[1])} - ${fmtOne(range[2])}`;
+  const single = s.match(/(\d{1,2}(?::\d{2})?\s*(?:am|pm))/i);
+  return single ? fmtOne(single[1]) : parseStartTime(s);
+}
+
+/** Resolve month-day without year ("Dec 10") to YYYY-MM-DD, rolling to next year when clearly in the next calendar year. */
+function resolveMonthDayNoYear(monthStr: string, dayNum: number): string | null {
+  const now = new Date();
+  const baseYear = now.getUTCFullYear();
+  const tryYear = (yr: number): Date | null => {
+    const d = new Date(`${monthStr} ${dayNum}, ${yr} 12:00:00 UTC`);
+    return isNaN(d.getTime()) ? null : d;
+  };
+  const cand = tryYear(baseYear);
+  if (!cand) return null;
+  // If date is > 14 days in the past (e.g. viewing Jan dates in Dec), roll to next year.
+  if (cand.getTime() < now.getTime() - 14 * 86400000) {
+    const next = tryYear(baseYear + 1);
+    if (next) return next.toISOString().slice(0, 10);
+  }
+  return cand.toISOString().slice(0, 10);
+}
+
+/**
+ * Parses Pinot's Palette studio calendars (`https://www.pinotspalette.com/{slug}/events`).
+ * Keeps only Public in-studio events (`data-event-type="Public"`), pulling verified studio
+ * street address & geo directly from the page's JSON-LD LocalBusiness block.
+ */
+export function parsePinotsPaletteEvents($: CheerioAPI, pageUrl: string): ExtractedEvent[] {
+  if (!/pinotspalette\.com\/[^/]+\/events/i.test(pageUrl)) return [];
+
+  // Read studio address & geo from LocalBusiness JSON-LD on the same page
+  let venue = "Pinot's Palette";
+  let street = "";
+  let city = "";
+  let region = "";
+  let postal = "";
+  let country = "US";
+  let lat: number | undefined;
+  let lon: number | undefined;
+  let phone: string | undefined;
+
+  $('script[type="application/ld+json"]').each((_, el) => {
+    if (street) return;
+    try {
+      const parsed = JSON.parse($(el).text() || "");
+      const arr = Array.isArray(parsed) ? parsed : [parsed];
+      for (const item of arr) {
+        if (item?.address?.streetAddress) {
+          street = cleanStr(item.address.streetAddress);
+          city = cleanStr(item.address.addressLocality);
+          region = cleanStr(item.address.addressRegion);
+          postal = cleanStr(item.address.postalCode);
+          const cc = cleanStr(item.address.addressCountry).toUpperCase().slice(0, 2);
+          if (cc) country = cc;
+          else if (/^[A-Z]\d[A-Z]/i.test(postal)) country = "CA";
+          if (item.name) venue = cleanStr(item.name);
+          if (item.telephone) phone = cleanStr(item.telephone);
+          lat = toNum(item.geo?.latitude);
+          lon = toNum(item.geo?.longitude);
+          break;
+        }
+      }
+    } catch { /* ignore malformed ld+json */ }
+  });
+
+  if (!city) {
+    const locText = cleanStr($(".franchise-location").first().text());
+    const m = locText.match(/^([^,]+),\s*([A-Z]{2})$/);
+    if (m) {
+      city = m[1].trim();
+      region = m[2].trim();
+      venue = `Pinot's Palette - ${city}`;
+    }
+  }
+  if (!city) return [];
+
+  const regionPostal = [region, postal].filter(Boolean).join(" ");
+  const address = joinAddress(street, city, regionPostal, country);
+  const out: ExtractedEvent[] = [];
+  const seen = new Set<string>();
+
+  $('.event-public[data-event-type="Public"]').each((_, el) => {
+    const card = $(el);
+    const content = card.find(".tt-content").first();
+    const link = content.find('a[href*="/event/"]').first();
+    const href = link.attr("href");
+    const h3 = cleanStr(link.find("h3").first().text());
+    const h4 = cleanStr(link.find("h4").first().text());
+    if (!h3) return;
+    const title = h4 && !h3.toLowerCase().includes(h4.toLowerCase()) ? `${h3} — ${h4}` : h3;
+
+    // Skip take-home paint kits / virtual sessions
+    if (/\b(paint at home|take home|virtual|zoom|kit|pick-?up only)\b/i.test(`${title} ${content.text()}`)) return;
+
+    // Date & time paragraph: e.g. "Thursday, Dec 10, 6:30 PM - 8:30 PM"
+    const dateP = cleanStr(link.next("p").text()) || cleanStr(content.find("p").filter((__, p) => /(am|pm)/i.test($(p).text())).first().text());
+    const dm = dateP.match(/(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*,?\s+)?([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:,\s*(\d{4}))?/i);
+    if (!dm) return;
+    const eventDate = dm[3]
+      ? isoDateFromSource(`${dm[1]} ${dm[2]}, ${dm[3]}`)
+      : resolveMonthDayNoYear(dm[1], parseInt(dm[2], 10));
+    const startTime = normalizeStudioTimeRange(dateP);
+    if (!eventDate || !startTime) return;
+
+    const officialInfoUrl = absUrl(href, pageUrl) || pageUrl;
+    const key = `${officialInfoUrl}|${eventDate}|${startTime}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+
+    const desc = cleanHtmlEntitiesAndTags(content.find(".description p").first().text());
+    const price = cleanStr(content.find("p.blue").first().text());
+    const details = [desc, price ? `Price: ${price}` : ""].filter(Boolean).join(" ");
+    const flyer = absUrl(card.find("img.tooltip-img, img.calendar-class-img").first().attr("src"), pageUrl);
+
+    const ev = make({
+      title,
+      details,
+      venue,
+      category: "Arts & Crafts",
+      organizerName: "Pinot's Palette",
+      startTime,
+      eventDate,
+      city,
+      region: region || undefined,
+      country,
+      address: address || undefined,
+      lat,
+      lon,
+      contactPhone: phone,
+      sourceUrl: pageUrl,
+      officialInfoUrl,
+      eventFlyerUrl: flyer,
+      strategy: "dom_card",
+    });
+    if (acceptable(ev)) out.push(ev);
+  });
+
+  return out;
+}
+
+/**
+ * Parses Painting with a Twist studio calendars (`https://www.paintingwithatwist.com/studio/{slug}/calendar/`).
+ * Extracts studio street address from the page footer and all public `.event-article` sessions.
+ */
+export function parsePaintingWithATwistEvents($: CheerioAPI, pageUrl: string): ExtractedEvent[] {
+  if (!/paintingwithatwist\.com\/studio\/[^/]+\/calendar/i.test(pageUrl)) return [];
+
+  // Extract studio name & street address from footer (single fetch, no extra request)
+  const footerText = cleanStr($("footer").text());
+  let venue = "Painting with a Twist";
+  const venueMatch = footerText.match(/(Painting with a Twist\s*-\s*[^0-9]{2,80}?)(?=\s+\d{1,5}\s)/i);
+  if (venueMatch) venue = cleanStr(venueMatch[1]);
+
+  let street = cleanStr($('meta[property="business:contact_data:street_address"]').attr("content"));
+  let city = cleanStr($('meta[property="business:contact_data:locality"]').attr("content"));
+  let region = cleanStr($('meta[property="business:contact_data:region"]').attr("content"));
+  let postal = cleanStr($('meta[property="business:contact_data:postal_code"]').attr("content"));
+  let phone: string | undefined;
+
+  const phoneMatch = footerText.match(/(\(\d{3}\)\s*\d{3}-\d{4}|\d{3}-\d{3}-\d{4})/);
+  if (phoneMatch) phone = phoneMatch[1];
+
+  if (!city) {
+    const addrMatch = footerText.match(/(\d{1,6}\s+[A-Za-z0-9.#\-\s]{3,80}?)\s+([A-Za-z][A-Za-z.\s'-]{1,40}),\s*([A-Z]{2})\s+(\d{5}(?:-\d{4})?)/);
+    if (addrMatch) {
+      street = cleanStr(addrMatch[1]);
+      city = cleanStr(addrMatch[2]);
+      region = cleanStr(addrMatch[3]);
+      postal = cleanStr(addrMatch[4]);
+    }
+  }
+  if (!city) return [];
+
+  const address = joinAddress(street, city, [region, postal].filter(Boolean).join(" "), "US");
+  const out: ExtractedEvent[] = [];
+  const seen = new Set<string>();
+
+  $(".event-article").each((_, el) => {
+    const card = $(el);
+    const link = card.find('a[href*="/event/"]').first();
+    const href = link.attr("href");
+    if (!href) return;
+
+    const title = cleanStr(card.find("img").first().attr("alt")) || cleanStr(card.find("h3, h4, .event-name, .title").first().text());
+    if (!title) return;
+    const cardText = cleanStr(card.text());
+    if (/\b(private party|private event|twist at home|take home|virtual|kit only)\b/i.test(`${title} ${cardText}`)) return;
+
+    const dtAttr = cleanStr(card.find("time.event-datetime").first().attr("datetime"));
+    const eventDate = isoDateFromSource(dtAttr);
+    const rawTime = cleanStr(card.find("time.event-time").first().text()) || cleanStr(card.find("time.event-datetime").first().text());
+    const startTime = normalizeStudioTimeRange(rawTime);
+    if (!eventDate || !startTime) return;
+
+    const officialInfoUrl = absUrl(href, pageUrl) || pageUrl;
+    const key = `${officialInfoUrl}|${eventDate}|${startTime}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+
+    const priceMatch = cardText.match(/\$\d+(?:\.\d{2})?(?:\s*-\s*\$\d+(?:\.\d{2})?)?/);
+    const details = priceMatch ? `In-studio painting class at ${venue}. Admission: ${priceMatch[0]}.` : "";
+    const flyer = absUrl(card.find("img").first().attr("src"), pageUrl);
+
+    const ev = make({
+      title,
+      details,
+      venue,
+      category: "Arts & Crafts",
+      organizerName: "Painting with a Twist",
+      startTime,
+      eventDate,
+      city,
+      region: region || undefined,
+      country: "US",
+      address: address || undefined,
+      contactPhone: phone,
+      sourceUrl: pageUrl,
+      officialInfoUrl,
+      eventFlyerUrl: flyer,
+      strategy: "dom_card",
+    });
+    if (acceptable(ev)) out.push(ev);
+  });
+
+  return out;
+}
+
+/**
+ * Parses Board & Brush Creative Studio calendars (`https://boardandbrush.com/{slug}/`).
+ * Pairs the two `a.ucb-img` anchors per workshop (date/time/image + title) and reads
+ * the studio's stated street address from the same page.
+ */
+export function parseBoardAndBrushEvents($: CheerioAPI, pageUrl: string): ExtractedEvent[] {
+  if (!/boardandbrush\.com\/[a-z0-9-]+\/?(?:events\/?)?$/i.test(pageUrl)) return [];
+  if (/boardandbrush\.com\/(workshops|studio-locations|franchise|about|contact|blog|gift-cards|shop|faqs|policies|our-team)\b/i.test(pageUrl)) return [];
+
+  const bodyText = cleanStr($("body").text());
+  const addrMatch = bodyText.match(/(\d{1,6}\s+[A-Za-z0-9.#\-\s]{3,80}?)\s+([A-Za-z][A-Za-z.\s'-]{1,40}),\s*([A-Z]{2})\s+(\d{5}(?:-\d{4})?)/);
+  if (!addrMatch) return [];
+  const street = cleanStr(addrMatch[1]);
+  const city = cleanStr(addrMatch[2]);
+  const region = cleanStr(addrMatch[3]);
+  const postal = cleanStr(addrMatch[4]);
+  const address = joinAddress(street, city, `${region} ${postal}`, "US");
+  const venue = `Board & Brush Creative Studio - ${city}`;
+  const phoneMatch = bodyText.match(/(\(\d{3}\)\s*\d{3}-\d{4})/);
+  const phone = phoneMatch ? phoneMatch[1] : undefined;
+
+  // Group paired a.ucb-img links by normalized workshop URL
+  const byHref = new Map<string, { dateStr?: string; timeStr?: string; title?: string; img?: string }>();
+  $('a.ucb-img[href*="/events/"]').each((_, el) => {
+    const a = $(el);
+    const href = absUrl(a.attr("href"), pageUrl);
+    if (!href) return;
+    const entry = byHref.get(href) || {};
+    const img = absUrl(a.find("img").first().attr("src"), pageUrl);
+    if (img && !entry.img) entry.img = img;
+    a.find("span").each((__, sp) => {
+      const txt = cleanStr($(sp).text());
+      if (!txt) return;
+      if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(txt)) entry.dateStr = txt;
+      else if (/\d{1,2}(?::\d{2})?\s*(?:am|pm)/i.test(txt)) entry.timeStr = txt;
+      else if (!entry.title && txt.length >= 3) entry.title = txt;
+    });
+    byHref.set(href, entry);
+  });
+
+  const out: ExtractedEvent[] = [];
+  for (const [href, item] of byHref.entries()) {
+    if (!item.dateStr || !item.timeStr) continue;
+    const dm = item.dateStr.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    if (!dm) continue;
+    const eventDate = `${dm[3]}-${dm[1].padStart(2, "0")}-${dm[2].padStart(2, "0")}`;
+    const startTime = normalizeStudioTimeRange(item.timeStr);
+    if (!startTime) continue;
+
+    let title = item.title || "";
+    if (!title) {
+      const slugMatch = href.match(/\/events\/([a-z0-9-]+?)(?:-\d{1,2}-\d{1,2}-\d{4}|\/?$)/i);
+      if (slugMatch) {
+        title = slugMatch[1].replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+      }
+    }
+    if (!title || /\bprivate\b/i.test(title)) continue;
+
+    const ev = make({
+      title,
+      details: "",
+      venue,
+      category: "DIY & Workshops",
+      organizerName: "Board & Brush",
+      startTime,
+      eventDate,
+      city,
+      region,
+      country: "US",
+      address,
+      contactPhone: phone,
+      sourceUrl: pageUrl,
+      officialInfoUrl: href,
+      eventFlyerUrl: item.img,
+      strategy: "dom_card",
+    });
+    if (acceptable(ev)) out.push(ev);
+  }
+
+  return out;
+}

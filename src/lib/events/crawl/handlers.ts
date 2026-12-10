@@ -51,7 +51,7 @@ async function readEventPages(urls: string[], deadline?: number): Promise<{ even
 // 1. Listing -> detail pages
 // ---------------------------------------------------------------------------
 
-const DETAIL_PATH = /\/(events?|event-details|calendar|shows?|whats-on|happenings|activities|agenda|evenements?|veranstaltungen?)\/(?!(category|categories|tag|tags|page|list|month|week|day|venue|venues|search|feed|ical|submit|add)\b)[^/?#]{3,}\/?$/i;
+const DETAIL_PATH = /\/(events?|event-details|calendar|shows?|whats-on|happenings|activities|agenda|evenements?|eventi|eventos|veranstaltungen?)\/(?!(category|categories|tag|tags|page|list|month|week|day|venue|venues|search|feed|ical|submit|add)\b)[^/?#]{3,}(?:\/[^/?#]{2,}){0,2}\/?$/i;
 
 /**
  * Same-site links on a listing page that each lead to one event's own page (/events/murder-mystery-dinner/).
