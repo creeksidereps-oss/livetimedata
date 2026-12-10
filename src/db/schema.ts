@@ -323,3 +323,33 @@ export const appearances = pgTable("appearances", {
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
+
+// Dedicated Sale-Type Auction & Estate House Schedule Sources
+// Strictly isolated from regular spider discovery (`sources` / `/api/cron/spider-lifecycle`).
+// Crawled ONLY by `/api/cron/scrape-yardsales` and published via publishEvent({ origin: "yardsale", kind: "sale" }).
+export const saleHouseSources = pgTable("sale_house_sources", {
+  id: serial("id").primaryKey(),
+  companyName: text("company_name").notNull(),
+  businessType: text("business_type").default("Auction House").notNull(), // 'Auction House' | 'Estate Sale / Liquidation'
+  scheduleUrl: text("schedule_url").notNull().unique(),
+  scheduleType: text("schedule_type"), // 'Direct Website Page' | 'Homepage Schedule' | 'HiBid Storefront' | 'HiBid Company Page' | 'EstateSales.net Page'
+  websiteUrl: text("website_url"),
+  newsletterUrl: text("newsletter_url"),
+  email: text("email"),
+  phone: text("phone"),
+  address: text("address"),
+  cityName: text("city_name"),
+  admin1: text("admin1"), // State / Province / Territory (no default)
+  countryCode: text("country_code"), // ISO country code (no default)
+  licenseNumber: text("license_number"),
+  sourcesTag: text("sources_tag"),
+  status: text("status").default("active").notNull(), // active, paused, failed
+  consecutiveFailures: integer("consecutive_failures").default(0).notNull(),
+  lastError: text("last_error"),
+  lastScrapedAt: timestamp("last_scraped_at"),
+  nextScrapeDue: timestamp("next_scrape_due").defaultNow(),
+  lastFoundAt: timestamp("last_found_at"),
+  totalListingsFound: integer("total_listings_found").default(0).notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});

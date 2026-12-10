@@ -9,6 +9,7 @@ import {
   scrapeStorageTreasuresLiveAuctions,
   ScrapedYardSale,
 } from "@/lib/yardsales/scraper";
+import { crawlSaleHouseSource, type SaleHouseSourceRow } from "@/lib/yardsales/saleHouseCrawler";
 import { publishEvent, hasStreetAddress, type IntakeOutcome } from "@/lib/events/intake/publishEvent";
 
 export const dynamic = "force-dynamic";
@@ -52,6 +53,33 @@ async function ensureSchema() {
     CREATE TABLE IF NOT EXISTS yardsale_city_runs (
       city_slug TEXT PRIMARY KEY,
       last_run_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    )`);
+  await sql.query(`
+    CREATE TABLE IF NOT EXISTS sale_house_sources (
+      id SERIAL PRIMARY KEY,
+      company_name TEXT NOT NULL,
+      business_type TEXT NOT NULL DEFAULT 'Auction House',
+      schedule_url TEXT NOT NULL UNIQUE,
+      schedule_type TEXT,
+      website_url TEXT,
+      newsletter_url TEXT,
+      email TEXT,
+      phone TEXT,
+      address TEXT,
+      city_name TEXT,
+      admin1 TEXT,
+      country_code TEXT,
+      license_number TEXT,
+      sources_tag TEXT,
+      status TEXT NOT NULL DEFAULT 'active',
+      consecutive_failures INT NOT NULL DEFAULT 0,
+      last_error TEXT,
+      last_scraped_at TIMESTAMPTZ,
+      next_scrape_due TIMESTAMPTZ DEFAULT NOW(),
+      last_found_at TIMESTAMPTZ,
+      total_listings_found INT NOT NULL DEFAULT 0,
+      created_at TIMESTAMPTZ DEFAULT NOW(),
+      updated_at TIMESTAMPTZ DEFAULT NOW()
     )`);
 }
 
@@ -128,6 +156,9 @@ export async function GET(request: Request) {
     const targetCity = url.searchParams.get("city");
     const targetState = url.searchParams.get("state");
     const includeAuctions = url.searchParams.get("auctions") !== "false";
+    const includeHouses = url.searchParams.get("houses") !== "false";
+    const onlyHouses = url.searchParams.get("onlyHouses") === "true";
+    const houseLimit = Math.max(1, Math.min(500, parseInt(url.searchParams.get("houseLimit") || "120", 10) || 120));
 
     // Keep Tier 1 platforms registered in sources (bookkeeping only).
     for (const src of getActiveTier1Sources()) {
@@ -139,10 +170,22 @@ export async function GET(request: Request) {
       );
     }
 
-    const totals = { inserted: 0, pendingReview: 0, duplicates: 0, rejected: 0, retry: 0, auctionsInserted: 0, citiesProcessed: 0, citiesRemainingInCycle: 0 };
+    const totals = {
+      inserted: 0,
+      pendingReview: 0,
+      duplicates: 0,
+      rejected: 0,
+      retry: 0,
+      auctionsInserted: 0,
+      housesProcessed: 0,
+      housesFailed: 0,
+      houseListingsInserted: 0,
+      citiesProcessed: 0,
+      citiesRemainingInCycle: 0,
+    };
 
     // 1. Live in-person storage auctions (one global feed per run)
-    if (includeAuctions) {
+    if (includeAuctions && !onlyHouses) {
       const auctions = await scrapeStorageTreasuresLiveAuctions().catch(() => [] as ScrapedYardSale[]);
       for (const a of auctions) {
         const r = await insertListing(a, "Yard / Garage Sales", "StorageTreasures");
@@ -154,6 +197,95 @@ export async function GET(request: Request) {
         else if (r === "retry") totals.retry++;
         else totals.rejected++;
       }
+    }
+
+    // 1B. Direct Auction & Estate Sale Houses (`sale_house_sources` — strictly isolated from regular discovery).
+    //     Rotates globally oldest-first across all due active houses; retries once on error, drops at 2 consecutive failures.
+    if (includeHouses && !targetCity) {
+      const houseDeadline = started + (onlyHouses ? START_WINDOW_MS : 3 * 60_000);
+      const houseRows = (
+        targetState
+          ? await sql.query(
+              `SELECT id, company_name, business_type, schedule_url, schedule_type, website_url, city_name, admin1, country_code
+               FROM sale_house_sources
+               WHERE status = 'active'
+                 AND UPPER(COALESCE(admin1, '')) = UPPER($1)
+                 AND (next_scrape_due IS NULL OR next_scrape_due <= NOW())
+               ORDER BY last_scraped_at ASC NULLS FIRST, id ASC
+               LIMIT $2`,
+              [targetState, houseLimit]
+            )
+          : await sql.query(
+              `SELECT id, company_name, business_type, schedule_url, schedule_type, website_url, city_name, admin1, country_code
+               FROM sale_house_sources
+               WHERE status = 'active'
+                 AND (next_scrape_due IS NULL OR next_scrape_due <= NOW())
+               ORDER BY last_scraped_at ASC NULLS FIRST, id ASC
+               LIMIT $1`,
+              [houseLimit]
+            )
+      ).rows as SaleHouseSourceRow[];
+
+      let hNext = 0;
+      const runHouseWorker = async () => {
+        while (hNext < houseRows.length && Date.now() < houseDeadline) {
+          const house = houseRows[hNext++];
+          const res = await crawlSaleHouseSource(house);
+          if (!res.ok) {
+            totals.housesFailed++;
+            await sql.query(
+              `UPDATE sale_house_sources
+               SET consecutive_failures = consecutive_failures + 1,
+                   status = CASE WHEN consecutive_failures + 1 >= 2 THEN 'failed' ELSE 'active' END,
+                   last_error = $2,
+                   last_scraped_at = NOW(),
+                   next_scrape_due = NOW() + interval '1 hour',
+                   updated_at = NOW()
+               WHERE id = $1`,
+              [house.id, res.error || `HTTP ${res.status}`]
+            );
+            continue;
+          }
+
+          let foundForHouse = 0;
+          const cat = house.business_type === "Auction House" ? "Auctions" : "Estate Sales";
+          for (const s of res.sales) {
+            const outcome = await insertListing(s, cat, house.company_name);
+            if (outcome === "published" || outcome === "pending_review") {
+              foundForHouse++;
+              totals.houseListingsInserted++;
+              if (outcome === "pending_review") totals.pendingReview++;
+            } else if (outcome === "duplicate") {
+              foundForHouse++;
+              totals.duplicates++;
+            } else if (outcome === "retry") {
+              totals.retry++;
+            } else {
+              totals.rejected++;
+            }
+          }
+
+          totals.housesProcessed++;
+          await sql.query(
+            `UPDATE sale_house_sources
+             SET consecutive_failures = 0,
+                 last_error = NULL,
+                 last_scraped_at = NOW(),
+                 next_scrape_due = NOW() + interval '7 days',
+                 total_listings_found = total_listings_found + $2,
+                 last_found_at = CASE WHEN $2 > 0 THEN NOW() ELSE last_found_at END,
+                 updated_at = NOW()
+             WHERE id = $1`,
+            [house.id, foundForHouse]
+          );
+        }
+      };
+
+      await Promise.all(Array.from({ length: Math.min(8, houseRows.length) }, runHouseWorker));
+    }
+
+    if (onlyHouses) {
+      return NextResponse.json({ success: true, ...totals, durationMs: Date.now() - started, timestamp: new Date().toISOString() });
     }
 
     // 2. Cities: single on-demand city, or rotate through ALL cities (never-run / oldest-run first).

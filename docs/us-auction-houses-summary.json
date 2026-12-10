@@ -1,0 +1,995 @@
+{
+  "updatedAt": "2026-12-10T01:31:23.941Z",
+  "elapsedSec": "1114.9",
+  "statesCompleted": 56,
+  "totalRows": 14476,
+  "runSummary": [
+    {
+      "code": "AL",
+      "name": "Alabama",
+      "raw": {
+        "auctionLook": 114,
+        "hibid": 26,
+        "estateSalesNet": 140,
+        "stateRegistry": 0
+      },
+      "unique": 246,
+      "emails": 135,
+      "websites": 110,
+      "schedules": 171,
+      "newsletters": 26,
+      "needsLookup": 11,
+      "dbImported": {
+        "saleSources": 171,
+        "newEmails": 133
+      },
+      "sec": "18.9"
+    },
+    {
+      "code": "AK",
+      "name": "Alaska",
+      "raw": {
+        "auctionLook": 7,
+        "hibid": 9,
+        "estateSalesNet": 4,
+        "stateRegistry": 0
+      },
+      "unique": 19,
+      "emails": 16,
+      "websites": 11,
+      "schedules": 11,
+      "newsletters": 3,
+      "needsLookup": 3,
+      "dbImported": {
+        "saleSources": 11,
+        "newEmails": 15
+      },
+      "sec": "10.4"
+    },
+    {
+      "code": "AZ",
+      "name": "Arizona",
+      "raw": {
+        "auctionLook": 27,
+        "hibid": 34,
+        "estateSalesNet": 160,
+        "stateRegistry": 0
+      },
+      "unique": 204,
+      "emails": 110,
+      "websites": 146,
+      "schedules": 166,
+      "newsletters": 30,
+      "needsLookup": 14,
+      "dbImported": {
+        "saleSources": 166,
+        "newEmails": 108
+      },
+      "sec": "23.4"
+    },
+    {
+      "code": "AR",
+      "name": "Arkansas",
+      "raw": {
+        "auctionLook": 122,
+        "hibid": 73,
+        "estateSalesNet": 112,
+        "stateRegistry": 0
+      },
+      "unique": 260,
+      "emails": 168,
+      "websites": 99,
+      "schedules": 127,
+      "newsletters": 16,
+      "needsLookup": 51,
+      "dbImported": {
+        "saleSources": 127,
+        "newEmails": 164
+      },
+      "sec": "23.3"
+    },
+    {
+      "code": "CA",
+      "name": "California",
+      "raw": {
+        "auctionLook": 18,
+        "hibid": 80,
+        "estateSalesNet": 649,
+        "stateRegistry": 0
+      },
+      "unique": 705,
+      "emails": 259,
+      "websites": 403,
+      "schedules": 579,
+      "newsletters": 100,
+      "needsLookup": 79,
+      "dbImported": {
+        "saleSources": 579,
+        "newEmails": 256
+      },
+      "sec": "34.2"
+    },
+    {
+      "code": "CO",
+      "name": "Colorado",
+      "raw": {
+        "auctionLook": 113,
+        "hibid": 29,
+        "estateSalesNet": 143,
+        "stateRegistry": 0
+      },
+      "unique": 250,
+      "emails": 166,
+      "websites": 146,
+      "schedules": 161,
+      "newsletters": 34,
+      "needsLookup": 14,
+      "dbImported": {
+        "saleSources": 161,
+        "newEmails": 159
+      },
+      "sec": "24.0"
+    },
+    {
+      "code": "CT",
+      "name": "Connecticut",
+      "raw": {
+        "auctionLook": 7,
+        "hibid": 2,
+        "estateSalesNet": 85,
+        "stateRegistry": 0
+      },
+      "unique": 90,
+      "emails": 24,
+      "websites": 45,
+      "schedules": 56,
+      "newsletters": 13,
+      "needsLookup": 21,
+      "dbImported": {
+        "saleSources": 56,
+        "newEmails": 22
+      },
+      "sec": "13.3"
+    },
+    {
+      "code": "DE",
+      "name": "Delaware",
+      "raw": {
+        "auctionLook": 6,
+        "hibid": 7,
+        "estateSalesNet": 27,
+        "stateRegistry": 0
+      },
+      "unique": 38,
+      "emails": 17,
+      "websites": 14,
+      "schedules": 22,
+      "newsletters": 4,
+      "needsLookup": 8,
+      "dbImported": {
+        "saleSources": 22,
+        "newEmails": 15
+      },
+      "sec": "4.6"
+    },
+    {
+      "code": "FL",
+      "name": "Florida",
+      "raw": {
+        "auctionLook": 72,
+        "hibid": 88,
+        "estateSalesNet": 472,
+        "stateRegistry": 0
+      },
+      "unique": 575,
+      "emails": 257,
+      "websites": 335,
+      "schedules": 492,
+      "newsletters": 77,
+      "needsLookup": 40,
+      "dbImported": {
+        "saleSources": 492,
+        "newEmails": 250
+      },
+      "sec": "46.4"
+    },
+    {
+      "code": "GA",
+      "name": "Georgia",
+      "raw": {
+        "auctionLook": 89,
+        "hibid": 35,
+        "estateSalesNet": 432,
+        "stateRegistry": 0
+      },
+      "unique": 520,
+      "emails": 184,
+      "websites": 227,
+      "schedules": 314,
+      "newsletters": 48,
+      "needsLookup": 130,
+      "dbImported": {
+        "saleSources": 314,
+        "newEmails": 167
+      },
+      "sec": "32.4"
+    },
+    {
+      "code": "HI",
+      "name": "Hawaii",
+      "raw": {
+        "auctionLook": 1,
+        "hibid": 1,
+        "estateSalesNet": 8,
+        "stateRegistry": 0
+      },
+      "unique": 10,
+      "emails": 4,
+      "websites": 6,
+      "schedules": 5,
+      "newsletters": 1,
+      "needsLookup": 2,
+      "dbImported": {
+        "saleSources": 5,
+        "newEmails": 4
+      },
+      "sec": "4.5"
+    },
+    {
+      "code": "ID",
+      "name": "Idaho",
+      "raw": {
+        "auctionLook": 80,
+        "hibid": 29,
+        "estateSalesNet": 45,
+        "stateRegistry": 0
+      },
+      "unique": 141,
+      "emails": 98,
+      "websites": 65,
+      "schedules": 51,
+      "newsletters": 12,
+      "needsLookup": 20,
+      "dbImported": {
+        "saleSources": 51,
+        "newEmails": 93
+      },
+      "sec": "21.2"
+    },
+    {
+      "code": "IL",
+      "name": "Illinois",
+      "raw": {
+        "auctionLook": 328,
+        "hibid": 149,
+        "estateSalesNet": 253,
+        "stateRegistry": 0
+      },
+      "unique": 538,
+      "emails": 354,
+      "websites": 271,
+      "schedules": 352,
+      "newsletters": 59,
+      "needsLookup": 56,
+      "dbImported": {
+        "saleSources": 352,
+        "newEmails": 347
+      },
+      "sec": "51.6"
+    },
+    {
+      "code": "IN",
+      "name": "Indiana",
+      "raw": {
+        "auctionLook": 54,
+        "hibid": 196,
+        "estateSalesNet": 134,
+        "stateRegistry": 0
+      },
+      "unique": 346,
+      "emails": 255,
+      "websites": 189,
+      "schedules": 267,
+      "newsletters": 35,
+      "needsLookup": 36,
+      "dbImported": {
+        "saleSources": 267,
+        "newEmails": 249
+      },
+      "sec": "39.2"
+    },
+    {
+      "code": "IA",
+      "name": "Iowa",
+      "raw": {
+        "auctionLook": 36,
+        "hibid": 123,
+        "estateSalesNet": 69,
+        "stateRegistry": 0
+      },
+      "unique": 211,
+      "emails": 154,
+      "websites": 114,
+      "schedules": 145,
+      "newsletters": 20,
+      "needsLookup": 36,
+      "dbImported": {
+        "saleSources": 145,
+        "newEmails": 150
+      },
+      "sec": "28.8"
+    },
+    {
+      "code": "KS",
+      "name": "Kansas",
+      "raw": {
+        "auctionLook": 95,
+        "hibid": 49,
+        "estateSalesNet": 93,
+        "stateRegistry": 0
+      },
+      "unique": 210,
+      "emails": 131,
+      "websites": 99,
+      "schedules": 124,
+      "newsletters": 15,
+      "needsLookup": 29,
+      "dbImported": {
+        "saleSources": 124,
+        "newEmails": 126
+      },
+      "sec": "18.9"
+    },
+    {
+      "code": "KY",
+      "name": "Kentucky",
+      "raw": {
+        "auctionLook": 205,
+        "hibid": 77,
+        "estateSalesNet": 73,
+        "stateRegistry": 0
+      },
+      "unique": 238,
+      "emails": 186,
+      "websites": 123,
+      "schedules": 139,
+      "newsletters": 32,
+      "needsLookup": 25,
+      "dbImported": {
+        "saleSources": 139,
+        "newEmails": 178
+      },
+      "sec": "25.7"
+    },
+    {
+      "code": "LA",
+      "name": "Louisiana",
+      "raw": {
+        "auctionLook": 11,
+        "hibid": 2,
+        "estateSalesNet": 150,
+        "stateRegistry": 0
+      },
+      "unique": 162,
+      "emails": 34,
+      "websites": 55,
+      "schedules": 106,
+      "newsletters": 7,
+      "needsLookup": 42,
+      "dbImported": {
+        "saleSources": 106,
+        "newEmails": 27
+      },
+      "sec": "13.1"
+    },
+    {
+      "code": "ME",
+      "name": "Maine",
+      "raw": {
+        "auctionLook": 46,
+        "hibid": 2,
+        "estateSalesNet": 32,
+        "stateRegistry": 0
+      },
+      "unique": 66,
+      "emails": 41,
+      "websites": 41,
+      "schedules": 25,
+      "newsletters": 14,
+      "needsLookup": 22,
+      "dbImported": {
+        "saleSources": 25,
+        "newEmails": 39
+      },
+      "sec": "14.6"
+    },
+    {
+      "code": "MD",
+      "name": "Maryland",
+      "raw": {
+        "auctionLook": 10,
+        "hibid": 45,
+        "estateSalesNet": 63,
+        "stateRegistry": 0
+      },
+      "unique": 111,
+      "emails": 69,
+      "websites": 69,
+      "schedules": 106,
+      "newsletters": 17,
+      "needsLookup": 0,
+      "dbImported": {
+        "saleSources": 106,
+        "newEmails": 65
+      },
+      "sec": "19.8"
+    },
+    {
+      "code": "MA",
+      "name": "Massachusetts",
+      "raw": {
+        "auctionLook": 99,
+        "hibid": 5,
+        "estateSalesNet": 114,
+        "stateRegistry": 0
+      },
+      "unique": 195,
+      "emails": 112,
+      "websites": 116,
+      "schedules": 89,
+      "newsletters": 37,
+      "needsLookup": 35,
+      "dbImported": {
+        "saleSources": 89,
+        "newEmails": 102
+      },
+      "sec": "20.5"
+    },
+    {
+      "code": "MI",
+      "name": "Michigan",
+      "raw": {
+        "auctionLook": 21,
+        "hibid": 56,
+        "estateSalesNet": 320,
+        "stateRegistry": 0
+      },
+      "unique": 382,
+      "emails": 148,
+      "websites": 226,
+      "schedules": 302,
+      "newsletters": 38,
+      "needsLookup": 48,
+      "dbImported": {
+        "saleSources": 302,
+        "newEmails": 139
+      },
+      "sec": "34.5"
+    },
+    {
+      "code": "MN",
+      "name": "Minnesota",
+      "raw": {
+        "auctionLook": 216,
+        "hibid": 0,
+        "estateSalesNet": 117,
+        "stateRegistry": 0
+      },
+      "unique": 242,
+      "emails": 152,
+      "websites": 135,
+      "schedules": 105,
+      "newsletters": 38,
+      "needsLookup": 38,
+      "dbImported": {
+        "saleSources": 105,
+        "newEmails": 148
+      },
+      "sec": "24.5"
+    },
+    {
+      "code": "MS",
+      "name": "Mississippi",
+      "raw": {
+        "auctionLook": 37,
+        "hibid": 11,
+        "estateSalesNet": 160,
+        "stateRegistry": 0
+      },
+      "unique": 192,
+      "emails": 47,
+      "websites": 42,
+      "schedules": 65,
+      "newsletters": 7,
+      "needsLookup": 94,
+      "dbImported": {
+        "saleSources": 65,
+        "newEmails": 46
+      },
+      "sec": "25.7"
+    },
+    {
+      "code": "MO",
+      "name": "Missouri",
+      "raw": {
+        "auctionLook": 121,
+        "hibid": 109,
+        "estateSalesNet": 174,
+        "stateRegistry": 0
+      },
+      "unique": 339,
+      "emails": 215,
+      "websites": 187,
+      "schedules": 256,
+      "newsletters": 32,
+      "needsLookup": 22,
+      "dbImported": {
+        "saleSources": 256,
+        "newEmails": 198
+      },
+      "sec": "27.1"
+    },
+    {
+      "code": "MT",
+      "name": "Montana",
+      "raw": {
+        "auctionLook": 98,
+        "hibid": 17,
+        "estateSalesNet": 23,
+        "stateRegistry": 0
+      },
+      "unique": 114,
+      "emails": 91,
+      "websites": 68,
+      "schedules": 37,
+      "newsletters": 19,
+      "needsLookup": 14,
+      "dbImported": {
+        "saleSources": 37,
+        "newEmails": 88
+      },
+      "sec": "14.0"
+    },
+    {
+      "code": "NE",
+      "name": "Nebraska",
+      "raw": {
+        "auctionLook": 140,
+        "hibid": 69,
+        "estateSalesNet": 25,
+        "stateRegistry": 0
+      },
+      "unique": 173,
+      "emails": 151,
+      "websites": 104,
+      "schedules": 100,
+      "newsletters": 19,
+      "needsLookup": 11,
+      "dbImported": {
+        "saleSources": 100,
+        "newEmails": 146
+      },
+      "sec": "23.3"
+    },
+    {
+      "code": "NV",
+      "name": "Nevada",
+      "raw": {
+        "auctionLook": 2,
+        "hibid": 17,
+        "estateSalesNet": 56,
+        "stateRegistry": 0
+      },
+      "unique": 72,
+      "emails": 32,
+      "websites": 54,
+      "schedules": 47,
+      "newsletters": 11,
+      "needsLookup": 7,
+      "dbImported": {
+        "saleSources": 47,
+        "newEmails": 30
+      },
+      "sec": "13.8"
+    },
+    {
+      "code": "NH",
+      "name": "New Hampshire",
+      "raw": {
+        "auctionLook": 34,
+        "hibid": 19,
+        "estateSalesNet": 41,
+        "stateRegistry": 0
+      },
+      "unique": 83,
+      "emails": 52,
+      "websites": 41,
+      "schedules": 34,
+      "newsletters": 7,
+      "needsLookup": 18,
+      "dbImported": {
+        "saleSources": 34,
+        "newEmails": 44
+      },
+      "sec": "11.9"
+    },
+    {
+      "code": "NJ",
+      "name": "New Jersey",
+      "raw": {
+        "auctionLook": 39,
+        "hibid": 21,
+        "estateSalesNet": 178,
+        "stateRegistry": 0
+      },
+      "unique": 224,
+      "emails": 96,
+      "websites": 144,
+      "schedules": 208,
+      "newsletters": 38,
+      "needsLookup": 2,
+      "dbImported": {
+        "saleSources": 208,
+        "newEmails": 93
+      },
+      "sec": "22.3"
+    },
+    {
+      "code": "NM",
+      "name": "New Mexico",
+      "raw": {
+        "auctionLook": 6,
+        "hibid": 12,
+        "estateSalesNet": 44,
+        "stateRegistry": 0
+      },
+      "unique": 59,
+      "emails": 30,
+      "websites": 43,
+      "schedules": 47,
+      "newsletters": 10,
+      "needsLookup": 4,
+      "dbImported": {
+        "saleSources": 47,
+        "newEmails": 27
+      },
+      "sec": "11.9"
+    },
+    {
+      "code": "NY",
+      "name": "New York",
+      "raw": {
+        "auctionLook": 45,
+        "hibid": 89,
+        "estateSalesNet": 350,
+        "stateRegistry": 0
+      },
+      "unique": 450,
+      "emails": 179,
+      "websites": 216,
+      "schedules": 353,
+      "newsletters": 47,
+      "needsLookup": 59,
+      "dbImported": {
+        "saleSources": 353,
+        "newEmails": 174
+      },
+      "sec": "33.3"
+    },
+    {
+      "code": "ND",
+      "name": "North Dakota",
+      "raw": {
+        "auctionLook": 6,
+        "hibid": 7,
+        "estateSalesNet": 8,
+        "stateRegistry": 0
+      },
+      "unique": 20,
+      "emails": 13,
+      "websites": 13,
+      "schedules": 9,
+      "newsletters": 3,
+      "needsLookup": 6,
+      "dbImported": {
+        "saleSources": 9,
+        "newEmails": 11
+      },
+      "sec": "4.3"
+    },
+    {
+      "code": "OH",
+      "name": "Ohio",
+      "raw": {
+        "auctionLook": 62,
+        "hibid": 146,
+        "estateSalesNet": 219,
+        "stateRegistry": 0
+      },
+      "unique": 400,
+      "emails": 235,
+      "websites": 204,
+      "schedules": 290,
+      "newsletters": 37,
+      "needsLookup": 58,
+      "dbImported": {
+        "saleSources": 290,
+        "newEmails": 224
+      },
+      "sec": "37.1"
+    },
+    {
+      "code": "OK",
+      "name": "Oklahoma",
+      "raw": {
+        "auctionLook": 146,
+        "hibid": 50,
+        "estateSalesNet": 75,
+        "stateRegistry": 0
+      },
+      "unique": 209,
+      "emails": 142,
+      "websites": 102,
+      "schedules": 90,
+      "newsletters": 18,
+      "needsLookup": 32,
+      "dbImported": {
+        "saleSources": 90,
+        "newEmails": 121
+      },
+      "sec": "23.8"
+    },
+    {
+      "code": "OR",
+      "name": "Oregon",
+      "raw": {
+        "auctionLook": 60,
+        "hibid": 30,
+        "estateSalesNet": 78,
+        "stateRegistry": 0
+      },
+      "unique": 160,
+      "emails": 103,
+      "websites": 83,
+      "schedules": 96,
+      "newsletters": 23,
+      "needsLookup": 14,
+      "dbImported": {
+        "saleSources": 96,
+        "newEmails": 96
+      },
+      "sec": "17.5"
+    },
+    {
+      "code": "PA",
+      "name": "Pennsylvania",
+      "raw": {
+        "auctionLook": 373,
+        "hibid": 152,
+        "estateSalesNet": 188,
+        "stateRegistry": 0
+      },
+      "unique": 513,
+      "emails": 373,
+      "websites": 271,
+      "schedules": 271,
+      "newsletters": 63,
+      "needsLookup": 70,
+      "dbImported": {
+        "saleSources": 271,
+        "newEmails": 362
+      },
+      "sec": "38.4"
+    },
+    {
+      "code": "RI",
+      "name": "Rhode Island",
+      "raw": {
+        "auctionLook": 6,
+        "hibid": 2,
+        "estateSalesNet": 22,
+        "stateRegistry": 0
+      },
+      "unique": 30,
+      "emails": 14,
+      "websites": 24,
+      "schedules": 25,
+      "newsletters": 4,
+      "needsLookup": 0,
+      "dbImported": {
+        "saleSources": 25,
+        "newEmails": 11
+      },
+      "sec": "6.0"
+    },
+    {
+      "code": "SD",
+      "name": "South Dakota",
+      "raw": {
+        "auctionLook": 16,
+        "hibid": 28,
+        "estateSalesNet": 10,
+        "stateRegistry": 0
+      },
+      "unique": 53,
+      "emails": 46,
+      "websites": 33,
+      "schedules": 42,
+      "newsletters": 10,
+      "needsLookup": 2,
+      "dbImported": {
+        "saleSources": 42,
+        "newEmails": 37
+      },
+      "sec": "17.5"
+    },
+    {
+      "code": "TN",
+      "name": "Tennessee",
+      "raw": {
+        "auctionLook": 205,
+        "hibid": 110,
+        "estateSalesNet": 242,
+        "stateRegistry": 0
+      },
+      "unique": 440,
+      "emails": 264,
+      "websites": 223,
+      "schedules": 304,
+      "newsletters": 45,
+      "needsLookup": 47,
+      "dbImported": {
+        "saleSources": 304,
+        "newEmails": 242
+      },
+      "sec": "37.3"
+    },
+    {
+      "code": "TX",
+      "name": "Texas",
+      "raw": {
+        "auctionLook": 338,
+        "hibid": 288,
+        "estateSalesNet": 842,
+        "stateRegistry": 1958
+      },
+      "unique": 3184,
+      "emails": 602,
+      "websites": 589,
+      "schedules": 930,
+      "newsletters": 122,
+      "needsLookup": 2056,
+      "dbImported": {
+        "saleSources": 930,
+        "newEmails": 582
+      },
+      "sec": "88.9"
+    },
+    {
+      "code": "UT",
+      "name": "Utah",
+      "raw": {
+        "auctionLook": 4,
+        "hibid": 32,
+        "estateSalesNet": 69,
+        "stateRegistry": 0
+      },
+      "unique": 97,
+      "emails": 43,
+      "websites": 58,
+      "schedules": 43,
+      "newsletters": 13,
+      "needsLookup": 27,
+      "dbImported": {
+        "saleSources": 43,
+        "newEmails": 42
+      },
+      "sec": "18.7"
+    },
+    {
+      "code": "VT",
+      "name": "Vermont",
+      "raw": {
+        "auctionLook": 1,
+        "hibid": 1,
+        "estateSalesNet": 15,
+        "stateRegistry": 0
+      },
+      "unique": 17,
+      "emails": 3,
+      "websites": 6,
+      "schedules": 8,
+      "newsletters": 0,
+      "needsLookup": 7,
+      "dbImported": {
+        "saleSources": 8,
+        "newEmails": 2
+      },
+      "sec": "2.2"
+    },
+    {
+      "code": "WA",
+      "name": "Washington",
+      "raw": {
+        "auctionLook": 81,
+        "hibid": 39,
+        "estateSalesNet": 148,
+        "stateRegistry": 0
+      },
+      "unique": 249,
+      "emails": 143,
+      "websites": 140,
+      "schedules": 146,
+      "newsletters": 43,
+      "needsLookup": 40,
+      "dbImported": {
+        "saleSources": 146,
+        "newEmails": 121
+      },
+      "sec": "30.6"
+    },
+    {
+      "code": "WV",
+      "name": "West Virginia",
+      "raw": {
+        "auctionLook": 13,
+        "hibid": 22,
+        "estateSalesNet": 16,
+        "stateRegistry": 0
+      },
+      "unique": 49,
+      "emails": 36,
+      "websites": 30,
+      "schedules": 29,
+      "newsletters": 5,
+      "needsLookup": 6,
+      "dbImported": {
+        "saleSources": 29,
+        "newEmails": 31
+      },
+      "sec": "14.1"
+    },
+    {
+      "code": "WI",
+      "name": "Wisconsin",
+      "raw": {
+        "auctionLook": 173,
+        "hibid": 78,
+        "estateSalesNet": 113,
+        "stateRegistry": 0
+      },
+      "unique": 257,
+      "emails": 174,
+      "websites": 152,
+      "schedules": 162,
+      "newsletters": 38,
+      "needsLookup": 33,
+      "dbImported": {
+        "saleSources": 162,
+        "newEmails": 164
+      },
+      "sec": "27.8"
+    },
+    {
+      "code": "WY",
+      "name": "Wyoming",
+      "raw": {
+        "auctionLook": 60,
+        "hibid": 24,
+        "estateSalesNet": 20,
+        "stateRegistry": 0
+      },
+      "unique": 76,
+      "emails": 59,
+      "websites": 40,
+      "schedules": 44,
+      "newsletters": 16,
+      "needsLookup": 8,
+      "dbImported": {
+        "saleSources": 44,
+        "newEmails": 46
+      },
+      "sec": "19.1"
+    }
+  ]
+}
