@@ -21,7 +21,12 @@ export type ExtractionStrategy =
   | "adapter_saffire"
   | "adapter_bound"
   | "adapter_tabroom"
-  | "adapter_uschess";
+  | "adapter_uschess"
+  | "adapter_sidearm"
+  | "adapter_localist"
+  | "adapter_presto"
+  | "adapter_livewhale"
+  | "adapter_trumba";
 
 export interface ExtractedEvent {
   title: string;

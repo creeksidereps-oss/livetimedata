@@ -9,7 +9,7 @@
 // $0: plain HTTP + cheerio. No AI, no Google, no headless browser, no aggregators.
 
 import * as cheerio from "cheerio";
-import type { CrawlResult, ExtractedEvent, ExtractionStrategy, PageClass } from "./types";
+import type { CrawlResult, ExtractedEvent, ExtractionStrategy, FoundEntity, PageClass } from "./types";
 import { addEmail, collectEmails, hasAnyLocation } from "./helpers";
 import {
   parseAegFeed, parseAlamoDrafthouseMarketJson, parseBarnesAndNobleStoreEvents, parseCalendarLinks, parseDomCards, parseHtmlTables, parseICalEvents, parseIkeaStoreEventsJson, parseJsonLdEvents, parseSimpleviewDocs,
@@ -22,12 +22,22 @@ import { harvestDetailPages, isSaffireSite, parseEmbeddedJson, sitemapEvents } f
 import {
   boundSchoolEvents,
   extractBoundDirectorySchools,
+  extractTrumbaWebName,
   isBoundSchoolUrl,
   isBoundStateDirectoryUrl,
+  isLiveWhaleSite,
+  isLocalistSite,
+  isPrestoSite,
+  isSidearmSite,
   isTabroomCalendarUrl,
   isUsChessUpcomingUrl,
+  liveWhaleCalendar,
+  localistCalendar,
+  prestoAthletics,
   saffireEvents,
+  sidearmAthletics,
   tabroomTournaments,
+  trumbaCalendar,
   usChessTournaments,
 } from "@/lib/discovery/adapters";
 
@@ -391,6 +401,8 @@ interface PageParse {
   tableSubUrls: string[];
   /** Event pages (detail / sitemap handlers) not reached before the deadline: carried to crawl_frontier. */
   leftover: string[];
+  /** Extra external entities discovered by platform adapters (e.g. SIDEARM opponent athletics sites, US Chess club organizers). */
+  adapterEntities: FoundEntity[];
 }
 
 function appendAll<T>(target: T[], items: T[]) {
@@ -498,6 +510,7 @@ async function parseOnePage(
   const tableSubUrls: string[] = [];
   const strategies: ExtractionStrategy[] = [];
   const leftover: string[] = [];
+  const adapterEntities: FoundEntity[] = [];
   let events: ExtractedEvent[] = [];
   const use = (s: ExtractionStrategy, evs: ExtractedEvent[]) => {
     if (evs.length) { events = evs; strategies.push(s); }
@@ -505,19 +518,61 @@ async function parseOnePage(
 
   if (/^\s*BEGIN:VCALENDAR/i.test(body)) {
     use("ical", parseICalEvents(body, url));
-    return { events, emails, strategies, tableSubUrls, leftover };
+    return { events, emails, strategies, tableSubUrls, leftover, adapterEntities };
   }
   if (/store-events\.ingka\.com\/api\/v1\.0\/events/i.test(url)) {
     use("embedded_json", parseIkeaStoreEventsJson(body, url));
-    return { events, emails, strategies, tableSubUrls, leftover };
+    return { events, emails, strategies, tableSubUrls, leftover, adapterEntities };
   }
   if (/drafthouse\.com\/s\/mother\/v2\/schedule\/market\//i.test(url)) {
     use("embedded_json", parseAlamoDrafthouseMarketJson(body, url));
-    return { events, emails, strategies, tableSubUrls, leftover };
+    return { events, emails, strategies, tableSubUrls, leftover, adapterEntities };
   }
   const $ = cheerio.load(body);
   $('a[href^="mailto:"]').each((_, el) => addEmail($(el).attr("href"), emails));
   collectEmails($("body").text(), emails);
+
+  // 0. Full-horizon structured platform APIs that supersede partial homepage snippets
+  //    (SIDEARM / PrestoSports college athletics; Localist / LiveWhale / Trumba university campus calendars)
+  if (!events.length && network && opts.firstPage && isPrimaryCalendarHubUrl(url) && isSidearmSite(body)) {
+    try {
+      const r = await sidearmAthletics({ url, html: body, monthsAhead: opts.horizonMonths ?? 12, deadline: opts.deadline });
+      use("adapter_sidearm", r.events);
+      for (const sp of r.spawns) {
+        if (sp.url) adapterEntities.push({ name: sp.name, type: "organization", url: sp.url });
+      }
+    } catch (err: any) { console.error(`[SIDEARM_CRAWL_ERROR] ${err.message}`); }
+  }
+  if (!events.length && network && opts.firstPage && isPrimaryCalendarHubUrl(url) && isPrestoSite(body)) {
+    try {
+      const r = await prestoAthletics({ url, html: body, deadline: opts.deadline });
+      use("adapter_presto", r.events);
+      for (const sp of r.spawns) {
+        if (sp.url) adapterEntities.push({ name: sp.name, type: "organization", url: sp.url });
+      }
+    } catch (err: any) { console.error(`[PRESTO_CRAWL_ERROR] ${err.message}`); }
+  }
+  if (!events.length && network && opts.firstPage && isPrimaryCalendarHubUrl(url) && isLocalistSite(body)) {
+    try {
+      const r = await localistCalendar({ url, daysAhead: (opts.horizonMonths ?? 12) * 30, deadline: opts.deadline });
+      use("adapter_localist", r.events);
+    } catch (err: any) { console.error(`[LOCALIST_CRAWL_ERROR] ${err.message}`); }
+  }
+  if (!events.length && network && opts.firstPage && isPrimaryCalendarHubUrl(url) && isLiveWhaleSite(body)) {
+    try {
+      const r = await liveWhaleCalendar({ url, daysAhead: (opts.horizonMonths ?? 12) * 30, deadline: opts.deadline });
+      use("adapter_livewhale", r.events);
+    } catch (err: any) { console.error(`[LIVEWHALE_CRAWL_ERROR] ${err.message}`); }
+  }
+  if (!events.length && network && opts.firstPage && isPrimaryCalendarHubUrl(url)) {
+    const trumbaWeb = extractTrumbaWebName(url, body);
+    if (trumbaWeb) {
+      try {
+        const r = await trumbaCalendar({ url, html: body, webName: trumbaWeb });
+        use("adapter_trumba", r.events);
+      } catch (err: any) { console.error(`[TRUMBA_CRAWL_ERROR] ${err.message}`); }
+    }
+  }
 
   // 1. schema.org JSON-LD
   let jsonLdEvs = parseJsonLdEvents($, url, emails);
@@ -577,6 +632,9 @@ async function parseOnePage(
     try {
       const r = await usChessTournaments({ url, html: body, deadline: opts.deadline });
       use("adapter_uschess", r.events);
+      for (const sp of r.spawns) {
+        if (sp.url) adapterEntities.push({ name: sp.name, type: "organization", url: sp.url });
+      }
     } catch (err: any) { console.error(`[USCHESS_CRAWL_ERROR] ${err.message}`); }
   }
   // 6. "Add to calendar" template links (title + local time + full venue address per performance)
@@ -623,7 +681,7 @@ async function parseOnePage(
       } catch { /* ignore */ }
     }
   }
-  return { events, emails, strategies, tableSubUrls, leftover };
+  return { events, emails, strategies, tableSubUrls, leftover, adapterEntities };
 }
 
 function isRootVenueUrl(uStr: string): boolean {
@@ -671,7 +729,20 @@ export async function extractFromContent(
   const horizon = opts.horizonMonths ?? 12;
   const withinHorizon = (u: string) => { const i = pagingInfo(u); return !i.dated || (i.monthsAhead ?? 0) <= horizon; };
   const apiStrategy = strategies.some(
-    (s) => s === "tribe_rest" || s === "simpleview_api" || s === "ical" || s === "adapter_saffire" || s === "adapter_bound" || s === "adapter_tabroom" || s === "adapter_uschess" || s === "sitemap"
+    (s) =>
+      s === "tribe_rest" ||
+      s === "simpleview_api" ||
+      s === "ical" ||
+      s === "adapter_saffire" ||
+      s === "adapter_bound" ||
+      s === "adapter_tabroom" ||
+      s === "adapter_uschess" ||
+      s === "adapter_sidearm" ||
+      s === "adapter_presto" ||
+      s === "adapter_localist" ||
+      s === "adapter_livewhale" ||
+      s === "adapter_trumba" ||
+      s === "sitemap"
   );
   const pagination = findPaginationLinks($, url).filter(withinHorizon);
   const leftover: string[] = [...first.leftover];
@@ -738,6 +809,13 @@ export async function extractFromContent(
   const venueLinks = readVenueDirectoryLinks($, url);
   const ownVenue = readVenueCandidates($, url);
   const entities = collectEntities(events, venueLinks);
+  const seenEntityUrls = new Set(entities.map((e) => e.url).filter(Boolean));
+  for (const ae of first.adapterEntities) {
+    if (ae.url && !seenEntityUrls.has(ae.url)) {
+      seenEntityUrls.add(ae.url);
+      entities.push(ae);
+    }
+  }
   const venueCount = entities.filter((e) => e.type === "venue").length + ownVenue.length;
   const eventUrls = new Set(events.map((e) => (e.officialInfoUrl ? canonicalUrl(e.officialInfoUrl) : null)).filter(Boolean) as string[]);
   const hubLinks = findHubLinks($, url, eventUrls);

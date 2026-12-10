@@ -339,6 +339,13 @@ import {
   tabroomTournaments,
   usChessTournaments,
 } from "./school-club-adapters";
+import {
+  liveWhaleCalendar,
+  localistCalendar,
+  prestoAthletics,
+  sidearmAthletics,
+  trumbaCalendar,
+} from "./college-adapters";
 
 export {
   boundSchoolEvents,
@@ -357,10 +364,36 @@ export {
   parseUsChessListingPage,
 } from "./school-club-adapters";
 
+export {
+  extractCampusPostalFromHtml,
+  extractTrumbaWebName,
+  isLiveWhaleSite,
+  isLocalistSite,
+  isPrestoSite,
+  isSidearmSite,
+  liveWhaleCalendar,
+  localistCalendar,
+  parseLiveWhaleEventsPayload,
+  parseLocalistEventsPayload,
+  parsePrestoCompositeHtml,
+  parseSidearmCalendarPayload,
+  parseSidearmLocation,
+  parseSidearmTime,
+  parseTrumbaEventsPayload,
+  prestoAthletics,
+  sidearmAthletics,
+  trumbaCalendar,
+} from "./college-adapters";
+
 export const ADAPTERS: Record<string, (cfg: any) => Promise<AdapterResult>> = {
   simpleview_sitemap: simpleviewSitemap,
   saffire_events: saffireEvents,
   bound_school: boundSchoolEvents,
   tabroom_tournaments: tabroomTournaments,
   uschess_tournaments: usChessTournaments,
+  sidearm_athletics: sidearmAthletics,
+  presto_athletics: prestoAthletics,
+  localist_calendar: localistCalendar,
+  livewhale_calendar: liveWhaleCalendar,
+  trumba_calendar: trumbaCalendar,
 };
