@@ -346,6 +346,13 @@ import {
   sidearmAthletics,
   trumbaCalendar,
 } from "./college-adapters";
+import {
+  biblioCommonsEvents,
+  civicPlusLibraryEvents,
+  googleCalendarEmbedEvents,
+  libcalEvents,
+  libraryCalendarEvents,
+} from "./library-adapters";
 
 export {
   boundSchoolEvents,
@@ -396,4 +403,25 @@ export const ADAPTERS: Record<string, (cfg: any) => Promise<AdapterResult>> = {
   localist_calendar: localistCalendar,
   livewhale_calendar: liveWhaleCalendar,
   trumba_calendar: trumbaCalendar,
+  libcal_calendar: libcalEvents,
+  librarycalendar: libraryCalendarEvents,
+  civicplus_calendar: civicPlusLibraryEvents,
+  google_calendar_embed: googleCalendarEmbedEvents,
+  bibliocommons_events: biblioCommonsEvents,
 };
+
+export {
+  biblioCommonsEvents,
+  civicPlusLibraryEvents,
+  extractBiblioCommonsSlug,
+  extractBranchAddressesFromHtml,
+  extractGoogleCalendarIds,
+  googleCalendarEmbedEvents,
+  isCivicPlusCalendarUrl,
+  isLibCalSite,
+  isLibraryCalendarSite,
+  libcalEvents,
+  libraryCalendarEvents,
+  matchLibraryBranch,
+  parsePostalAddressLine,
+} from "./library-adapters";

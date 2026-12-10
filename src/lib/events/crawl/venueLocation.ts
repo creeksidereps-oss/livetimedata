@@ -68,11 +68,11 @@ export function venueNamesMatch(a?: string | null, b?: string | null): boolean {
   return short.length >= 5 && (long.startsWith(short + " ") || long.endsWith(" " + short) || long.includes(" " + short + " "));
 }
 
-/** A street-level address: "1400 Edwards Mill Rd", "Drottninggatan 12", "12 rue de Rivoli". */
+/** A street-level address: "1400 Edwards Mill Rd", "201 N Tradd St", "Drottninggatan 12", "12 rue de Rivoli". */
 export function looksLikeStreetAddress(a?: string | null): boolean {
   const s = String(a || "").trim();
   if (s.length < 8 || s.length > 220) return false;
-  return /\p{L}{3,}[\p{L} .'-]*\s\d{1,5}[a-zA-Z]?\b/u.test(s) || /\b\d{1,5}[a-zA-Z]?,?\s+\p{L}{2,}[\p{L} .'-]*\p{L}{2,}/u.test(s);
+  return /\p{L}{3,}[\p{L} .'-]*\s\d{1,5}[a-zA-Z]?\b/u.test(s) || /\b\d{1,5}[a-zA-Z]?,?\s+(?:[NSEW]\.?\s+)?\p{L}{2,}[\p{L} .'-]*\p{L}{2,}/u.test(s);
 }
 
 function siteNameOf($: CheerioAPI): string {

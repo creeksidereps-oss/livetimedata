@@ -39,6 +39,16 @@ import {
   tabroomTournaments,
   trumbaCalendar,
   usChessTournaments,
+  biblioCommonsEvents,
+  civicPlusLibraryEvents,
+  extractBiblioCommonsSlug,
+  extractGoogleCalendarIds,
+  googleCalendarEmbedEvents,
+  isCivicPlusCalendarUrl,
+  isLibCalSite,
+  isLibraryCalendarSite,
+  libcalEvents,
+  libraryCalendarEvents,
 } from "@/lib/discovery/adapters";
 
 const TRIBE_PAGE_GUARD = 200; // loop guard for next_rest_url pagination (repeated-URL protection, not a content cap)
@@ -573,6 +583,43 @@ async function parseOnePage(
       } catch (err: any) { console.error(`[TRUMBA_CRAWL_ERROR] ${err.message}`); }
     }
   }
+  // 0b. Public library & civic calendar platforms (LibCal, LibraryCalendar, BiblioCommons, CivicPlus iCal, Google Calendar Embed)
+  if (!events.length && network && opts.firstPage && isLibCalSite(url, body)) {
+    try {
+      const r = await libcalEvents({ url, html: body, monthsAhead: opts.horizonMonths ?? 6, deadline: opts.deadline });
+      use("adapter_libcal", r.events);
+    } catch (err: any) { console.error(`[LIBCAL_CRAWL_ERROR] ${err.message}`); }
+  }
+  if (!events.length && network && opts.firstPage && isLibraryCalendarSite(url, body)) {
+    try {
+      const r = await libraryCalendarEvents({ url, html: body, monthsAhead: opts.horizonMonths ?? 6, deadline: opts.deadline });
+      use("adapter_librarycalendar", r.events);
+    } catch (err: any) { console.error(`[LIBRARYCALENDAR_CRAWL_ERROR] ${err.message}`); }
+  }
+  if (!events.length && network && opts.firstPage && isPrimaryCalendarHubUrl(url)) {
+    const bcSlug = extractBiblioCommonsSlug(url);
+    if (bcSlug) {
+      try {
+        const r = await biblioCommonsEvents({ url, slug: bcSlug, monthsAhead: Math.min(opts.horizonMonths ?? 3, 6), deadline: opts.deadline });
+        use("adapter_bibliocommons", r.events);
+      } catch (err: any) { console.error(`[BIBLIOCOMMONS_CRAWL_ERROR] ${err.message}`); }
+    }
+  }
+  if (!events.length && network && opts.firstPage && isCivicPlusCalendarUrl(url, body)) {
+    try {
+      const r = await civicPlusLibraryEvents({ url, html: body });
+      use("adapter_civicplus", r.events);
+    } catch (err: any) { console.error(`[CIVICPLUS_CRAWL_ERROR] ${err.message}`); }
+  }
+  if (!events.length && network && opts.firstPage) {
+    const gcalIds = extractGoogleCalendarIds(url, body);
+    if (gcalIds.length) {
+      try {
+        const r = await googleCalendarEmbedEvents({ url, html: body, calendarIds: gcalIds });
+        use("adapter_google_calendar", r.events);
+      } catch (err: any) { console.error(`[GCAL_EMBED_CRAWL_ERROR] ${err.message}`); }
+    }
+  }
 
   // 1. schema.org JSON-LD
   let jsonLdEvs = parseJsonLdEvents($, url, emails);
@@ -742,6 +789,11 @@ export async function extractFromContent(
       s === "adapter_localist" ||
       s === "adapter_livewhale" ||
       s === "adapter_trumba" ||
+      s === "adapter_libcal" ||
+      s === "adapter_librarycalendar" ||
+      s === "adapter_civicplus" ||
+      s === "adapter_google_calendar" ||
+      s === "adapter_bibliocommons" ||
       s === "sitemap"
   );
   const pagination = findPaginationLinks($, url).filter(withinHorizon);
@@ -841,7 +893,12 @@ export async function extractFromContent(
       s === "adapter_localist" ||
       s === "adapter_livewhale" ||
       s === "adapter_trumba" ||
-      s === "adapter_saffire"
+      s === "adapter_saffire" ||
+      s === "adapter_libcal" ||
+      s === "adapter_librarycalendar" ||
+      s === "adapter_civicplus" ||
+      s === "adapter_google_calendar" ||
+      s === "adapter_bibliocommons"
   );
   const subUrls = new Set<string>();
   if (!isWholeSiteAdapter && (events.length || venueCount || (isRoot && hubLinks.length > 0)) && pageClass !== "article") {

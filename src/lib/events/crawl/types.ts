@@ -26,7 +26,12 @@ export type ExtractionStrategy =
   | "adapter_localist"
   | "adapter_presto"
   | "adapter_livewhale"
-  | "adapter_trumba";
+  | "adapter_trumba"
+  | "adapter_libcal"
+  | "adapter_librarycalendar"
+  | "adapter_civicplus"
+  | "adapter_google_calendar"
+  | "adapter_bibliocommons";
 
 export interface ExtractedEvent {
   title: string;
