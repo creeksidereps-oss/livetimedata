@@ -43,6 +43,7 @@ const cases: [string, LocationHints, Expect][] = [
   ["AP abbr: Washington, D.C.", { address: "Washington, D.C." }, { ok: true, cc: "US", name: /washington/i, admin1: /district of columbia/i }],
   ["Venue suffix in region: New York, NY (Hunter College)", { city: "New York", region: "NY (Hunter College)" }, { ok: true, cc: "US", name: /new york/i, admin1: /new york/i }],
   ["Venue suffix in region: Cambridge, MA [DuPont Rifle Range]", { city: "Cambridge", region: "MA [DuPont Rifle Range]" }, { ok: true, cc: "US", name: /cambridge/i, admin1: /massachusetts/i }],
+  ["AP abbr with space: Morgantown, W. Va.", { address: "Morgantown, W. Va." }, { ok: true, cc: "US", name: /morgantown/i, admin1: /west virginia/i }],
 ];
 
 const rules: [string, unknown, unknown][] = [

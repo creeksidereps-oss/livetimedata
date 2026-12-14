@@ -80,18 +80,18 @@ export function parseAddressHints(address: string): { cityTokens: string[]; regi
   // Country is usually last.
   if (parts.length > 1 && isCountryName(parts[parts.length - 1])) country = parts.pop()!;
   parts.forEach((p, idx) => {
-    // "AK 99827" / "NSW 2000" / "ON M5V 2T6" / "PA 18018-1234" / "Fla. 32601" / "D.C. 20001"
-    const regionPostal = p.match(/^([A-Za-z.]{2,7})\s+([A-Za-z0-9]{3,}(?:[\s-][A-Za-z0-9]{3,4})?)$/);
+    // "AK 99827" / "NSW 2000" / "ON M5V 2T6" / "PA 18018-1234" / "Fla. 32601" / "D.C. 20001" / "W. Va. 26505"
+    const regionPostal = p.match(/^([A-Za-z.]{2,7}|[A-Za-z]\.\s+[A-Za-z]{1,3}\.?)\s+([A-Za-z0-9]{3,}(?:[\s-][A-Za-z0-9]{3,4})?)$/);
     if (regionPostal && regionMeanings(regionPostal[1]).length > 1) {
       region = regionPostal[1];
       regionTokensSeen++;
       if (!postalCode && /\d/.test(regionPostal[2])) postalCode = normalizePostal(regionPostal[2]);
       return;
     }
-    // Pure region abbreviation (postal or AP-style: "NC", "Fla.", "Ariz.", "Calif.", "D.C.", "Ok.", "W.Va.", "Ont.")
+    // Pure region abbreviation (postal or AP-style: "NC", "Fla.", "Ariz.", "Calif.", "D.C.", "Ok.", "W.Va.", "W. Va.", "Ont.")
     // or region + trailing venue annotation ("Fla. - Alachua County Sports Center", "NY (Hunter College)", "MA [DuPont Rifle Range]")
     const pBare = stripRegionSuffix(p);
-    if (/^[A-Za-z.]{2,7}$/.test(pBare) && regionMeanings(pBare).length > 1) { region = pBare; regionTokensSeen++; return; }
+    if (/^(?:[A-Za-z.]{2,7}|[A-Za-z]\.\s+[A-Za-z]{1,3}\.?)$/.test(pBare) && regionMeanings(pBare).length > 1) { region = pBare; regionTokensSeen++; return; }
     // Other 2-letter tokens: an ISO country code ("MP" = Northern Mariana Islands, "GU" = Guam) is a country hint,
     // and no 2-letter token is ever treated as a city name.
     if (/^[A-Za-z]{2}$/.test(p)) { if (isIsoCountryCode(p) && !country) country = p.toUpperCase(); return; }
