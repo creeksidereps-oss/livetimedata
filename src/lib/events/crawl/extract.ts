@@ -21,10 +21,12 @@ import { applySiteVenues, collectSiteVenues, readVenueCandidates, readVenueDirec
 import { harvestDetailPages, isSaffireSite, parseEmbeddedJson, sitemapEvents } from "./handlers";
 import {
   boundSchoolEvents,
+  civicPlusCalendar,
   extractBoundDirectorySchools,
   extractTrumbaWebName,
   isBoundSchoolUrl,
   isBoundStateDirectoryUrl,
+  isCivicPlusCalendar,
   isLiveWhaleSite,
   isLocalistSite,
   isPrestoSite,
@@ -576,7 +578,7 @@ async function parseOnePage(
   }
   if (!events.length && network && opts.firstPage && isPrimaryCalendarHubUrl(url) && isLiveWhaleSite(body)) {
     try {
-      const r = await liveWhaleCalendar({ url, daysAhead: (opts.horizonMonths ?? 12) * 30, deadline: opts.deadline });
+      const r = await liveWhaleCalendar({ url, html: body, daysAhead: (opts.horizonMonths ?? 12) * 30, deadline: opts.deadline });
       use("adapter_livewhale", r.events);
     } catch (err: any) { console.error(`[LIVEWHALE_CRAWL_ERROR] ${err.message}`); }
   }
@@ -588,6 +590,12 @@ async function parseOnePage(
         use("adapter_trumba", r.events);
       } catch (err: any) { console.error(`[TRUMBA_CRAWL_ERROR] ${err.message}`); }
     }
+  }
+  if (!events.length && network && isCivicPlusCalendar(url, body)) {
+    try {
+      const r = await civicPlusCalendar({ url, xml: /<rss|<channel/i.test(body) ? body : undefined });
+      use("adapter_civicplus", r.events);
+    } catch (err: any) { console.error(`[CIVICPLUS_CRAWL_ERROR] ${err.message}`); }
   }
   // 0b. Public library & civic calendar platforms (LibCal, LibraryCalendar, BiblioCommons, CivicPlus iCal, Google Calendar Embed)
   if (!events.length && network && opts.firstPage && isLibCalSite(url, body)) {

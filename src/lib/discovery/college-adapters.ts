@@ -54,7 +54,7 @@ const NON_SPAWN_HOST =
 
 /** Campus administrative/advisory titles that are not public community/spectator events. */
 export const CAMPUS_ADMIN_NOISE_RE =
-  /\b(construction advisory|road closure|parking advisory|maintenance window|utility outage|it maintenance|system maintenance|campus closed|offices? closed|university closed|holiday closure|drop\/add|add\/drop|last day to (?:add|drop|withdraw|register|apply)|tuition due|billing deadline|financial aid deadline|fafsa deadline|application deadline|registration opens|course registration|academic calendar|spring break|fall break|winter break|reading day|reading period|final exams?|midterm exams?|classes begin|classes end|first day of classes|last day of classes|commencement rehearsal|faculty senate|staff senate|committee meeting|office hours|advising appointment|blood drive)\b/i;
+  /\b(construction advisory|road closure|parking advisory|maintenance window|utility outage|it maintenance|system maintenance|campus closed|offices? closed|university closed|holiday closure|drop\/add|add\/drop|last day to (?:add|drop|withdraw|register|apply)|tuition due|billing deadline|financial aid deadline|fafsa deadline|application deadline|registration opens|course registration|academic calendar|spring break|fall break|winter break|reading day|reading period|final exams?|midterm exams?|classes begin|classes end|first day of classes|last day of classes|commencement rehearsal|faculty senate|staff senate|committee meeting|office hours|advising appointment|blood drive|virtual\s+(?:class|session|training|meeting|info|lecture|talk|series|panel|office hours)|online\s+(?:class|session|training|info|lecture|orientation))\b|^\s*(?:virtual|online)\b/i;
 
 // ---------------------------------------------------------------------------
 // Adapter 1: SIDEARM Sports (College Athletics — D1, D2, D3, NAIA, NJCAA)
@@ -307,6 +307,9 @@ export function parseSidearmCalendarPayload(
       const startTime = parseSidearmTime(ev.time, rawDate);
       const parsedLoc = parseSidearmLocation(ev.location || "", ev.facility?.title || "");
       if (!parsedLoc.city) continue;
+      // On neutral-site / tournament events, require an explicit facility/venue name so venue-less
+      // out-of-state tournament rows don't flood pending_review with missing addresses.
+      if (locInd === "N" && !parsedLoc.venue) continue;
 
       const schoolLabel = cleanStr(opts.schoolName || "");
       let title = "";
@@ -362,7 +365,7 @@ export function parseSidearmCalendarPayload(
         title,
         details,
         category: categorizeEvent(title, `${sportTitle} college athletics ${details}`, parsedLoc.venue),
-        venue: parsedLoc.venue || (schoolLabel ? `${schoolLabel} Athletics` : ""),
+        venue: parsedLoc.venue || (locInd === "H" && schoolLabel ? `${schoolLabel} Athletics` : ""),
         startTime,
         eventDate,
         city: parsedLoc.city,
@@ -381,19 +384,111 @@ export function parseSidearmCalendarPayload(
   return { events, spawns };
 }
 
-/** Derive clean college athletics name from page `<title>` or `og:site_name`. */
+const GENERIC_SITE_TITLE_RE = /^(?:gameday|game\s*day|home|welcome|composite|calendar|schedule|scoreboard|events?|athletics|sports|official(?:\s+athletics?)?(?:\s+website|\s+site)?)$/i;
+
+/** Derive clean college athletics name from page `<title>` or `og:site_name` (never generic "Gameday" / "Home"). */
 function extractSchoolNameFromHtml(html: string): string {
   if (!html) return "";
   const $ = cheerio.load(html);
-  const raw =
-    cleanStr($('meta[property="og:site_name"]').attr("content") || "") ||
-    cleanStr($("title").first().text());
-  if (!raw) return "";
-  return cleanStr(
-    raw
-      .split(/\s+[|–—-]\s+|\s*[|–—]\s*/)[0]
-      .replace(/\b(official athletics? (?:website|site)|athletics|sports)\b/gi, "")
+  const candidates = [
+    cleanStr($('meta[property="og:site_name"]').attr("content") || ""),
+    cleanStr($('meta[name="apple-mobile-web-app-title"]').attr("content") || ""),
+    ...cleanStr($("title").first().text()).split(/\s+[|–—-]\s+|\s*[|–—]\s*/),
+  ];
+  for (const part of candidates) {
+    const cleaned = cleanStr(
+      part.replace(/\b(official athletics? (?:website|site)|athletics|sports)\b/gi, "")
+    );
+    if (cleaned && cleaned.length >= 3 && !GENERIC_SITE_TITLE_RE.test(cleaned)) {
+      return cleaned;
+    }
+  }
+  return "";
+}
+
+/**
+ * Extract a university campus's own stated city/region/postal address from its calendar page HTML
+ * (JSON-LD PostalAddress, <address>, or explicit "City, ST 12345" footer text).
+ * Used by LiveWhale & Trumba adapters alongside event building (lat, lon) so resolveLocation()
+ * succeeds via fast Open-Meteo source_city+coords without hitting GeoNames reverse-lookup rate limits.
+ */
+export function extractCampusCityRegionFromHtml(html: string): {
+  city?: string;
+  region?: string;
+  country?: string;
+  address?: string;
+} | null {
+  if (!html) return null;
+  const $ = cheerio.load(html);
+
+  // 1. JSON-LD PostalAddress on the campus calendar page
+  let found: { city?: string; region?: string; country?: string; address?: string } | null = null;
+  $('script[type="application/ld+json"]').each((_, el) => {
+    if (found) return;
+    try {
+      const raw = JSON.parse($(el).html() || "");
+      const walk = (o: any) => {
+        if (!o || typeof o !== "object" || found) return;
+        if (Array.isArray(o)) return o.forEach(walk);
+        if (o.address && typeof o.address === "object") {
+          const a = Array.isArray(o.address) ? o.address[0] : o.address;
+          const city = cleanStr(a?.addressLocality || "");
+          const region = cleanStr(a?.addressRegion || "");
+          const zip = cleanStr(a?.postalCode || "");
+          const street = cleanStr(a?.streetAddress || "");
+          const country = cleanStr(typeof a?.addressCountry === "string" ? a.addressCountry : a?.addressCountry?.name || "");
+          if (city && region) {
+            found = {
+              city,
+              region,
+              country: country || (/^[A-Z]{2}$/.test(region) ? "US" : undefined),
+              address: street ? joinAddress(street, city, [region, zip].filter(Boolean).join(" ")) : zip ? `${city}, ${region} ${zip}` : undefined,
+            };
+            return;
+          }
+        }
+        Object.values(o).forEach(walk);
+      };
+      walk(raw);
+    } catch {
+      // ignore invalid JSON-LD
+    }
+  });
+  if (found) return found;
+
+  // 2. Explicit "City, ST 12345" in <address>, <footer>, or body text (US states)
+  const US_ABBRS =
+    "AL|AK|AZ|AR|CA|CO|CT|DE|DC|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY";
+  const containers = [
+    cleanStr($("address").text()),
+    cleanStr($("footer").text()),
+    cleanStr($("body").text().slice(-4000)),
+  ].filter(Boolean);
+  const fullRe = new RegExp(
+    `\\b(\\d{1,5}\\s+[A-Za-z0-9.'-]+(?:\\s+[A-Za-z0-9.'-]+){0,5}\\s+(?:St|Street|Ave|Avenue|Blvd|Boulevard|Rd|Road|Dr|Drive|Ln|Lane|Way|Pkwy|Parkway|Hwy|Highway|Pl|Place|Cir|Circle|Ct|Court|Mall|Quad)\\.?,?\\s+([A-Z][a-zA-Z.'-]+(?:\\s+[A-Z][a-zA-Z.'-]+){0,2}),\\s*(${US_ABBRS})\\s+(\\d{5}))\\b`
   );
+  const cityZipRe = new RegExp(
+    `\\b([A-Z][a-zA-Z.'-]+(?:\\s+[A-Z][a-zA-Z.'-]+){0,2}),\\s*(${US_ABBRS})\\s+(\\d{5})\\b`
+  );
+  for (const txt of containers) {
+    const fm = txt.match(fullRe);
+    if (fm && !/copyright|privacy|accessibility|terms|reserved/i.test(fm[2])) {
+      return { city: cleanStr(fm[2]), region: fm[3], country: "US", address: cleanStr(fm[1]) };
+    }
+    const cm = txt.match(cityZipRe);
+    if (cm && !/copyright|privacy|accessibility|terms|reserved/i.test(cm[1])) {
+      return { city: cleanStr(cm[1]), region: cm[2], country: "US", address: `${cleanStr(cm[1])}, ${cm[2]} ${cm[3]}` };
+    }
+  }
+  // 3. Fallback: explicit "City, ST" inside <address> or <footer> (e.g. "© 2026 University of Washington | Seattle, WA")
+  const cityStateRe = new RegExp(`(?:\\||•|·|,|\\s)([A-Z][a-zA-Z.'-]+(?:\\s+[A-Z][a-zA-Z.'-]+){0,2}),\\s*(${US_ABBRS})(?:\\s|$|\\||\\.|,)`);
+  for (const txt of [cleanStr($("address").text()), cleanStr($("footer").text())].filter(Boolean)) {
+    const m = txt.match(cityStateRe);
+    if (m && !/copyright|privacy|accessibility|terms|reserved|university|college|campus|contact|connect/i.test(m[1])) {
+      return { city: cleanStr(m[1]), region: m[2], country: "US" };
+    }
+  }
+  return null;
 }
 
 /**
@@ -822,7 +917,11 @@ export function isLiveWhaleSite(html: string): boolean {
 }
 
 /** Pure parser for LiveWhale `/live/json/events` JSON response (`{ data: [...] }` or `[...]`). */
-export function parseLiveWhaleEventsPayload(json: any, origin: string): ExtractedEvent[] {
+export function parseLiveWhaleEventsPayload(
+  json: any,
+  origin: string,
+  campusLoc?: { city?: string; region?: string; country?: string; address?: string } | null
+): ExtractedEvent[] {
   const items: any[] = Array.isArray(json) ? json : Array.isArray(json?.data) ? json.data : [];
   const out: ExtractedEvent[] = [];
   const seen = new Set<string>();
@@ -848,10 +947,8 @@ export function parseLiveWhaleEventsPayload(json: any, origin: string): Extracte
 
     const lat = toNum(ev.location_latitude);
     const lon = toNum(ev.location_longitude);
-    // LiveWhale provides exact campus building coordinates (lat/lon) and/or street address
-    if (lat === undefined || lon === undefined) {
-      if (!venue || !/\d/.test(venue)) continue;
-    }
+    const hasCoords = lat !== undefined && lon !== undefined;
+    if (!hasCoords && !campusLoc?.city && (!venue || !/\d/.test(venue))) continue;
 
     const typeLabels = Array.isArray(ev.event_types) ? ev.event_types.join(" ") : "";
     const groupTitle = cleanStr(ev.group_title || "");
@@ -875,8 +972,12 @@ export function parseLiveWhaleEventsPayload(json: any, origin: string): Extracte
       venue,
       startTime,
       eventDate,
-      lat: lat !== undefined && lon !== undefined ? lat : undefined,
-      lon: lat !== undefined && lon !== undefined ? lon : undefined,
+      city: campusLoc?.city,
+      region: campusLoc?.region,
+      country: campusLoc?.country,
+      address: campusLoc?.address,
+      lat: hasCoords ? lat : undefined,
+      lon: hasCoords ? lon : undefined,
       sourceUrl: evUrl,
       officialInfoUrl: evUrl,
       eventFlyerUrl: flyer,
@@ -890,6 +991,7 @@ export function parseLiveWhaleEventsPayload(json: any, origin: string): Extracte
 
 export async function liveWhaleCalendar(cfg: {
   url: string;
+  html?: string;
   daysAhead?: number;
   maxPages?: number;
   deadline?: number;
@@ -900,6 +1002,16 @@ export async function liveWhaleCalendar(cfg: {
   const maxPages = cfg.maxPages ?? 20;
   const seen = new Set<string>();
 
+  let html = cfg.html || "";
+  if (!html) {
+    try {
+      const hr = await fetch(cfg.url, { headers: UA, redirect: "follow", signal: AbortSignal.timeout(10000) });
+      res.pagesFetched++;
+      if (hr.ok) html = await hr.text();
+    } catch { /* ignore */ }
+  }
+  const campusLoc = extractCampusCityRegionFromHtml(html);
+
   const baseEp = `${origin}/live/json/events/start_date/today/end_date/+${days}days/response_fields/location,image,summary,description,event_types,group_title`;
   for (let page = 1; page <= maxPages; page++) {
     if (cfg.deadline && Date.now() > cfg.deadline) break;
@@ -909,7 +1021,7 @@ export async function liveWhaleCalendar(cfg: {
       res.pagesFetched++;
       if (!r.ok) break;
       const json = await r.json();
-      const batch = parseLiveWhaleEventsPayload(json, origin);
+      const batch = parseLiveWhaleEventsPayload(json, origin, campusLoc);
       for (const ev of batch) {
         const k = `${ev.title.toLowerCase()}|${ev.eventDate}|${ev.startTime}|${ev.venue.toLowerCase()}`;
         if (!seen.has(k)) {
@@ -924,7 +1036,7 @@ export async function liveWhaleCalendar(cfg: {
     }
   }
 
-  res.notes.push(`LiveWhale origin=${origin} pages=${res.pagesFetched} events=${res.events.length}`);
+  res.notes.push(`LiveWhale origin=${origin} pages=${res.pagesFetched} events=${res.events.length}${campusLoc?.city ? ` campus=${campusLoc.city},${campusLoc.region}` : ""}`);
   return res;
 }
 
@@ -952,7 +1064,11 @@ export function extractTrumbaWebName(url: string, html: string): string | null {
 }
 
 /** Pure parser for Trumba `https://www.trumba.com/calendars/{webName}.json` array. */
-export function parseTrumbaEventsPayload(items: any[], sourceUrl: string): ExtractedEvent[] {
+export function parseTrumbaEventsPayload(
+  items: any[],
+  sourceUrl: string,
+  campusLoc?: { city?: string; region?: string; country?: string; address?: string } | null
+): ExtractedEvent[] {
   if (!Array.isArray(items)) return [];
   const out: ExtractedEvent[] = [];
   const seen = new Set<string>();
@@ -994,8 +1110,10 @@ export function parseTrumbaEventsPayload(items: any[], sourceUrl: string): Extra
       /\b(\d{1,5}\s+[A-Za-z0-9.'-]+(?:\s+[A-Za-z0-9.'-]+){0,5}\s+(?:St|Street|Ave|Avenue|Blvd|Boulevard|Rd|Road|Dr|Drive|Ln|Lane|Way|Pkwy|Parkway|Pl|Place)\.?,\s*[A-Za-z .'-]+,\s*[A-Z]{2}\s+\d{5})\b/i
     );
     if (addrMatch) address = cleanStr(addrMatch[1]);
+    if (!address && campusLoc?.address) address = campusLoc.address;
 
-    if (!address && (lat === undefined || lon === undefined)) continue;
+    const hasCoords = lat !== undefined && lon !== undefined;
+    if (!address && !campusLoc?.city && !hasCoords) continue;
 
     const key = `${title.toLowerCase()}|${eventDate}|${startTime}|${venue.toLowerCase()}`;
     if (seen.has(key)) continue;
@@ -1011,9 +1129,12 @@ export function parseTrumbaEventsPayload(items: any[], sourceUrl: string): Extra
       venue,
       startTime,
       eventDate,
+      city: campusLoc?.city,
+      region: campusLoc?.region,
+      country: campusLoc?.country,
       address,
-      lat: lat !== undefined && lon !== undefined ? lat : undefined,
-      lon: lat !== undefined && lon !== undefined ? lon : undefined,
+      lat: hasCoords ? lat : undefined,
+      lon: hasCoords ? lon : undefined,
       sourceUrl,
       officialInfoUrl: officialUrl,
       eventFlyerUrl: flyer,
@@ -1029,16 +1150,16 @@ export async function trumbaCalendar(cfg: { url: string; html?: string; webName?
   let html = cfg.html || "";
   let webName = cfg.webName || extractTrumbaWebName(cfg.url, html);
 
-  if (!webName && !html) {
+  if (!html) {
     try {
       const r = await fetch(cfg.url, { headers: UA, redirect: "follow", signal: AbortSignal.timeout(12000) });
       res.pagesFetched++;
       if (r.ok) {
         html = await r.text();
-        webName = extractTrumbaWebName(cfg.url, html);
+        if (!webName) webName = extractTrumbaWebName(cfg.url, html);
       }
     } catch {
-      return res;
+      if (!webName) return res;
     }
   }
   if (!webName) {
@@ -1046,14 +1167,15 @@ export async function trumbaCalendar(cfg: { url: string; html?: string; webName?
     return res;
   }
 
+  const campusLoc = extractCampusCityRegionFromHtml(html);
   const ep = `https://www.trumba.com/calendars/${encodeURIComponent(webName)}.json`;
   try {
     const r = await fetch(ep, { headers: { ...UA, Accept: "application/json" }, signal: AbortSignal.timeout(15000) });
     res.pagesFetched++;
     if (r.ok) {
       const items = await r.json();
-      res.events = parseTrumbaEventsPayload(items, cfg.url);
-      res.notes.push(`Trumba webName=${webName} raw=${Array.isArray(items) ? items.length : 0} events=${res.events.length}`);
+      res.events = parseTrumbaEventsPayload(items, cfg.url, campusLoc);
+      res.notes.push(`Trumba webName=${webName} raw=${Array.isArray(items) ? items.length : 0} events=${res.events.length}${campusLoc?.city ? ` campus=${campusLoc.city},${campusLoc.region}` : ""}`);
     }
   } catch {
     res.notes.push(`Trumba fetch failed for ${webName}`);

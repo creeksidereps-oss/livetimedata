@@ -347,6 +347,9 @@ import {
   trumbaCalendar,
 } from "./college-adapters";
 import {
+  civicPlusCalendar,
+} from "./civic-adapters";
+import {
   biblioCommonsEvents,
   civicPlusLibraryEvents,
   googleCalendarEmbedEvents,
@@ -392,6 +395,12 @@ export {
   trumbaCalendar,
 } from "./college-adapters";
 
+export {
+  civicPlusCalendar,
+  isCivicPlusCalendar,
+  parseCivicPlusRss,
+} from "./civic-adapters";
+
 export const ADAPTERS: Record<string, (cfg: any) => Promise<AdapterResult>> = {
   simpleview_sitemap: simpleviewSitemap,
   saffire_events: saffireEvents,
@@ -406,6 +415,7 @@ export const ADAPTERS: Record<string, (cfg: any) => Promise<AdapterResult>> = {
   libcal_calendar: libcalEvents,
   librarycalendar: libraryCalendarEvents,
   civicplus_calendar: civicPlusLibraryEvents,
+  civicplus_municipal: civicPlusCalendar,
   google_calendar_embed: googleCalendarEmbedEvents,
   bibliocommons_events: biblioCommonsEvents,
 };

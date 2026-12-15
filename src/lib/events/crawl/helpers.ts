@@ -7,6 +7,7 @@
 //   - no default city / state / country
 
 import { classifyTourEvent, categoryForTourClassification } from "../tourClassifier";
+import { isLibraryEvent, classifyLibraryProgramCategory } from "../libraryClassifier";
 
 /**
  * Normalizes event category based on title, description, and keywords.
@@ -22,6 +23,11 @@ export function categorizeEvent(title: string, description: string, venue?: stri
   if (/\b(food truck|food trucks|food truck rally|brewery food|mobile eats|food trailer|street food)\b/i.test(text)) {
     return "Food Trucks";
   }
+  // Public / university library events: most are storytimes, toddler programs, tech help, adaptive programs,
+  // book/chess clubs, or lectures — only genuine concerts/recitals should be classified as Concerts & Live Music.
+  if (isLibraryEvent(venue, undefined, title)) {
+    return classifyLibraryProgramCategory(title, description, venue);
+  }
   // Disambiguate events containing "tour" (or foreign guided-tour terms) BEFORE generic Concert matching,
   // so facility/park/museum/guided/city/film/sports/comedy/stage tours are never misclassified as Concerts.
   const tourCls = classifyTourEvent(title, description, venue);
@@ -30,10 +36,14 @@ export function categorizeEvent(title: string, description: string, venue?: stri
     if (mapped) return mapped;
   }
   // Concerts & Live Music (non-tour concerts, or music venues)
+  // Guard: casual mentions of "music"/"band"/"rock"/"album" inside a description must NOT hijack
+  // clearly non-concert titles (storytimes, adaptive programs, workshops, chess/book clubs, lectures, films).
+  const isClearlyNonConcertTitle = /\b(story\s*time|storytime|story\s+explorers|preschool(?:ers?)?|toddler|babies|adaptive\s+experiences?|chess|book\s+club|tech\s+help|workshop|class(?:es)?|lecture|seminar|yoga|film\s+screening|movie\s+night|market|craft\s+(?:day|session|fair)|knitting|crochet|yarn\s+club|tabletop|lego\s+club|meetup)\b/i.test(title);
   if (
-    /\b(music|concert|band|live music|acoustic|orchestra|choir|singer|jazz|blues|rock|country music|symphony|jam session|acoustic set|album release|ep release|live in concert|dragonforce|album)\b/i.test(text) ||
-    /\b\d+(?:th|st|nd|rd)\s+anniversary\b/i.test(title) ||
-    (!/\b(tour|tours|touring|walking|historic|cemetery|homes?|house|garden|farm|brewery|winery|ghost|boat|bike|segway)\b/i.test(text) && (
+    (!isClearlyNonConcertTitle && /\b(concert|live music|acoustic set|orchestra|choir|singer|jazz|blues|country music|symphony|jam session|album release|ep release|live in concert|dragonforce)\b/i.test(text)) ||
+    (!isClearlyNonConcertTitle && /\b(music|band|acoustic|rock|album)\b/i.test(title)) ||
+    (!isClearlyNonConcertTitle && /\b\d+(?:th|st|nd|rd)\s+anniversary\b/i.test(title)) ||
+    (!isClearlyNonConcertTitle && !/\b(tour|tours|touring|walking|historic|cemetery|homes?|house|garden|farm|brewery|winery|ghost|boat|bike|segway)\b/i.test(text) && (
       /[-–—:]\s*.*?\b(anniversary|live|presents)\b/i.test(title) ||
       (venue && /\b(fillmore|house of blues|the wiltern|the depot|the masquerade|history toronto|music hall|concert hall|amphitheat)\b/i.test(venue))
     ))
@@ -45,7 +55,7 @@ export function categorizeEvent(title: string, description: string, venue?: stri
     return "Festivals & Fairs";
   }
   // Classes & Workshops
-  if (/\b(class|workshop|pottery|painting|cooking class|seminar|lesson|learn to|craft workshop|fitness class|yoga)\b/i.test(text)) {
+  if (/\b((?:art|cooking|pottery|painting|fitness|yoga|dance|music|sewing|craft|swim|baking|woodworking|writing|exercise|pilates|zumba|clay|ceramic|watercolor|knitting|crochet)\s+class(?:es)?|workshop|pottery|painting|seminar|lesson|learn to|craft workshop|yoga)\b/i.test(text)) {
     return "Classes";
   }
   // Auditions & Casting Calls
@@ -71,7 +81,7 @@ export function categorizeEvent(title: string, description: string, venue?: stri
     return "Family Friendly";
   }
   // Nightlife & Social
-  if (/\b(beer|wine|brewery|bar|nightlife|trivia|dj|club|cocktail|lounge|party|karaoke|pub crawl)\b/i.test(text)) {
+  if (/\b(beer|wine|brewery|bar|nightlife|trivia|dj|night\s*club|comedy\s+club|jazz\s+club|supper\s+club|dance\s+club|club\s+night|cocktail|lounge|party|karaoke|pub crawl)\b/i.test(text)) {
     return "Nightlife & Social";
   }
   return "Community & Civic";
@@ -186,7 +196,7 @@ export function isNonEventTitle(title: string): boolean {
   return (
     /\b(hours of operation|operating hours|facility hours|open daily|park hours|visitor center hours|guest services hours|box office hours|business hours)\b/i.test(title) ||
     /\b(refund|last day to withdraw|withdraw deadline|grades due|session begin|session end|last day to receive|tuition due|payment deadline|add\/drop|drop\/add|census date|grade of ["']?w["']?|withdrawal processing)\b/i.test(title) ||
-    /\b(teacher workday|staff development|in-?service day|professional development day|early release|early dismissal|half[- ]day|no school|schools? closed|report cards?|progress reports?|grading period|end of (?:quarter|semester|grading|9 weeks)|picture day|picture retake|parent[- ]teacher conferences?|faculty meeting|staff meeting|bus driver|state testing|eog testing|eoc testing|testing window|final exams?|midterm exams?|registration deadline|enrollment deadline)\b/i.test(title)
+    /\b(teacher workday|staff development|in-?service day|professional development day|early release|early dismissal|half[- ]day|no school|schools? closed|report cards?|progress reports?|grading period|end of (?:quarter|semester|grading|9 weeks)|picture day|picture retake|parent[- ]teacher conferences?|faculty meeting|staff meeting|bus driver|state testing|eog testing|eoc testing|testing window|final exams?|midterm exams?|registration deadline|enrollment deadline|booster(?:\s+club)?\s+meeting|pt[as]a?\s+meeting|school\s+board\s+meeting|board\s+of\s+education(?:\s+meeting)?|field\s+trip|class\s+trip|senior(?:\s+class)?\s+trip|\d+(?:st|nd|rd|th)\s+grade\s+trip|late\s+start|2-?hour\s+delay|two-?hour\s+delay|detention|homeroom)\b/i.test(title)
   );
 }
 
@@ -198,7 +208,7 @@ export function isInternalTeamActivity(title: string): boolean {
   if (/\b(game|match|meet|tournament|invitational|scrimmage|championship|playoff|classic|showcase|competition|vs\.?|versus)\b/i.test(title)) {
     return false;
   }
-  return /\b(practice|open gym|weight room|weights|conditioning|film session|team meeting|coaches? meeting|parent meeting|booster meeting|uniform (?:handout|fitting|return)|equipment (?:handout|return)|sports physicals|study hall|team dinner)\b/i.test(title);
+  return /\b(practice|open gym|weight room|weights|conditioning|film session|team meeting|coaches? meeting|parent meeting|booster(?: club)? meeting|uniform (?:handout|fitting|return)|equipment (?:handout|return)|sports physicals|study hall|team dinner)\b/i.test(title);
 }
 
 /**
