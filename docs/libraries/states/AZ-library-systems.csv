@@ -1,0 +1,105 @@
+State,Library System Name,Counties,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+AZ,APACHE COUNTY LIBRARY DISTRICT OFFICE,APACHE,ST. JOHNS,7,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,BENSON PUBLIC LIBRARY,COCHISE,BENSON,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,CAMP VERDE COMMUNITY LIBRARY,YAVAPAI,CAMP VERDE,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,CHINO VALLEY PUBLIC LIBRARY,YAVAPAI,CHINO VALLEY,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,CLIFTON PUBLIC LIBRARY,GREENLEE,CLIFTON,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,COCOPAH TRIBAL LIBRARY,YUMA,SOMERTON,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,COLORADO RIVER INDIAN TRIBES LIBRARY/ARCHIVES,LA PAZ,PARKER,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,COMMUNITY LIBRARY SEDONA,YAVAPAI,SEDONA,2,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,COOLIDGE PUBLIC LIBRARY,PINAL,COOLIDGE,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,COPPER QUEEN LIBRARY,COCHISE,BISBEE,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,COTTONWOOD PUBLIC LIBRARY,YAVAPAI,COTTONWOOD,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,DESERT FOOTHILLS LIBRARY,MARICOPA,CAVE CREEK,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,DOUGLAS PUBLIC LIBRARY,COCHISE,DOUGLAS,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,DR. FERNANDO ESCALANTE TRIBAL LIBRARY,PIMA,TUCSON,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,DUNCAN PUBLIC LIBRARY,GREENLEE,DUNCAN,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,ELOY SANTA CRUZ LIBRARY,PINAL,ELOY,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,ELSIE S. HOGAN COMMUNITY LIBRARY,COCHISE,WILLCOX,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,Apache County Library District,Apache,St. Johns,7,https://www.apachecountylibrary.org/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+AZ,Alice Woods Sunizona Library,,,1,https://cochiselibrary.org/client/en_US/sunizona,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+AZ,FREDONIA PUBLIC LIBRARY,COCONINO,FREDONIA,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,FT. MCDOWELL YAVAPAI NATION TRIBAL LIBRARY,MARICOPA,FORT MCDOWELL,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,Asante Library,,,1,https://www.surprisepubliclibrary.gov/locations/asante,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+AZ,Apache Junction Public Library,Pinal,Apache Junction,1,https://www.ajpl.org/,https://www.ajpl.org/funvan/calendar/,WordPress Tribe,,Seeded (Priority Queue -> 30-day Recrawl),https://ajpl.us14.list-manage.com/subscribe?u=9bd8501a7ceccd03dd5f0eff4&id=d8e3cb2df8,funvan@apachejunctionaz.gov,
+AZ,GLOBE PUBLIC LIBRARY,GILA,GLOBE,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,Civic Center Library,,,1,https://library.avondaleaz.gov/locations/sg/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+AZ,HAYDEN PUBLIC LIBRARY,GILA,HAYDEN,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,HOLBROOK PUBLIC LIBRARY,NAVAJO,HOLBROOK,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,HOPI PUBLIC LIBRARY,NAVAJO,KYKOTSMOVI,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,HUACHUCA CITY PUBLIC LIBRARY,COCHISE,HUACHUCA CITY,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,IRA H. HAYES MEMORIAL LIBRARY,PINAL,SACATON,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,ISABELLE HUNT MEMORIAL PUBLIC LIBRARY,GILA,PINE,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,JEROME PUBLIC LIBRARY,YAVAPAI,JEROME,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,KAIBAB PAIUTE TRIBAL LIBRARY,MOHAVE,FREDONIA,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,KEARNY PUBLIC LIBRARY,PINAL,KEARNY,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,LA PAZ COUNTY SERVICES,LA PAZ,SALOME,2,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,MAMMOTH PUBLIC LIBRARY,PINAL,MAMMOTH,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,Ak-chin Indian Community Library,,,1,https://www.ak-chin.nsn.us/departments.html,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+AZ,MARICOPA COUNTY LIBRARY DISTRICT OFFICE,MARICOPA,SUN LAKES,18,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,MARICOPA LIBRARY & CULTURAL CENTER,PINAL,MARICOPA,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,Cochise County Library District,Cochise,Bisbee,7,https://cochise.az.gov/206/Library-District,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+AZ,MIAMI MEMORIAL LIBRARY,GILA,MIAMI,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,Gila County Library District,Gila,Globe,8,https://www.gilacountyaz.gov/government/library_district/index.php,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+AZ,Avondale Public Library,Maricopa,Avondale,2,https://library.avondaleaz.gov/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+AZ,NAVAJO NATION LIBRARY,APACHE,WINDOW ROCK,2,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,NOGALES/SANTA CRUZ COUNTY PUBLIC LIBRARY,SANTA CRUZ,NOGALES,4,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,PAGE PUBLIC LIBRARY,COCONINO,PAGE,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,PARKER PUBLIC LIBRARY,LA PAZ,PARKER,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,PATAGONIA PUBLIC LIBRARY,SANTA CRUZ,PATAGONIA,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,PAYSON PUBLIC LIBRARY,GILA,PAYSON,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,Buckeye Public Library,Maricopa,Buckeye,2,https://www.buckeyeaz.gov/residents/buckeye-public-library,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+AZ,Navajo County Library District,Navajo,Holbrook,12,https://www.navajocountyaz.gov/Departments/Library-District,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+AZ,Peoria Public Library,Maricopa,Peoria,2,https://www.peoriaaz.gov/government/departments/arts-culture-library-services/peoria-public-library,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+AZ,Flagstaff City-Coconino County Public Library,Coconino,Flagstaff,8,https://www.flagstaffpubliclibrary.org/,https://flagstaffpubliclibrary.libcal.com/,LibCal,libcal_calendar,Seeded (Priority Queue -> 30-day Recrawl),,LibraryIT@flagstaffpubliclibrary.org,
+AZ,Arizona City Community Library,,,1,https://www.pinal.gov/Facilities/Facility/Details/Arizona-City-Community-Library-16,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+AZ,PINETOP-LAKESIDE PUBLIC LIBRARY,NAVAJO,PINETOP-LAKESIDE,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,Grand Canyon Community Library,,,1,https://live.grandcanyoncommunitylibrary.org/,https://flagstaffpubliclibrary.libcal.com/,LibCal,libcal_calendar,Covered by Shared Regional Calendar,,LibraryIT@flagstaffpubliclibrary.org,
+AZ,Pinal County Library District,Pinal,Florence,13,https://www.pinal.gov/447/Library-District,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+AZ,PRESCOTT VALLEY PUBLIC LIBRARY,YAVAPAI,PRESCOTT VALLEY,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,QUARTZSITE PUBLIC LIBRARY,LA PAZ,QUARTZSITE,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,Phoenix Public Library,Maricopa,Phoenix,17,https://www.phoenixpubliclibrary.org/,,No Calendar Found,,Newsletter Work List,,,
+AZ,SALT RIVER TRIBAL LIBRARY,MARICOPA,SCOTTSDALE,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,SAN CARLOS PUBLIC LIBRARY,GILA,SAN CARLOS,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,SAN LUCY LIBRARY,MARICOPA,GILA BEND,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,SAN XAVIER LEARNING CENTER LIBRARY,PIMA,TUCSON,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,Glendale Public Library,Maricopa,Glendale,4,https://www.glendaleaz.gov/live/city_services/library,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+AZ,Prescott Public Library,Yavapai,Prescott,1,https://www.prescottlibrary.info/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+AZ,Mesa Public Library,Maricopa,Mesa,4,https://www.mesalibrary.org/,https://events.mesalibrary.org/events/month,LibraryCalendar,librarycalendar,Seeded (Priority Queue -> 30-day Recrawl),https://public.govdelivery.com/accounts/AZMESA/subscriber/new?qsp=CODE_RED; https://www.mesalibrary.org/events/printable-calendar-of-events,,
+AZ,Prescott Public Library,,,1,http://www.prescottlibrary.info/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+AZ,SHOW LOW PUBLIC LIBRARY,NAVAJO,SHOW LOW,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,Casa Grande Public Library,Pinal,Casa Grande,2,https://casagrandeaz.gov/214/Library,https://casagrandeaz.gov/622/Programs-Events,CivicPlus,,Newsletter Work List,https://cgpubliclibrary.myflodesk.com/newsletter,main85122-bw@ewprints.com; main85122-color@ewprints.com,
+AZ,SNOWFLAKE-TAYLOR PUBLIC LIBRARY,NAVAJO,SNOWFLAKE,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,SUPERIOR PUBLIC LIBRARY,PINAL,SUPERIOR,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,Phoenix Public Library,,,1,https://www.phoenixpubliclibrary.org/,,No Calendar Found,,Newsletter Work List,,,
+AZ,Santa Cruz County Library System,Santa Cruz,Nogales,5,https://www.nogalesaz.gov/library/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+AZ,THE EDWARD MCELWAIN MEMORIAL LIBRARY,MOHAVE,PEACH SPRINGS,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,TOLLESON PUBLIC LIBRARY,MARICOPA,TOLLESON,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,TOMBSTONE CITY LIBRARY,COCHISE,TOMBSTONE,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,TONTO BASIN PUBLIC LIBRARY,GILA,TONTO BASIN,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,VENITO GARCIA LIBRARY AND ARCHIVES,PIMA,SELLS,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,VINEY JONES LIBRARY,PINAL,FLORENCE,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,WHITERIVER PUBLIC LIBRARY,NAVAJO,WHITERIVER,3,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,WICKENBURG PUBLIC LIBRARY AND LEARNING CENTER,MARICOPA,WICKENBURG,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,WILLIAMS PUBLIC LIBRARY,COCONINO,WILLIAMS,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,WINSLOW PUBLIC LIBRARY,NAVAJO,WINSLOW,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,Maricopa County Library District,Maricopa,Phoenix,18,https://mcldaz.org/,https://mcldaz.org/about/reading-programs,Custom Website / HTML,,Newsletter Work List,https://mcldaz.org/news/subscribe,askalibrarian@mcldaz.org,
+AZ,YAVAPAI-PRESCOTT TRIBAL LIBRARY,YAVAPAI,PRESCOTT,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,YOUNG PUBLIC LIBRARY,GILA,YOUNG,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,YOUNGTOWN PUBLIC LIBRARY,MARICOPA,YOUNGTOWN,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AZ,Foothills Library,,,1,https://library.glendaleaz.gov/About-Us/Locations-Hours-Closures,https://glendaleaz.librarycalendar.com/events/upcoming,LibraryCalendar,librarycalendar,Seeded (Priority Queue -> 30-day Recrawl),https://library.glendaleaz.gov/About-Us/Library-News/Subscribe-to-our-Library-Insider-Newsletter; https://public.govdelivery.com/accounts/AZGLENDALE/signup/48561,egarred@glendaleaz.com; jgoodman@glendaleaz.com,
+AZ,Safford City-Graham County Library,Graham,Safford,1,https://www.cityofsafford.us/158/Library,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+AZ,Scottsdale Public Library,Maricopa,Scottsdale,4,https://www.scottsdalelibrary.org/,https://website.withapps.io/sclibaz/scottsdaleaz_library/events,Custom Website / HTML,,Newsletter Work List,https://www.scottsdalelibrary.org/contact-us/newsletter,,
+AZ,Chandler Public Library,Maricopa,Chandler,4,https://chandlerlibrary.org/,https://chandler.bibliocommons.com/v2/events,BiblioCommons,bibliocommons_events,Seeded (Priority Queue -> 30-day Recrawl),,,
+AZ,Cady Hall,,,1,https://www.patagoniapubliclibrary.org/,https://www.google.com/calendar/render?cid=webcal%3A%2F%2Fwww.patagoniapubliclibrary.org%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist,WordPress Tribe,,Seeded (Priority Queue -> 30-day Recrawl),https://www.patagoniapubliclibrary.org/newsletters/,info@patagoniapubliclibrary.org,
+AZ,Ash Fork Public Library,,,1,https://dtoto5000.com/,,No Calendar Found,,Newsletter Work List,,,
+AZ,Sierra Vista Public Library,Cochise,Sierra Vista,1,https://www.sierravistaaz.gov/our-city/departments/library,https://www.sierravistaaz.gov/Home/Components/Calendar/Event/13124/189,Custom Website / HTML,,Newsletter Work List,https://www.sierravistaaz.gov/our-city/vistas-quarterly-newsletter; https://www.sierravistaaz.gov/our-city/departments/marketing-communications/preparing-for-an-emergency/enewsletter-signup,Library@SierraVistaAZ.gov,
+AZ,Tempe Public Library,Maricopa,Tempe,1,https://www.tempepubliclibrary.org/,https://tempepubliclibrary.libnet.info/events,Communico (LibNet),communico_events,Seeded (Priority Queue -> 30-day Recrawl),https://www.tempepubliclibrary.org/event-calendar/monthly-e-newsletter,,
+AZ,Technical Report Archive & Image Library,,,1,https://www.technicalreports.org/trail/search/,,No Calendar Found,,Newsletter Work List,,trail@crl.edu,
+AZ,Mohave County Library District,Mohave,Kingman,7,https://www.mohavecountylibrary.us/,https://www.mohavecountylibrary.us/events/,Trumba,trumba_calendar,Seeded (Priority Queue -> 30-day Recrawl),https://wowbrary.org/nu.aspx?p=3064--GEN; https://www.mohavecountylibrary.us/teen-zone-news-and-events/,library@mohave.gov; Library@Mohave.Gov,
+AZ,Ava Ich Asiit Tribal Library,,,1,https://www.fortmojaveindiantribe.com/tribal-departments/ava-ich-asiit-tribal-library/,https://www.google.com/calendar/render?cid=webcal%3A%2F%2Fwww.fortmojaveindiantribe.com%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist,WordPress Tribe,,Seeded (Priority Queue -> 30-day Recrawl),,,
+AZ,Sedona Public Library,Yavapai,Sedona,2,https://communitylibrarysedona.org/,https://communitylibrarysedona.libcal.com/,LibCal,libcal_calendar,Seeded (Priority Queue -> 30-day Recrawl),https://communitylibrarysedona.org/newsletter-sign-up/,mbarnes@communitylibrarysedona.org,
+AZ,Pima County Public Library,Pima,Tucson,27,https://www.library.pima.gov/,https://pima.bibliocommons.com/v2/events,BiblioCommons,bibliocommons_events,Seeded (Priority Queue -> 30-day Recrawl),,,
+AZ,Yuma County Library District,Yuma,Yuma,8,https://yumalibrary.org/,https://yumalibrary.bibliocommons.com/v2/events,BiblioCommons,bibliocommons_events,Seeded (Priority Queue -> 30-day Recrawl),https://yumalibrary.org/preferences-for-customization/,,
+AZ,Yavapai County Free Library District,Yavapai,Prescott,15,https://www.ycfld.org/,https://www.ycfld.org/events,Custom Website / HTML,,Newsletter Work List,,library.district@yavapaiaz.gov,
+AZ,Sedona Public Library,,,1,https://communitylibrarysedona.org/,https://communitylibrarysedona.libcal.com/,LibCal,libcal_calendar,Covered by Shared Regional Calendar,https://communitylibrarysedona.org/newsletter-sign-up/,mbarnes@communitylibrarysedona.org,

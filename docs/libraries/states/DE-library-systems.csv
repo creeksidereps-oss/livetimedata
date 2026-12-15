@@ -1,0 +1,25 @@
+State,Library System Name,Counties,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+DE,BRIDGEVILLE PUBLIC LIBRARY,SUSSEX,BRIDGEVILLE,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+DE,CORBIT-CALLOWAY MEMORIAL LIBRARY,NEW CASTLE,ODESSA,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+DE,DELAWARE CITY PUBLIC LIBRARY,NEW CASTLE,DELAWARE CITY,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+DE,DELMAR PUBLIC LIBRARY,SUSSEX,DELMAR,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+DE,DEPARTMENT OF COMMUNITY SERVICES,NEW CASTLE,NEW CASTLE,10,,,No Website,,Newsletter Work List,,,No public website listed in directory
+DE,FRANKFORD PUBLIC LIBRARY,SUSSEX,FRANKFORD,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+DE,GEORGETOWN PUBLIC LIBRARY,SUSSEX,GEORGETOWN,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+DE,HARRINGTON PUBLIC LIBRARY,KENT,HARRINGTON,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+DE,LAUREL PUBLIC LIBRARY,SUSSEX,LAUREL,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+DE,MILFORD PUBLIC LIBRARY,SUSSEX,MILFORD,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+DE,MILLSBORO PUBLIC LIBRARY,SUSSEX,MILLSBORO,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+DE,SEAFORD DISTRICT LIBRARY,SUSSEX,SEAFORD,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+DE,SELBYVILLE PUBLIC LIBRARY,SUSSEX,SELBYVILLE,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+DE,SMYRNA PUBLIC LIBRARY,KENT,SMYRNA,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+DE,SUSSEX COUNTY DEPT. OF LIBRARIES,SUSSEX,GEORGETOWN,3,,,No Website,,Newsletter Work List,,,No public website listed in directory
+DE,WILMINGTON INSTITUTE LIBRARY,NEW CASTLE,WILMINGTON,2,,,No Website,,Newsletter Work List,,,No public website listed in directory
+DE,New Castle County Libraries,New Castle,Wilmington,15,https://www.newcastlede.gov/361/Libraries,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+DE,Sussex County Libraries,Sussex,Georgetown,14,https://sussex.lib.de.us/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+DE,Kent County Public Library,Kent,Dover,1,https://www.kentcountyde.gov/Government/Departments/Community-Services/Kent-County-Public-Library,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+DE,Dover Public Library,Kent,Dover,1,https://www.cityofdover.com/library,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+DE,Delaware Libraries (Statewide Portal),,Dover,33,https://lib.de.us/,https://delawarelibraries.libcal.com/,LibCal,libcal_calendar,Seeded (Priority Queue -> 30-day Recrawl),,answers@delawarelibraries.libanswers.com,
+DE,Lewes Public Library,Sussex,Lewes,1,https://lewes.lib.de.us/,https://delawarelibraries.libcal.com/,LibCal,libcal_calendar,Covered by Shared Regional Calendar,https://lewes.lib.de.us/about/library-newsletter/,answers@delawarelibraries.libanswers.com,
+DE,Rehoboth Beach Public Library,Sussex,Rehoboth Beach,1,https://rehoboth.lib.de.us/,https://delawarelibraries.libcal.com/,LibCal,libcal_calendar,Covered by Shared Regional Calendar,https://rehoboth.lib.de.us/newsletter/; https://rehoboth.lib.de.us/newsletter,answers@delawarelibraries.libanswers.com,
+DE,Wilmington Public Library,New Castle,Wilmington,2,https://wilmington.lib.de.us/,https://delawarelibraries.libcal.com/,LibCal,libcal_calendar,Covered by Shared Regional Calendar,,answers@delawarelibraries.libanswers.com,

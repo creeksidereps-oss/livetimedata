@@ -1,0 +1,107 @@
+State,Library System Name,Counties,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+FL,ALTAMONTE SPRINGS CITY LIBRARY,SEMINOLE,ALTAMONTE SPRINGS,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,APALACHICOLA MARGARET KEY LIBRARY,FRANKLIN,APALACHICOLA,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,BOYNTON BEACH CITY LIBRARY,PALM BEACH,BOYNTON BEACH,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,BROCKWAY MEMORIAL LIBRARY,MIAMI-DADE,MIAMI SHORES,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,BROWARD COUNTY LIBRARIES DIVISION,BROWARD,FORT LAUDERDALE,37,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,CITRUS SPRINGS MEMORIAL LIBRARY,CITRUS,CITRUS SPRINGS,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,COLUMBIA COUNTY PUBLIC LIBRARY,COLUMBIA,LAKE CITY,3,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,DOREEN GAUTHIER LIGHTHOUSE POINT LIBRARY,BROWARD,LIGHTHOUSE POINT,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,ETHEL M. GORDON OAKLAND PARK LIBRARY,BROWARD,OAKLAND PARK,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,FLAGLER BEACH PUBLIC LIBRARY,FLAGLER,FLAGLER BEACH,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,Alachua County Library District,Alachua,Gainesville,12,https://www.aclib.us/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+FL,FORT MYERS BEACH PUBLIC LIBRARY,LEE,FORT MYERS BEACH,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,GADSDEN COUNTY PUBLIC LIBRARY,GADSDEN,QUINCY,3,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,Brevard County Public Libraries,Brevard,Cocoa,17,https://www.brevardfl.gov/PublicLibraries,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+FL,Broward County Library,Broward,Fort Lauderdale,38,https://www.broward.org/Library,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+FL,Boca Raton Public Library,Palm Beach,Boca Raton,2,https://myboca.us/826/Library,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+FL,HEARTLAND LIBRARY COOPERATIVE,HIGHLANDS,SEBRING,7,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,HELEN B. HOFFMAN PLANTATION LIBRARY,BROWARD,PLANTATION,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,HENDRY COUNTY LIBRARY SYSTEM,HENDRY,CLEWISTON,3,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,Charlotte County Libraries,Charlotte,Port Charlotte,4,https://www.charlottecountyfl.gov/departments/community-services/libraries-history/,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+FL,HIALEAH PUBLIC LIBRARIES,MIAMI-DADE,HIALEAH,6,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,HIGHLAND BEACH LIBRARY,PALM BEACH,HIGHLAND BEACH,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,Broward County Library,,,1,https://www.broward.org/library,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+FL,HOMESTEAD CYBRARIUM,MIAMI-DADE,HOMESTEAD,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,Eau Gallie Public Library,,,1,http://www.brev.org/locations/eau_gallie/index.htm,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+FL,INDIAN ROCKS BEACH LIBRARY,PINELLAS,INDIAN ROCKS BEACH,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,Flagler County Public Library,Flagler,Palm Coast,2,https://www.flaglercounty.gov/departments/library,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+FL,Citrus County Library System,Citrus,Inverness,5,https://www.citruslibraries.org/,https://citruslibraries.evanced.info/events,Communico (LibNet),communico_events,Newsletter Work List,https://www.citruslibraries.org/about-us/newsletters-socials/,ajax-loader@2x.gif,Calendar URL returned HTTP timeout
+FL,Escambia County West Florida Public Libraries,Escambia,Pensacola,8,https://mywfpl.com/,https://mywfpl.com/events,Custom Website / HTML,,Newsletter Work List,,refstaff@mywfpl.com,
+FL,LAKE PARK PUBLIC LIBRARY,PALM BEACH,LAKE PARK,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,LAKE WORTH BEACH PUBLIC LIBRARY,PALM BEACH,LAKE WORTH,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,Gulf Gate Library,,,1,https://www.scgov.net/library/Pages/default.aspx,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+FL,LANTANA PUBLIC LIBRARY,PALM BEACH,LANTANA,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,Jacksonville Public Library,Duval,Jacksonville,21,https://jaxpubliclibrary.org/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+FL,Hernando County Public Library System,Hernando,Brooksville,4,https://hernandocountylibrary.us/,https://hernandocounty.librarycalendar.com/events/upcoming,LibraryCalendar,librarycalendar,Seeded (Priority Queue -> 30-day Recrawl),,libacct@hernandocounty.us,
+FL,Hillsborough County Public Library Cooperative,Hillsborough,Tampa,28,https://hcplc.org/,https://hcplc.org/events,Communico (LibNet),communico_events,Seeded (Priority Queue -> 30-day Recrawl),https://libraryaware.com/1585/Subscribers/Subscribe?optInPageId=b69bc170-92ca-4094-b22b-a7d1c432111c,LibraryMeetingRooms@hcfl.gov,
+FL,Jacksonville Public Library,,,1,https://jaxpubliclibrary.org/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+FL,LEROY COLLINS LEON COUNTY PUBLIC LIBRARY SYST,LEON,TALLAHASSEE,7,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,MAITLAND PUBLIC LIBRARY,ORANGE,MAITLAND,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,Bruton Memorial Library,,,1,https://www.plantcitygov.com/departments/community_amenities/library/index.php,https://hcplc.org/events,Communico (LibNet),communico_events,Covered by Shared Regional Calendar,https://libraryaware.com/1585/Subscribers/Subscribe?optInPageId=b69bc170-92ca-4094-b22b-a7d1c432111c,noreply@revize.com; libraryinfo@plantcitygov.com,
+FL,Lake County Library System,Lake,Tavares,16,https://www.mylakelibrary.org/,https://mylakelibrary.libcal.com/,LibCal,libcal_calendar,Seeded (Priority Queue -> 30-day Recrawl),http://feeds.lakecountyfl.gov/LakeCounty/LCLSNewsReleases,michael.springer@mylakelibrary.org,
+FL,Lee County Library System,Lee,Fort Myers,13,https://www.leefl.gov/library,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+FL,Hart Memorial Central Library,,,1,https://www.myosceolalibrary.org/,,No Calendar Found,,Newsletter Work List,,,
+FL,Largo Public Library,,,1,https://www.largopubliclibrary.org/,https://largopubliclibrary.libnet.info/events,Communico (LibNet),communico_events,Seeded (Priority Queue -> 30-day Recrawl),https://lp.constantcontactpages.com/sl/0Z2MfyF,noreply@largo.com; subscribers@largo.com,
+FL,Indian River County Library System,Indian River,Vero Beach,3,https://www.indianriver.gov/services/library/index.php,https://indianriver.gov/calendar.php?calendar=3calendar.php?&calendar=3,Custom Website / HTML,,Newsletter Work List,https://www.indianriver.gov/services/library/community/newsletters/index.php; https://lp.constantcontactpages.com/sl/JvHykxm,noreply@revize.com,
+FL,Manatee County Public Library System,Manatee,Bradenton,7,https://www.mymanatee.org/departments/community_and_veterans_services/manatee_county_public_library,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+FL,Clay County Public Library System,Clay,Fleming Island,5,https://www.claycountygov.com/community/library,https://claycountygov.libcal.com/,LibCal,libcal_calendar,Seeded (Priority Queue -> 30-day Recrawl),https://public.govdelivery.com/accounts/FLCLAYCO/subscriber/new; https://public.govdelivery.com/accounts/FLCLAYCO/subscriber/new?topic_id=FLCLAYCO_32,Mary.Canfield@claycountygov.com; Melissa.McNicol@claycountygov.com,
+FL,NASSAU COUNTY PUBLIC LIBRARY SYSTEM,NASSAU,FERNANDINA BEACH,5,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,NEW PORT RICHEY PUBLIC LIBRARY,PASCO,NEW PORT RICHEY,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,NEW RIVER PUBLIC LIBRARY COOPERATIVE,UNION,LAKE BUTLER,3,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,NORTH MIAMI BEACH PUBLIC LIBRARY,MIAMI-DADE,NORTH MIAMI BEACH,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,Land O' Lakes Branch Library,,,1,https://www.pascolibraries.org/about-us/locations-and-hours/land-olakes-branch-library/,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+FL,Collier County Public Library,Collier,Naples,10,https://library.collier.gov/Home,https://library.collier.gov/Events,Custom Website / HTML,,Newsletter Work List,https://library.collier.gov/About-Us/Newsletter-Sign-Up,,
+FL,NORTHWEST REGIONAL LIBRARY SYSTEM,BAY,PANAMA CITY,7,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,Miami-Dade Public Library System,Miami-Dade,Miami,50,https://mdpls.org/,https://mdpls.libnet.info/events,Communico (LibNet),communico_events,Seeded (Priority Queue -> 30-day Recrawl),https://service.govdelivery.com/accounts/FLMDADE/subscriber/new,programs@mdpls.org; customercare@mdpls.org,
+FL,Mirror Lake Library,,,1,https://splibraries.org/mirror_library.html,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+FL,Collier County Public Library,,,1,https://library.collier.gov/Home,https://library.collier.gov/Events,Custom Website / HTML,,Newsletter Work List,https://library.collier.gov/About-Us/Newsletter-Sign-Up,,
+FL,LeRoy Collins Leon County Public Library,,,1,https://cms.leoncountyfl.gov/Library,https://leoncountyfl.libcal.com/,LibCal,libcal_calendar,Seeded (Priority Queue -> 30-day Recrawl),https://cms.leoncountyfl.gov/library/Support-Services/Library-Information/Newsletter; https://cms.leoncountyfl.gov/library-site/Support-Services/Library-Information/Newsletter,clarkp@leoncountyfl.gov,
+FL,Leon County Public Library,Leon,Tallahassee,7,https://cms.leoncountyfl.gov/library,https://leoncountyfl.libcal.com/,LibCal,libcal_calendar,Covered by Shared Regional Calendar,https://cms.leoncountyfl.gov/library/Support-Services/Library-Information/Newsletter; https://cms.leoncountyfl.gov/library-site/Support-Services/Library-Information/Newsletter,clarkp@leoncountyfl.gov,
+FL,PAL PUBLIC LIBRARY COOPERATIVE,LEVY,BRONSON,23,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,Okaloosa County Public Library Cooperative,Okaloosa,Niceville,6,https://readokaloosa.org/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+FL,PALM SPRINGS PUBLIC LIBRARY,PALM BEACH,PALM SPRINGS,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,PANHANDLE PUBLIC LIBRARY COOPERATIVE SYSTEM,JACKSON,MARIANNA,9,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,PARKLAND LIBRARY,BROWARD,PARKLAND,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,Marion County Public Library System,Marion,Ocala,8,https://library.marionfl.org/,https://library.marionfl.org/Home/Components/Calendar/Event/97636/610,Custom Website / HTML,,Newsletter Work List,https://library.marionfl.org/?splash=http%3a%2f%2fwww.libraryaware.com%2f860%2fSubscribers%2fSubscribe&____isexternal=true,,
+FL,PASCO COUNTY PUBLIC LIBRARY COOPERATIVE,PASCO,HUDSON,9,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,Martin County Library System,Martin,Stuart,6,https://www.martin.fl.us/martin-county-services/martin-county-library-system,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+FL,Northwest Regional Library System (Bay County),Bay,Panama City,7,https://www.nwrls.com/,https://www.nwrls.com/events/list/page/2/,WordPress Tribe,,Seeded (Priority Queue -> 30-day Recrawl),,,
+FL,RICHARD C. SULLIVAN PUBLIC LIBRARY OF WILTON MANORS,BROWARD,WILTON MANORS,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,RIVIERA BEACH PUBLIC LIBRARY,PALM BEACH,RIVIERA BEACH,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,SANIBEL PUBLIC LIBRARY,LEE,SANIBEL,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,Pinellas Public Library Cooperative,Pinellas,Clearwater,26,https://pplc.us/,,WordPress Tribe,,Newsletter Work List,,,
+FL,Gulf Beaches Public Library,,,1,https://gulfbeacheslibrary.org/,https://gulfbeacheslibrary.org/events/list/?eventDisplay=past,WordPress Tribe,,Seeded (Priority Queue -> 30-day Recrawl),https://gulfbeacheslibrary.org/subscribe/,,
+FL,Monroe County Public Library,Monroe,Key West,5,https://www.keyslibraries.org/,https://monroecountypl.librarycalendar.com/events/upcoming,LibraryCalendar,librarycalendar,Seeded (Priority Queue -> 30-day Recrawl),https://keyslibraries.activehosted.com/f/1,,
+FL,North Miami Public Library,,,1,https://www.northmiamifl.gov/departments/library/default.aspx,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+FL,Clearwater Public Library System,Pinellas,Clearwater,5,https://www.myclearwaterlibrary.com/Home,https://myclearwaterlibrary.librarymarket.com/index.php/events/month,LibraryCalendar,librarycalendar,Seeded (Priority Queue -> 30-day Recrawl),,,
+FL,Polk County Library Cooperative,Polk,Bartow,17,https://mypclc.org/client/en_US/mypclc,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+FL,Pasco County Libraries,Pasco,Hudson,7,https://www.pascolibraries.org/,https://www.pascolibraries.org/events,Communico (LibNet),communico_events,Seeded (Priority Queue -> 30-day Recrawl),https://lp.constantcontactpages.com/sl/pL3dbGg,,
+FL,North Palm Beach Public Library,,,1,https://www.village-npb.org/1079/Library,https://www.village-npb.org/calendar.aspx?view=list&CID=0,CivicPlus,civicplus_calendar,Seeded (Priority Queue -> 30-day Recrawl),https://www.village-npb.org/389/Village-Newsletter; https://www.village-npb.org/DocumentCenter/View/15104/December-2026-Newsletter,jmorrell@village-npb.org,
+FL,SUWANNEE RIVER REGIONAL LIBRARY SYSTEM,SUWANNEE,LIVE OAK,9,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,Santa Rosa County Library System,Santa Rosa,Milton,5,https://www.santarosa.fl.gov/391/Procurement-Office,https://www.santarosa.fl.gov/Calendar.aspx?CID=30,CivicPlus,civicplus_calendar,Seeded (Priority Queue -> 30-day Recrawl),https://www.santarosa.fl.gov/724/County-News-and-Updates,ProcurementDepartment@santarosa.fl.gov,
+FL,THREE RIVERS REGIONAL LIBRARY SYSTEM,LAFAYETTE,MAYO,6,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,Palm Beach County Library System,Palm Beach,West Palm Beach,17,https://www.pbclibrary.org/,https://pbclibrary.bibliocommons.com/v2/events,BiblioCommons,bibliocommons_events,Seeded (Priority Queue -> 30-day Recrawl),,refgla@pbclibrary.org; reflan@pbclibrary.org,
+FL,Seminole County Public Library,Seminole,Sanford,5,https://www.seminolecountyfl.gov/departments-services/parks-recreation/seminole-county-library,https://seminolecounty.librarycalendar.com/events/upcoming,LibraryCalendar,librarycalendar,Seeded (Priority Queue -> 30-day Recrawl),https://www.seminolecountyfl.gov/newsletter,BPCustomerService@SeminoleCountyFL.gov; ce_clerk@seminolecountyfl.gov,
+FL,WALTON COUNTY PUBLIC LIBRARY SYSTEM,WALTON,DEFUNIAK SPRINGS,4,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,Mandel Public Library of West Palm Beach,Palm Beach,West Palm Beach,1,https://www.wpb.org/Departments/Mandel-Public-Library-of-West-Palm-Beach,https://mandel-fl.whofi.com/calendar/event/356219,WhoFi,,Newsletter Work List,https://public.govdelivery.com/accounts/FLWPB/subscriber/new; https://www.wpb.org/Residents/Newsletters,,
+FL,WASHINGTON COUNTY PUBLIC LIBRARY,WASHINGTON,CHIPLEY,4,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,WEST FLORIDA PUBLIC LIBRARIES,ESCAMBIA,PENSACOLA,8,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,WILDERNESS COAST PUBLIC LIBRARIES,JEFFERSON,MONTICELLO,4,,,No Website,,Newsletter Work List,,,No public website listed in directory
+FL,St. Petersburg Library System,Pinellas,St. Petersburg,7,https://splibraries.org/home,https://splibraries.libcal.com/,LibCal,libcal_calendar,Seeded (Priority Queue -> 30-day Recrawl),,webmail.library@stpete.org,
+FL,St. Lucie County Library System,St. Lucie,Fort Pierce,6,https://www.stlucieco.gov/departments-and-services/library,https://www.stlucieco.gov/departments-and-services/library/library-calendar/-curm-12/-cury-2026,Custom Website / HTML,,Newsletter Work List,https://www.stlucieco.gov/departments-and-services/library/library-newsletters; https://www.stlucieco.gov/departments-and-services/library/newsletter-sign-up,,
+FL,Sarasota County Libraries,Sarasota,Sarasota,10,https://www.sarasotacountylibraries.org/,https://scgovlibrary.librarymarket.com/index.php/events/upcoming,Custom Website / HTML,,Newsletter Work List,https://www.sarasotacountylibraries.org/about-us/newsletters; https://www.sarasotacountylibraries.org/i-want-to/subscribe-to-newsletters,,
+FL,Mandel Public Library of West Palm Beach,,,1,https://www.wpb.org/Departments/Mandel-Public-Library-of-West-Palm-Beach,https://mandel-fl.whofi.com/calendar/event/356219,WhoFi,,Newsletter Work List,https://public.govdelivery.com/accounts/FLWPB/subscriber/new; https://www.wpb.org/Residents/Newsletters,,
+FL,Orange County Library System,Orange,Orlando,15,https://ocls.org/,https://ocls.org/calendar,Custom Website / HTML,,Newsletter Work List,https://ocls.org/connect-library/e-newsletters/; https://ocls.org/news/newsletters/,,
+FL,Winter Haven Public Library,,,1,http://whpl.mywinterhaven.com/,,No Calendar Found,,Newsletter Work List,,,
+FL,Orange County Library System,,,1,https://ocls.org/,https://ocls.org/calendar,Custom Website / HTML,,Newsletter Work List,https://ocls.org/connect-library/e-newsletters/; https://ocls.org/news/newsletters/,,
+FL,St. Johns County Public Library System,St. Johns,St. Augustine,6,https://sjcpls.org/,https://sjcpls.librarycalendar.com/events/upcoming,LibraryCalendar,librarycalendar,Seeded (Priority Queue -> 30-day Recrawl),https://sjcpls.org/explore/enewsletter-signup/,libbe@sjcfl.us; libraryADA@sjcfl.us,
+FL,Osceola Library System,Osceola,Kissimmee,6,https://www.osceolalibrary.org/,https://osceolalib.librarycalendar.com/events/upcoming,LibraryCalendar,librarycalendar,Seeded (Priority Queue -> 30-day Recrawl),https://www.osceolalibrary.org/newsletter/,,
+FL,Winter Park Public Library,Orange,Winter Park,1,https://www.winterparklibrary.org/,https://www.winterparklibrary.org/events,Custom Website / HTML,,Newsletter Work List,https://www.winterparklibrary.org/subscribe,,
+FL,Temple Terrace Public Library,,,1,https://www.templeterrace.gov/154/Public-Library,https://www.templeterrace.gov/calendar.aspx?CID=14,CivicPlus,civicplus_calendar,Seeded (Priority Queue -> 30-day Recrawl),,TFraser@templeterrace.gov,
+FL,Volusia County Public Library,,,1,https://www.volusialibrary.org/,https://volusialibrary.libcal.com/,LibCal,libcal_calendar,Seeded (Priority Queue -> 30-day Recrawl),,vcplinfo@volusia.org,
+FL,Volusia County Public Library,Volusia,Daytona Beach,14,https://www.volusialibrary.org/,https://volusialibrary.libcal.com/,LibCal,libcal_calendar,Covered by Shared Regional Calendar,,vcplinfo@volusia.org,
+FL,Walton-DeFuniak Library,,,1,https://www.mywaltonfl.gov/461/DeFuniak-Springs-Library,http://fl-waltoncounty3.civicplus.com/calendar.aspx?CID=19,CivicPlus,civicplus_calendar,Seeded (Priority Queue -> 30-day Recrawl),https://www.mywaltonfl.gov/list.aspx?Mode=Subscribe#calendar; https://www.mywaltonfl.gov/iCalendar.aspx,HugBarbara@co.walton.fl.us,
+FL,Sumter County Library System,Sumter,Bushnell,5,https://www.sumterpubliclibrary.org/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+FL,Seminole Heights Branch Library,,,1,http://www.hcplc.org/hcplc/locations/sem/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+FL,Delray Beach Public Library,,,1,https://www.delraylibrary.org/,https://www.delraylibrary.org/classes-programs/,JSON-LD Event,,Seeded (Priority Queue -> 30-day Recrawl),https://www.delraylibrary.org/in-the-news/; https://www.delraylibrary.org/past-newsletters/,kathleenbaldwin1@comcast.net,

@@ -1,0 +1,57 @@
+State,Library System Name,Counties,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+RI,ADAMS PUBLIC LIBRARY,PROVIDENCE,CENTRAL FALLS,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+RI,ASHAWAY FREE LIBRARY,WASHINGTON,HOPKINTON,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+RI,BARRINGTON PUBLIC LIBRARY,BRISTOL,BARRINGTON,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+RI,"BROWNELL LIBRARY, HOME OF LITTLE COMPTON",NEWPORT,LITTLE COMPTON,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+RI,CLARK MEMORIAL LIBRARY,WASHINGTON,RICHMOND,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+RI,COVENTRY PUBLIC LIBRARY,KENT,COVENTRY,2,,,No Website,,Newsletter Work List,,,No public website listed in directory
+RI,CROSS' MILLS PUBLIC LIBRARY,WASHINGTON,CHARLESTOWN,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+RI,CUMBERLAND PUBLIC LIBRARY,PROVIDENCE,CUMBERLAND,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+RI,DAVISVILLE FREE LIBRARY,WASHINGTON,NORTH KINGSTOWN,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+RI,EAST GREENWICH FREE LIBRARY,KENT,EAST GREENWICH,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+RI,EXETER PUBLIC LIBRARY,WASHINGTON,EXETER,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+RI,GEORGE HAIL FREE LIBRARY,BRISTOL,WARREN,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+RI,GLOCESTER MANTON FREE PUBLIC LIBRARY,PROVIDENCE,GLOCESTER,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+RI,GREENVILLE PUBLIC LIBRARY,PROVIDENCE,SMITHFIELD,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+RI,HARMONY LIBRARY,PROVIDENCE,GLOCESTER,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+RI,HOPE LIBRARY,PROVIDENCE,SCITUATE,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+RI,ISLAND FREE LIBRARY,WASHINGTON,NEW SHOREHAM,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+RI,JAMESTOWN PHILOMENIAN LIBRARY,NEWPORT,JAMESTOWN,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+RI,JESSE M. SMITH MEMORIAL LIBRARY,PROVIDENCE,BURRILLVILLE,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+RI,LANGWORTHY PUBLIC LIBRARY,WASHINGTON,HOPKINTON,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+RI,LIBRARIES OF FOSTER,PROVIDENCE,FOSTER,2,,,No Website,,Newsletter Work List,,,No public website listed in directory
+RI,LINCOLN PUBLIC LIBRARY,PROVIDENCE,LINCOLN,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+RI,LOUTTIT LIBRARY,KENT,WEST GREENWICH,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+RI,MARIAN J. MOHR MEMORIAL LIBRARY,PROVIDENCE,JOHNSTON,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+RI,MAURY LOONTJENS MEMORIAL LIBRARY (NARRAGANSETT),WASHINGTON,NARRAGANSETT,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+RI,MAYOR SALVATORE MANCINI UNION FREE LIBRARY,PROVIDENCE,NORTH PROVIDENCE,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+RI,MIDDLETOWN PUBLIC LIBRARY,NEWPORT,MIDDLETOWN,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+RI,NORTH SCITUATE PUBLIC LIBRARY,PROVIDENCE,SCITUATE,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+RI,NORTH SMITHFIELD PUBLIC LIBRARY,PROVIDENCE,NORTH SMITHFIELD,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+RI,PASCOAG FREE PUBLIC LIBRARY,PROVIDENCE,BURRILLVILLE,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+RI,PONTIAC FREE LIBRARY,KENT,WARWICK,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+RI,PORTSMOUTH FREE PUBLIC LIBRARY,NEWPORT,PORTSMOUTH,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+RI,ROGERS FREE LIBRARY,BRISTOL,BRISTOL,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+RI,North Providence Union Free Library,,North Providence,1,https://nplib.org/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+RI,TIVERTON PUBLIC LIBRARY,NEWPORT,TIVERTON,2,,,No Website,,Newsletter Work List,,,No public website listed in directory
+RI,Cumberland Public Library (RI),,Cumberland,1,https://www.cumberlandlibrary.org/,https://cumberlandlibrary.libcal.com/,LibCal,libcal_calendar,Seeded (Priority Queue -> 30-day Recrawl),https://www.cumberlandlibrary.org/about/newsletters; https://www.cumberlandlibrary.org/kids/childrens-room-newsletter,,
+RI,Providence Public Library,,Providence,1,https://www.provlib.org/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+RI,Barrington Public Library (RI),,Barrington,1,https://barringtonlibrary.org/,https://barringtonlibrary.libcal.com/,LibCal,libcal_calendar,Seeded (Priority Queue -> 30-day Recrawl),https://barringtonlibrary.org/library-newsletter; https://oslri.patronpoint.com/bar---email-subscription-form-page,pelliot@barringtonlibrary.org,
+RI,WESTERLY PUBLIC LIBRARY,WASHINGTON,WESTERLY,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+RI,WILLETT FREE LIBRARY,WASHINGTON,NORTH KINGSTOWN,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+RI,Cranston Public Library,,Cranston,6,https://www.cranstonlibrary.org/,https://events.cranstonlibrary.org/calendar/events,LibCal,,Newsletter Work List,,central@cranstonlibrary.org,
+RI,Coventry Public Library (RI),,Coventry,1,https://coventrylibrary.org/,https://coventrylibrary.libcal.com/,LibCal,libcal_calendar,Seeded (Priority Queue -> 30-day Recrawl),https://coventrylibrary.org/newsletter-1; https://coventrylibrary.org/newsletter-0,lwalker@coventrylibrary.org,
+RI,Middletown Public Library (RI),,Middletown,1,https://middletownpubliclibraryri.org/,https://middletownpubliclibraryri.libcal.com/,LibCal,libcal_calendar,Seeded (Priority Queue -> 30-day Recrawl),https://middletownpubliclibraryri.org/newsletter,staff@middletownlibraryri.org; admin@middletownlibraryri.org,
+RI,Pawtucket Public Library,,Pawtucket,1,https://pawtucketlibrary.org/,https://pawtucketlibrary.libcal.com/,LibCal,libcal_calendar,Seeded (Priority Queue -> 30-day Recrawl),https://oslri.patronpoint.com/paw---email-subscription-form-page,noreply@revize.com; pawtlibrarys-queue@chat.libraryh3lp.com,
+RI,East Providence Public Library,,East Providence,3,https://eastprovidencelibrary.org/,https://eplib.libcal.com/,LibCal,libcal_calendar,Seeded (Priority Queue -> 30-day Recrawl),https://eastprovidencelibrary.org/newsletter; https://eastprovidencelibrary.org/node/15278,jcarney@eastprovidenceri.gov,
+RI,Rogers Free Library (Bristol RI),,Bristol,1,https://rogersfreelibrary.org/,https://rogersfreelibrary.libcal.com/,LibCal,libcal_calendar,Seeded (Priority Queue -> 30-day Recrawl),https://rogersfreelibrary.org/newsletter/,tech@rogersfreelibrary.org,
+RI,Newport Public Library (RI),,Newport,1,https://newportlibraryri.org/,https://newportlibraryri.libcal.com/,LibCal,libcal_calendar,Seeded (Priority Queue -> 30-day Recrawl),https://newportlibraryri.org/library-services/newsletter/; https://newportlibraryri.org/kids/childrens-newsletter/,info@newportlibraryri.org; aamaral@newportlibraryri.org,
+RI,East Smithfield Public Library,,,1,https://ww16.eastsmithfieldpubliclibrary.org/?sub1=20261216-0441-1705-a135-6d7a1d621b99,,No Calendar Found,,Newsletter Work List,,,
+RI,Warwick Public Library,,Warwick,4,https://warwicklibrary.org/,https://warwicklibrary.libcal.com/,LibCal,libcal_calendar,Seeded (Priority Queue -> 30-day Recrawl),https://warwicklibrary.org/newsletter; https://warwicklibrary.org/node/76,ebarta@warwicklibrary.org,
+RI,Newport Public Library,,,1,https://newportlibraryri.org/,https://newportlibraryri.libcal.com/,LibCal,libcal_calendar,Covered by Shared Regional Calendar,https://newportlibraryri.org/library-services/newsletter/; https://newportlibraryri.org/kids/childrens-newsletter/,info@newportlibraryri.org; aamaral@newportlibraryri.org,
+RI,Woonsocket Harris Public Library,,Woonsocket,1,https://woonsocketlibrary.org/,https://calendar.google.com/calendar/render?action=TEMPLATE&text=10-12pm+Linda+Brunetti+Autism+Project+Table&dates=20261214T150000Z/20261214T170000Z&details=Every+Monday+Linda+Brunetti+from+The+Autism+Project+is+here+at+a+table+in+the+children%27s+room+preschool+area+to+talk+with+parents+about+services+Autism+Project+provides.+Feel+free+to+stop+at+the+table+and+say+hello.+During+her+visit+we+will+open+the+children%27s+program+room+for+a+sensory+exploration+play+where+parents+and+kids+can+play+with+toys+that+develop+fine+and+gross+motor+skills.+Toys+are+geared+to+the+preschool+age.&recur=RRULE%3AFREQ%3DWEEKLY%3BBYDAY%3DMO,Google Calendar,,Newsletter Work List,https://woonsocketlibrary.org/newsletter/; http://woonsocketlibrary.us15.list-manage.com/subscribe?u=ebe59671b9f0fa5e9e7259cf2&id=73476d10f0,lpage@woonsocketlibrary.org,
+RI,Community Libraries of Providence,,Providence,9,https://clpvd.org/,https://clpvd.org/events/list/?eventDisplay=past,WordPress Tribe,,Newsletter Work List,https://clpvd.org/subscribe/,dbrophy@clpvd.org; rocyouth@clpvd.org,Calendar URL returned HTTP 403
+RI,North Kingstown Free Library,,North Kingstown,1,https://nklibrary.org/,https://northkingstown-ri.whofi.com/calendar/embed,Assabet Interactive,,Newsletter Work List,https://nklibrary.org/new-collection-wowbrary; https://libraryaware.com/4258/Subscribers/Subscribe?optInPageId=b9e2fcdb-6c9e-4e79-aac4-09a0ecb76e29,,
+RI,West Warwick Public Library,,West Warwick,1,https://www.wwpl.org/,https://wwpl.libcal.com/,LibCal,libcal_calendar,Seeded (Priority Queue -> 30-day Recrawl),https://oslri.patronpoint.com/email/preview/610; https://oslri.patronpoint.com/wwa---email-subscription-page,info@wwpl.org; kristen@wwpl.org,
+RI,Westerly Library & Wilcox Park,,Westerly,1,https://www.westerlylibrary.org/,https://www.westerlylibrary.org/public-programs-and-displays-policy,Custom Website / HTML,,Newsletter Work List,,reference@westerlylibrary.org,
+RI,South Kingstown Public Library,,Peace Dale,3,https://skpl.org/1229/Library,https://skpl.libcal.com/,LibCal,libcal_calendar,Seeded (Priority Queue -> 30-day Recrawl),,,

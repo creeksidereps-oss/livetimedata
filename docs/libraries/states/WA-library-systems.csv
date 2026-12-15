@@ -1,0 +1,70 @@
+State,Library System Name,Counties,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+WA,ANACORTES PUBLIC LIBRARY,SKAGIT,ANACORTES,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,ASOTIN COUNTY LIBRARY,ASOTIN,CLARKSTON,2,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,BURLINGTON PUBLIC LIBRARY,SKAGIT,BURLINGTON,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,CASTLE ROCK PUBLIC LIBRARY,COWLITZ,CASTLE ROCK,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,CATHLAMET PUBLIC LIBRARY,WAHKIAKUM,CATHLAMET,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,CENTRAL SKAGIT LIBRARY DISTRICT,SKAGIT,SEDRO-WOOLLEY,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,CLE ELUM (CARPENTER MEMORIAL) LIBRARY,KITTITAS,CLE ELUM,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,COLUMBIA COUNTY RURAL LIBRARY DISTRICT,COLUMBIA,DAYTON,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,DAVENPORT PUBLIC LIBRARY,LINCOLN,DAVENPORT,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,EVERETT PUBLIC LIBRARY,SNOHOMISH,EVERETT,2,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,FORT VANCOUVER REGIONAL LIBRARY DISTRICT,CLARK,VANCOUVER,15,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,GRANDVIEW LIBRARY,YAKIMA,GRANDVIEW,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,HARRINGTON PUBLIC LIBRARY,LINCOLN,HARRINGTON,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,JEFFERSON COUNTY RURAL LIBRARY DISTRICT,JEFFERSON,PORT HADLOCK,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,KALAMA PUBLIC LIBRARY,COWLITZ,KALAMA,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,KELSO PUBLIC LIBRARY,COWLITZ,KELSO,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,KITTITAS PUBLIC (GILMOUR MEMORIAL) LIBRARY,KITTITAS,KITTITAS,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,LA CONNER REGIONAL LIBRARY,SKAGIT,LA CONNER,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,LIBERTY LAKE MUNICIPAL LIBRARY,SPOKANE,LIBERTY LAKE,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,LONGVIEW PUBLIC LIBRARY,COWLITZ,LONGVIEW,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,LOPEZ ISLAND LIBRARY DISTRICT,SAN JUAN,LOPEZ ISLAND,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,MOUNT VERNON CITY LIBRARY,SKAGIT,MOUNT VERNON,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,NORTH CENTRAL REGIONAL LIBRARY,CHELAN,WENATCHEE,30,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,OCEAN SHORES PUBLIC LIBRARY,GRAYS HARBOR,OCEAN SHORES,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,ODESSA PUBLIC LIBRARY,LINCOLN,ODESSA,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,ORCAS ISLAND LIBRARY DISTRICT,SAN JUAN,EASTSOUND,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,PEND OREILLE COUNTY LIBRARY DISTRICT,PEND OREILLE,NEWPORT,4,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,Bellingham Public Library,Whatcom,Bellingham,3,https://bellinghampubliclibrary.org/,https://bellinghampubliclibrary.libcal.com/,LibCal,libcal_calendar,Seeded (Priority Queue -> 30-day Recrawl),https://bellinghampubliclibrary.org/about/news/sign-up-for-email-updates; https://www.bellinghampubliclibrary.org/about/news/sign-up-for-email-updates,jjohnson@cob.org; bplhelp@cob.org,
+WA,POMEROY (DENNY ASHBY) LIBRARY,GARFIELD,POMEROY,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,PORT TOWNSEND PUBLIC LIBRARY,JEFFERSON,PORT TOWNSEND,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,PULLMAN (NEILL) PUBLIC LIBRARY,WHITMAN,PULLMAN,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,Everett Public Library (WA),Snohomish,Everett,2,https://www.epls.org/,https://epls.org/calendar.aspx,CivicPlus,,Newsletter Work List,https://www.epls.org/148/Library-Newsletter,,
+WA,REARDAN MEMORIAL LIBRARY,LINCOLN,REARDAN,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,RICHLAND PUBLIC LIBRARY,BENTON,RICHLAND,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,Mount Vernon City Library (WA),Skagit,Mount Vernon,1,https://www.mountvernonwa.gov/206/Library,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+WA,RITZVILLE LIBRARY DISTRICT #2,ADAMS,RITZVILLE,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,ROSLYN PUBLIC LIBRARY,KITTITAS,ROSLYN,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,SAN JUAN ISLAND LIBRARY DISTRICT,SAN JUAN,FRIDAY HARBOR,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,NCW Libraries (North Central Washington),Chelan,Wenatchee,30,https://www.ncwlibraries.org/,https://ncwlibraries.libcal.com/,LibCal,libcal_calendar,Seeded (Priority Queue -> 30-day Recrawl),,programs@ncwlibraries.org,
+WA,Mid-Columbia Libraries,Benton,Kennewick,12,https://midcolumbialibraries.org/,https://midcolumbialibraries.org/events,Custom Website / HTML,,Newsletter Work List,,,
+WA,Key Center Library,,,1,https://mypcls.org/visit-the-library/locations-hours/,https://calendar.piercecountylibrary.org/events,Communico (LibNet),communico_events,Seeded (Priority Queue -> 30-day Recrawl),,,
+WA,SPRAGUE PUBLIC LIBRARY,LINCOLN,SPRAGUE,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,STEVENS COUNTY RURAL LIBRARY DISTRICT,STEVENS,LOON LAKE,7,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,Ellensburg Public Library,,,1,https://www.ci.ellensburg.wa.us/144/Library,"https://www.ci.ellensburg.wa.us/calendar.aspx?view=list&CID=23,29",CivicPlus,civicplus_calendar,Seeded (Priority Queue -> 30-day Recrawl),https://www.ci.ellensburg.wa.us/list.aspx?Mode=Subscribe#calendar; https://www.ci.ellensburg.wa.us/iCalendar.aspx,camarilloj@ci.ellensburg.wa.us,
+WA,Camas Public Library,Clark,Camas,1,https://www.cityofcamas.us/library,https://camaspl.librarycalendar.com/events/upcoming,LibraryCalendar,librarycalendar,Seeded (Priority Queue -> 30-day Recrawl),https://www.cityofcamas.us/subscribe; https://www.cityofcamas.us/library/page/second-story-gallery-newsletter,library@cityofcamas.us,
+WA,Capitol Hill Branch Library,,,1,https://www.spl.org/hours-and-locations/capitol-hill-branch,https://www.spl.org/events,Communico (LibNet),communico_events,Newsletter Work List,https://www.spl.org/using-the-library/get-started/get-started-in-english/newsletter-subscription,,Calendar URL returned HTTP timeout
+WA,UPPER SKAGIT LIBRARY DISTRICT,SKAGIT,CONCRETE,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,WAITSBURG (WELLER) PUBLIC LIBRARY,WALLA WALLA,WAITSBURG,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,WALLA WALLA COUNTY RURAL LIBRARY DISTRICT,WALLA WALLA,WALLA WALLA,5,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,Longview Public Library (WA),Cowlitz,Longview,1,https://www.longviewlibrary.org/743/Library,https://www.longviewlibrary.org/Calendar.aspx?EID=3558&month=12&year=2026&day=15&calType=0,CivicPlus,,Newsletter Work List,https://www.longviewlibrary.org/list.aspx?Mode=Subscribe#calendar; https://www.longviewlibrary.org/iCalendar.aspx,,
+WA,Pierce County Library System,Pierce,Tacoma,20,https://mypcls.org/,https://piercecounty.libnet.info/events,Communico (LibNet),communico_events,Seeded (Priority Queue -> 30-day Recrawl),,,
+WA,WHITMAN COUNTY LIBRARY,WHITMAN,COLFAX,14,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,WILBUR (HESSELTINE) PUBLIC LIBRARY,LINCOLN,WILBUR,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+WA,Spokane Public Library,Spokane,Spokane,7,https://www.spokanelibrary.org/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+WA,King County Library System,King,Issaquah,50,https://kcls.org/,https://kcls.bibliocommons.com/v2/events,BiblioCommons,bibliocommons_events,Seeded (Priority Queue -> 30-day Recrawl),https://libraryaware.com/1759/Subscribers/Subscribe; https://kcls.org/preferences-for-customization/,,
+WA,Richland Public Library (WA),Benton,Richland,1,https://www.myrichlandlibrary.org/,https://myrichlandlibrary.libcal.com/,LibCal,libcal_calendar,Seeded (Priority Queue -> 30-day Recrawl),https://www.myrichlandlibrary.org/connect-with-us/library-newsletters-reading-recommendations,reference@ci.richland.wa.us,
+WA,Kitsap Regional Library,Kitsap,Bremerton,9,https://www.krl.org/,https://krl.bibliocommons.com/v2/events,BiblioCommons,bibliocommons_events,Seeded (Priority Queue -> 30-day Recrawl),https://www.krl.org/preferences-for-customization/; https://www.supportkrl.org/newsletter,edemmon@krl.org; cgarcia-rivas@krl.org,
+WA,North Olympic Library System,Clallam,Port Angeles,4,https://www.nols.org/,https://events.nols.org/events,Communico (LibNet),communico_events,Seeded (Priority Queue -> 30-day Recrawl),,,
+WA,The Seattle Public Library,King,Seattle,27,https://www.spl.org/,https://www.spl.org/events,Communico (LibNet),communico_events,Covered by Shared Regional Calendar,https://www.spl.org/using-the-library/get-started/get-started-in-english/newsletter-subscription,,
+WA,Spokane County Library District,Spokane,Spokane Valley,11,https://www.scld.org/,https://scld.libcal.com/,LibCal,libcal_calendar,Seeded (Priority Queue -> 30-day Recrawl),https://www.scld.org/subscribe/; https://scldwa.patronpoint.com/new-subscribers-form,comments@scld.org,
+WA,Puyallup Public Library,Pierce,Puyallup,1,https://www.puyalluplibrary.org/2436/Library,https://www.puyalluplibrary.org/calendar.aspx?CID=49,CivicPlus,civicplus_calendar,Seeded (Priority Queue -> 30-day Recrawl),https://www.puyalluplibrary.org/list.aspx?Mode=Subscribe#calendar; https://www.puyalluplibrary.org/iCalendar.aspx,puylib@puyallupwa.gov,
+WA,Walla Walla Public Library,Walla Walla,Walla Walla,1,https://www.wallawallapubliclibrary.org/,https://www.wallawallapubliclibrary.org/kids-teens/events,Custom Website / HTML,,Newsletter Work List,,,
+WA,Whatcom County Library System,Whatcom,Bellingham,10,https://www.wcls.org/,https://wcls.libcal.com/,LibCal,libcal_calendar,Seeded (Priority Queue -> 30-day Recrawl),https://wclswa.patronpoint.com/form/5,,
+WA,FVRLibraries (Fort Vancouver Regional),Clark,Vancouver,15,https://www.fvrl.org/,https://fvrlibraries.bibliocommons.com/v2/events,BiblioCommons,bibliocommons_events,Seeded (Priority Queue -> 30-day Recrawl),https://www.fvrl.org/resources-types/digital-magazine-news/; https://fvrl.us17.list-manage.com/subscribe?u=5b8b6eadcd535015ea807de78&id=637a0f6390,,
+WA,Sno-Isle Libraries,Snohomish,Marysville,23,https://www.sno-isle.org/,https://sno-isle.bibliocommons.com/v2/events,BiblioCommons,bibliocommons_events,Seeded (Priority Queue -> 30-day Recrawl),,askus@sno-isle.libanswers.com; awalker@sno-isle.org,
+WA,Yakima Valley Libraries,Yakima,Yakima,17,https://www.yvl.org/,https://yvl.libcal.com/,LibCal,libcal_calendar,Seeded (Priority Queue -> 30-day Recrawl),https://www.yvl.org/about-us/library-news/enewsletter/,mvickers@yvl.org,
+WA,Carnegie Library,,,1,https://trl.org/locations/hoquiam/,https://timberland.bibliocommons.com/v2/events,BiblioCommons,bibliocommons_events,Seeded (Priority Queue -> 30-day Recrawl),,asklib@trl.org; laref@trl.org,
+WA,Timberland Regional Library,Thurston,Tumwater,29,https://trl.org/,https://timberland.bibliocommons.com/v2/events,BiblioCommons,bibliocommons_events,Covered by Shared Regional Calendar,,laref@trl.org; eastlewis@trl.org,
+WA,Tacoma Public Library,Pierce,Tacoma,8,https://www.tacomalibrary.org/,https://tacoma.bibliocommons.com/events/search/index,BiblioCommons,,Newsletter Work List,https://www.tacomalibrary.org/newsletters/; https://www.tacomalibrary.org/preferences-for-customization/,Adult-Services@tacomalibrary.org; adult-services@tacomalibrary.org,

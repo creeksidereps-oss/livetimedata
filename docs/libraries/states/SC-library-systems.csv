@@ -1,0 +1,53 @@
+State,Library System Name,Counties,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+SC,ABBE REGIONAL LIBRARY SYSTEM,AIKEN,AIKEN,13,,,No Website,,Newsletter Work List,,,No public website listed in directory
+SC,ABBEVILLE COUNTY LIBRARY SYSTEM,ABBEVILLE,ABBEVILLE,3,,,No Website,,Newsletter Work List,,,No public website listed in directory
+SC,ALLENDALE HAMPTON JASPER REGIONAL LIBRARY,ALLENDALE,ALLENDALE,5,,,No Website,,Newsletter Work List,,,No public website listed in directory
+SC,CALHOUN COUNTY LIBRARY SYSTEM,CALHOUN,ST. MATTHEWS,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+SC,CHAPIN MEMORIAL LIBRARY,HORRY,MYRTLE BEACH,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+SC,CHEROKEE COUNTY PUBLIC LIBRARY,CHEROKEE,GAFFNEY,2,,,No Website,,Newsletter Work List,,,No public website listed in directory
+SC,CHESTER COUNTY LIBRARY,CHESTER,CHESTER,3,,,No Website,,Newsletter Work List,,,No public website listed in directory
+SC,CHESTERFIELD COUNTY LIBRARY SYSTEM,CHESTERFIELD,CHESTERFIELD,5,,,No Website,,Newsletter Work List,,,No public website listed in directory
+SC,CLARENDON COUNTY LIBRARY SYSTEM,CLARENDON,MANNING,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+SC,DILLON COUNTY LIBRARY SYSTEM,DILLON,DILLON,3,,,No Website,,Newsletter Work List,,,No public website listed in directory
+SC,FAIRFIELD COUNTY LIBRARY,FAIRFIELD,WINNSBORO,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+SC,ABBE Regional Library System (Aiken),Aiken,Aiken,14,https://abbe-lib.org/,https://abbe-lib.libcal.com/,LibCal,libcal_calendar,Seeded (Priority Queue -> 30-day Recrawl),,donnaj@abbe-lib.org,
+SC,Beaufort County Library,Beaufort,Beaufort,5,https://www.beaufortcountylibrary.org/,https://beaufort.librarycalendar.com/events/upcoming,LibraryCalendar,librarycalendar,Seeded (Priority Queue -> 30-day Recrawl),https://www.beaufortcountylibrary.org/about/subscribe,plfbc@outlook.com; library@bcgov.net,
+SC,Greenville County Library System,Greenville,Greenville,12,https://www.greenvillelibrary.org/,https://calendar.google.com/calendar/render?action=TEMPLATE&dates=20201027T100000/20201027T101500&ctz=America/New_York&text=Bouncing+Babies&details=Stories%2C+rhymes%2C+music%2C+and+bouncing+games+designed+for+babies+and+toddlers+ages+1-18+months.+Includes+play+time+for+hands-on+exploring+and+social+skill+development.+This+video+will+be+viewable+on+and+after+this+day+at+10a.&location=Virtual+Event+Library%2C,Google Calendar,,Newsletter Work List,,asklibrarian@greenvillelibrary.org,
+SC,Anderson County Library System,Anderson,Anderson,9,https://www.andersonlibrary.org/,https://www.andersonlibrary.org/events,Custom Website / HTML,,Newsletter Work List,,,
+SC,LANCASTER COUNTY LIBRARY SYSTEM,LANCASTER,LANCASTER,3,,,No Website,,Newsletter Work List,,,No public website listed in directory
+SC,Chapin Memorial Library (Myrtle Beach),Horry,Myrtle Beach,1,https://www.chapinlibrary.org/,https://www.chapinlibrary.org/events/meeting-rooms,Custom Website / HTML,,Newsletter Work List,https://www.chapinlibrary.org/newsletter,,
+SC,LEE COUNTY PUBLIC LIBRARY SYSTEM,LEE,BISHOPVILLE,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+SC,Colleton County Memorial Library,Colleton,Walterboro,2,https://www.colletonlibrary.org/,https://www.colletonlibrary.org/young-adult-programs,Wix,,Newsletter Work List,https://lp.constantcontactpages.com/sl/ksnS7NS,kmcclellan@colletoncounty.org,
+SC,MARION COUNTY LIBRARY SYSTEM,MARION,MARION,4,,,No Website,,Newsletter Work List,,,No public website listed in directory
+SC,Charleston County Public Library,Charleston,Charleston,18,https://www.ccpl.org/,https://ccplsc.libcal.com/,LibCal,libcal_calendar,Seeded (Priority Queue -> 30-day Recrawl),https://www.ccpl.org/subscribe; https://www.ccpl.org/how-do-i/get-ccpl-enewsletters,wulbernt@ccpl.org,
+SC,MARLBORO COUNTY LIBRARY SYSTEM,MARLBORO,BENNETTSVILLE,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+SC,MCCORMICK COUNTY LIBRARY SYSTEM,MCCORMICK,MCCORMICK,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+SC,Newberry County Library,Newberry,Newberry,2,https://www.newberrycountylibrary.org/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+SC,Lancaster County Library (SC),Lancaster,Lancaster,3,https://www.lanclib.org/,https://www.lanclib.org/programs,Wix,,Newsletter Work List,,,
+SC,Horry County Memorial Library,Horry,Conway,10,https://www.hcml.org/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+SC,ORANGEBURG COUNTY LIBRARY COMMISSION,ORANGEBURG,ORANGEBURG,6,,,No Website,,Newsletter Work List,,,No public website listed in directory
+SC,Kershaw County Library,Kershaw,Camden,3,https://www.kershawcountylibrary.org/,https://kershawcountylibrary.libcal.com/,LibCal,libcal_calendar,Seeded (Priority Queue -> 30-day Recrawl),https://www.kershawcountylibrary.org/subscribe,cristib@kershawcountylibrary.org,
+SC,RICHLAND COUNTY PUBLIC LIBRARY,RICHLAND,COLUMBIA,13,,,No Website,,Newsletter Work List,,,No public website listed in directory
+SC,Berkeley County Library System,Berkeley,Moncks Corner,7,https://berkeleylibrarysc.org/,https://berkeleylibrarysc.libcal.com/,LibCal,libcal_calendar,Seeded (Priority Queue -> 30-day Recrawl),,jjohnsonnc@gmail.com; gene.brunson@berkeleycountysc.gov,
+SC,SALUDA COUNTY LIBRARY SYSTEM,SALUDA,SALUDA,2,,,No Website,,Newsletter Work List,,,No public website listed in directory
+SC,Chester County Library (SC),Chester,Chester,3,https://chesterlibsc.org/,https://chesterlibsc.org/events,WordPress Tribe,,Seeded (Priority Queue -> 30-day Recrawl),https://chesterlibsc.org/library-newsletters/,,
+SC,Florence County Library System,Florence,Florence,6,https://www.florencelibrary.org/,https://www.florencelibrary.org/events,Custom Website / HTML,,Newsletter Work List,https://www.florencelibrary.org/newsletter-sign,,
+SC,UNION COUNTY LIBRARY SYSTEM,UNION,UNION,5,,,No Website,,Newsletter Work List,,,No public website listed in directory
+SC,WILLIAMSBURG COUNTY LIBRARY SYSTEM,WILLIAMSBURG,KINGSTREE,3,,,No Website,,Newsletter Work List,,,No public website listed in directory
+SC,Greenwood County Library System,Greenwood,Greenwood,3,https://www.gwdlibrary.org/,https://www.gwdlibrary.org/events,Custom Website / HTML,,Newsletter Work List,https://libraryaware.com/1223/Subscribers/Subscribe?optInPageId=35aaccd2-7762-4844-8972-c3d00b96af63,,
+SC,YORK COUNTY LIBRARY SYSTEM,YORK,ROCK HILL,5,,,No Website,,Newsletter Work List,,,No public website listed in directory
+SC,Richland Library (Columbia),Richland,Columbia,13,https://www.richlandlibrary.com/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+SC,Orangeburg County Library,Orangeburg,Orangeburg,5,https://www.orangeburgcounty.org/171/Library,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+SC,Laurens County Public Library,Laurens,Laurens,2,https://lcpl.org/,https://lcpl.org/events/,Custom Website / HTML,,Newsletter Work List,,,
+SC,Marion County Library System (SC),Marion,Marion,3,https://www.marioncountylibrary.org/,https://www.marioncountylibrary.org/calendar,Wix,,Newsletter Work List,,info@marion-lib.org; staffmcls@gmail.com,
+SC,Lexington County Public Library,Lexington,Lexington,10,https://lexcolibrary.com/,https://lexcolibrary.libcal.com/,LibCal,libcal_calendar,Seeded (Priority Queue -> 30-day Recrawl),https://lexcolibrary.com/books-and-more/newsletter/; http://www.libraryaware.com/2166/Subscribers/Subscribe,media@lexcolibrary.org,
+SC,Oconee County Public Library,Oconee,Walhalla,4,https://oconeelibrary.org/,https://www.google.com/calendar/render?cid=webcal%3A%2F%2Foconeelibrary.org%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist,WordPress Tribe,,Seeded (Priority Queue -> 30-day Recrawl),,krucker@oconeesc.com; bcastro@oconeesc.com,
+SC,Georgetown County Library,Georgetown,Georgetown,5,https://www.gtcountysc.gov/200/The-Bookmobile,https://www.gtcountysc.gov/Calendar.aspx?EID=8217&month=12&year=2026&day=15&calType=0,CivicPlus,,Newsletter Work List,https://www.gtcountysc.gov/list.aspx?Mode=Subscribe#calendar; https://www.gtcountysc.gov/iCalendar.aspx,,
+SC,AHJ Regional Library,Allendale,Allendale,4,https://ahjlibrary.org/,https://allendalehamptonjasper.librarycalendar.com/events/upcoming,LibraryCalendar,librarycalendar,Seeded (Priority Queue -> 30-day Recrawl),,help@ahjlibrary.org,
+SC,Sumter County Library,Sumter,Sumter,3,https://www.sumtercountylibrary.org/,https://www.sumtercountylibrary.org/calendar,Wix,,Newsletter Work List,,,
+SC,Spartanburg County Public Libraries,Spartanburg,Spartanburg,10,https://www.spartanburglibraries.org/,https://www.spartanburglibraries.org/events/artist%20in%20residence,Trumba,trumba_calendar,Newsletter Work List,https://www.spartanburglibraries.org/Using-the-Library/SCPL-Recommends; https://www.spartanburglibraries.org/-/media/Files/Location-Newsletters/Dec26/HQ122026Newsletter.ashx,,Calendar URL returned HTTP 404
+SC,Dorchester County Library,Dorchester,St. George,2,https://www.dorchesterlibrarysc.org/,https://dorchesterlibrarysc.libcal.com/,LibCal,libcal_calendar,Seeded (Priority Queue -> 30-day Recrawl),https://www.dorchesterlibrarysc.org/about/?monthlyenewsletters,,
+SC,York County Library (SC),York,Rock Hill,5,https://www.yclibrary.org/,https://yorkcounty.librarycalendar.com/events/upcoming,LibraryCalendar,librarycalendar,Seeded (Priority Queue -> 30-day Recrawl),,,
+SC,Cherokee County Public Library (SC),Cherokee,Gaffney,2,https://cherokeecountylibrary.org/,https://cherokeecountylibrary.org/calendar/,WordPress Tribe,,Seeded (Priority Queue -> 30-day Recrawl),,info@cherokeecountylibrary.org,
+SC,Pickens County Library System,Pickens,Easley,4,https://pickenscountylibrarysystem.com/,https://pickenscountylibrarysystem.libnet.info/events,Communico (LibNet),communico_events,Seeded (Priority Queue -> 30-day Recrawl),https://pickenscountylibrarysystem.com/newsletter-3/; https://pickenscountylibrarysystem.com/newsletter-signup/,reference@pcls.fyi,
+SC,Darlington County Library System,Darlington,Darlington,4,https://darlington-lib.org/,https://darlington-lib.org/wp-content/uploads/2026/11/DCLS_Calendar_December_2026_2.pdf,Custom Website / HTML,,Newsletter Work List,,2d@k.PX,

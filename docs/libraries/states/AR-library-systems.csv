@@ -1,0 +1,72 @@
+State,Library System Name,Counties,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+AR,ARKANSAS COUNTY LIBRARY,ARKANSAS,STUTTGART,3,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,ARKANSAS RIVER VALLEY REGIONAL LIBRARY,YELL,DARDANELLE,7,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,ASHLEY COUNTY LIBRARY,ASHLEY,HAMBURG,2,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,BARTON LIBRARY,UNION,EL DORADO,6,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,CALHOUN COUNTY LIBRARY,CALHOUN,HAMPTON,2,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,CARROLL AND MADISON LIBRARY SYSTEM,CARROLL,BERRYVILLE,7,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,CLARK COUNTY LIBRARY,CLARK,ARKADELPHIA,2,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,COLUMBIA COUNTY LIBRARY,COLUMBIA,MAGNOLIA,2,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,CONWAY COUNTY LIBRARY,CONWAY,MORRILTON,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,CRAWFORD COUNTY LIBRARY SYSTEM,CRAWFORD,VAN BUREN,6,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,CROWLEY RIDGE REGIONAL LIBRARY,CRAIGHEAD,JONESBORO,9,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,EAST CENTRAL ARKANSAS REGIONAL LIBRARY SYSTEM,CROSS,WYNNE,5,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,"FAIRFIELD BAY LIBRARY, INCORPORATED",VAN BUREN,FAIRFIELD BAY,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,FAULKNER-VAN BUREN REGIONAL LIBRARY SYSTEM,FAULKNER,CONWAY,8,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,GENTRY PUBLIC LIBRARY,BENTON,GENTRY,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,GRAVETTE PUBLIC LIBRARY,BENTON,GRAVETTE,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,HEMPSTEAD COUNTY LIBRARY,HEMPSTEAD,HOPE,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,INDEPENDENCE COUNTY LIBRARY,INDEPENDENCE,BATESVILLE,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,IVA JANE PEEK LIBRARY HQ,BENTON,DECATUR,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,JIM G. FERGUSON SEARCY COUNTY LIBRARY,SEARCY,MARSHALL,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,LAFAYETTE COUNTY LIBRARY,LAFAYETTE,LEWISVILLE,2,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,LAWRENCE COUNTY LIBRARY,LAWRENCE,WALNUT RIDGE,3,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,Barton Library (Union County),Union,El Dorado,5,https://www.bartonlibrary.org/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+AR,MARION COUNTY LIBRARY,MARION,YELLVILLE,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,Bella Vista Public Library,Benton,Bella Vista,1,https://www.bvpl.org/,https://www.bvpl.org/programs/children/index.php,Custom Website / HTML,,Newsletter Work List,https://www.bvpl.org/newsletter/docs.php,noreply@revize.com; library@bellavistaar.gov,
+AR,Greene County Public Library,Greene,Paragould,1,https://www.greenecountylibrary.org/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+AR,MISSISSIPPI/CRITTENDEN REGIONAL LIBRARY,MISSISSIPPI,BLYTHEVILLE,13,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,NEWTON COUNTY,NEWTON,JASPER,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,NORTH LITTLE ROCK PUBLIC LIBRARY SYSTEM,PULASKI,NORTH LITTLE ROCK,2,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,NORTHEAST ARKANSAS REGIONAL LIBRARY,GREENE,PARAGOULD,5,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,OUACHITA MOUNTAINS REGIONAL LIBRARY,MONTGOMERY,MT. IDA,2,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,PEA RIDGE COMMUNITY LIBRARY,BENTON,PEA RIDGE,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,PHILLIPS LEE MONROE REGIONAL LIBRARY SYSTEM,PHILLIPS,HELENA,5,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,Mid-Arkansas Regional Library System,Hot Spring,Malvern,7,https://www.midarkregional.org/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+AR,Fayetteville Public Library,Washington,Fayetteville,1,https://www.faylib.org/,https://www.faylib.org/events,Communico (LibNet),communico_events,Seeded (Priority Queue -> 30-day Recrawl),https://www.faylib.org/14902,questions@faylib.org,
+AR,PRAIRIE COUNTY LIBRARY,PRAIRIE,HAZEN,3,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,Central Arkansas Library System,Pulaski,Little Rock,15,https://cals.org/,https://events.cals.org/events,Communico (LibNet),communico_events,Seeded (Priority Queue -> 30-day Recrawl),http://eepurl.com/cDumuL,meetingspaces@cals.org,
+AR,PUBLIC LIBRARY OF CAMDEN & OUACHITA COUNTY,OUACHITA,CAMDEN,2,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,Fort Smith Public Library,Sebastian,Fort Smith,4,https://www.fortsmithlibrary.org/,https://www.fortsmithlibrary.org/events/month?keywords=&event_type%5Blc_closing%5D=lc_closing&event_type%5Blc_event%5D=lc_event&form_id=lc_calendar_upcoming_form,LibraryCalendar,librarycalendar,Seeded (Priority Queue -> 30-day Recrawl),https://www.fortsmithlibrary.org/newsletter,,
+AR,Mississippi County Library System,Mississippi,Blytheville,5,https://www.mclibrary.net/,,Wix,,Newsletter Work List,https://www.mclibrary.net/newsletters,,
+AR,Fayetteville Public Library,,,1,https://faylib.org/,https://faylib.org/events,Communico (LibNet),communico_events,Seeded (Priority Queue -> 30-day Recrawl),https://www.faylib.org/14902,questions@faylib.org,
+AR,SCOTT SEBASTIAN REGIONAL LIBRARY,SEBASTIAN,GREENWOOD,5,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,Baxter County Library,Baxter,Mountain Home,2,https://www.baxtercountylibrary.org/,https://www.baxtercountylibrary.org/events/feed/html?bundles=lc_closing%2Clc_event&_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-11-29&ongoing_events=hide,Custom Website / HTML,,Newsletter Work List,https://www.baxtercountylibrary.org/books-more/ebooks-audiobooks#emagazines--enewspapers; https://www.baxtercountylibrary.org/newsletter-signup,,
+AR,SOUTHEAST ARKANSAS REGIONAL LIBRARY,DREW,MONTICELLO,10,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,SOUTHWEST ARKANSAS REGIONAL LIBRARY,NEVADA,PRESCOTT,5,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,Faulkner County Library,Faulkner,Conway,5,https://fcl.org/,https://fcl.libnet.info/events,Communico (LibNet),communico_events,Seeded (Priority Queue -> 30-day Recrawl),,fcl@fcl.org; digitalhelp@fcl.org,
+AR,SULPHUR SPRINGS PUBLIC LIBRARY HQ,BENTON,SULPHUR SPRINGS,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,Boone County Library,Boone,Harrison,1,https://boonecountylibrary.org/,https://boonecountylibrary.org/events,Google Calendar,,Newsletter Work List,https://boonecountylibrary.org/newsletter,filler@godaddy.com; library@boonecountylibrary.org,
+AR,TRI-COUNTY REGIONAL LIBRARY SYSTEM,SEVIER,DE QUEEN,12,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,TRUMANN PUBLIC LIBRARY,POINSETT,TRUMANN,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,W.A. BILLINGSLEY/JACKSON COUNTY LIBRARY,JACKSON,NEWPORT,2,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,Prescott/Nevada County Library and Educational Facility,,,1,https://nevadacountylibrary.wordpress.com/,https://nevadacountylibrary.wordpress.com/about/calendar-of-events/,Custom Website / HTML,,Newsletter Work List,https://subscribe.wordpress.com/,nevcolib@gmail.com; nevcolib@yahoo.com,
+AR,WEST MEMPHIS PUBLIC LIBRARY,CRITTENDEN,WEST MEMPHIS,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,Texarkana Public Library,Miller,Texarkana,1,https://www.txar-publib.org/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+AR,WHITE RIVER REGIONAL LIBRARY,STONE,MOUNTAIN VIEW,15,,,No Website,,Newsletter Work List,,,No public website listed in directory
+AR,Craighead County Jonesboro Public Library,Craighead,Jonesboro,8,https://www.libraryinjonesboro.org/,https://www.libraryinjonesboro.org/audiences/children/events/,Custom Website / HTML,,Newsletter Work List,,,
+AR,Garland County Library,Garland,Hot Springs,1,https://gclibrary.com/,https://gclibrary.com/visit/events/kids-events/,Custom Website / HTML,,Newsletter Work List,https://us8.campaign-archive2.com/home/?u=31e339ec2cc3f3dc00ba771b1&id=a38c6b0d89,,
+AR,William F. Laman Public Library System,Pulaski,North Little Rock,2,https://www.lamanlibrary.org/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+AR,Saline County Library,Saline,Benton,3,https://www.salinecountylibrary.org/,https://saline.libnet.info/events,Communico (LibNet),communico_events,Seeded (Priority Queue -> 30-day Recrawl),https://www.salinecountylibrary.org/about/stay-connected/newsletter/; https://www.salinecountylibrary.org/about/our-library/latest-news/past-newsletters/,Karil@salinecountylibrary.org,
+AR,Pope County Library System,Pope,Russellville,4,https://popelibrary.org/,https://popecountyar.librarycalendar.com/events/upcoming,LibraryCalendar,librarycalendar,Seeded (Priority Queue -> 30-day Recrawl),,,
+AR,Rogers Public Library,Benton,Rogers,1,https://rogerspubliclibrary.org/,https://rogerspubliclibrary.libcal.com/,LibCal,libcal_calendar,Seeded (Priority Queue -> 30-day Recrawl),https://rogerspubliclibrary.org/enewsletter-signup,jcraft@rogersar.gov,
+AR,Pine Bluff / Jefferson County Library System,Jefferson,Pine Bluff,5,https://www.pineblufflibrary.org/,https://pineblufflibrary.libcal.com/,LibCal,libcal_calendar,Seeded (Priority Queue -> 30-day Recrawl),,hellp@pineblufflibrary.org,
+AR,Bentonville Public Library,Benton,Bentonville,1,https://bentonvillelibrary.org/,https://attend.bentonvillelibrary.org/events,Communico (LibNet),communico_events,Seeded (Priority Queue -> 30-day Recrawl),,library@bentonvillear.com,
+AR,Redfield Library,,,1,https://www.pineblufflibrary.org//our-libraries/redfield/,https://pineblufflibrary.libcal.com/,LibCal,libcal_calendar,Covered by Shared Regional Calendar,,hellp@pineblufflibrary.org,
+AR,Malvern-Hot Spring County Library,,,1,https://hsclibrary.arkansas.gov/,https://malvernhotspring-ar.whofi.com/calendar/embed,WhoFi,,Newsletter Work List,,,
+AR,Siloam Springs Public Library,Benton,Siloam Springs,1,https://www.siloamsprings.gov/165/Library,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+AR,Springdale Public Library,Washington,Springdale,1,https://springdalelibrary.org/,https://calendar.springdalelibrary.org/calendar/libraryevents,LibCal,,Seeded (Priority Queue -> 30-day Recrawl),,agresham@springdalelibrary.org,
+AR,White County Regional Library System,White,Searcy,8,https://whitecountylibraries.org/,https://whitecountylibraries.assabetinteractive.com/calendar/,Assabet Interactive,,Seeded (Priority Queue -> 30-day Recrawl),,wcrls@arkansas.gov; Darla.Ino@Arkansas.gov,
+AR,Forrest City Public Library,,,1,https://forrestcitylibrary.gov/,https://forrestcitylibrary.gov/explore/programs/youth-programs/,Custom Website / HTML,,Newsletter Work List,https://forrestcitylibrary.gov/about/who-we-are/monthly-newsletter/,,
+AR,Lonoke County Library System,Lonoke,Lonoke,4,https://www.lonokecountylibrary.org/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+AR,Washington County Library System,Washington,Fayetteville,7,https://www.wcls.lib.ar.us/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)

@@ -1,0 +1,2 @@
+State,Library System Name,Counties,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+DC,District of Columbia Public Library,District of Columbia,Washington,27,https://www.dclibrary.org/,https://dclibrary.libnet.info/events,Communico (LibNet),communico_events,Seeded (Priority Queue -> 30-day Recrawl),https://public.govdelivery.com/accounts/DCLIBRARY/subscriber/new,DCPLaccess@dc.gov,

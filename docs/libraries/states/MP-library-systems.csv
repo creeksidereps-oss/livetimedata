@@ -1,0 +1,3 @@
+State,Library System Name,Counties,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+MP,Joeten-Kiyu Public Library,,Saipan,4,https://www.cnmilibrary.com/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+MP,Joeten-Kiyu Public Library,,,1,https://www.cnmilib.org/,https://www.cnmilib.org/category/calendar/,Custom Website / HTML,,Newsletter Work List,https://www.cnmilib.org/jkpl-newsletters/,cnmilib.info@gmail.com,
