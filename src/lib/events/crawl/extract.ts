@@ -121,9 +121,12 @@ export function discoverICalLinks($: cheerio.CheerioAPI, pageUrl: string): strin
   return [...out];
 }
 
-async function tribeEvents(apiBase: string, pageUrl: string, emails: Set<string>): Promise<ExtractedEvent[]> {
-  const today = new Date().toISOString().slice(0, 10);
-  let next: string | null = `${apiBase}${apiBase.includes("?") ? "&" : "?"}per_page=50&start_date=${today}`;
+async function tribeEvents(apiBase: string, pageUrl: string, emails: Set<string>, horizonMonths = 12): Promise<ExtractedEvent[]> {
+  const now = new Date();
+  const today = now.toISOString().slice(0, 10);
+  const horizonDate = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + Math.max(1, Math.min(horizonMonths, 12)), now.getUTCDate()));
+  const endDate = horizonDate.toISOString().slice(0, 10);
+  let next: string | null = `${apiBase}${apiBase.includes("?") ? "&" : "?"}per_page=50&start_date=${today}&end_date=${endDate}`;
   const seen = new Set<string>();
   const out: ExtractedEvent[] = [];
   let pages = 0;
@@ -132,7 +135,10 @@ async function tribeEvents(apiBase: string, pageUrl: string, emails: Set<string>
     pages++;
     const json = await fetchJsonData(next);
     if (!json || !Array.isArray(json.events)) break;
-    out.push(...parseTribeEvents(json, pageUrl, emails));
+    const parsed = parseTribeEvents(json, pageUrl, emails).filter((e) => !e.eventDate || e.eventDate <= endDate);
+    out.push(...parsed);
+    const allPastEnd = json.events.length > 0 && json.events.every((ev: any) => typeof ev?.start_date === "string" && ev.start_date.slice(0, 10) > endDate);
+    if (allPastEnd) break;
     next = typeof json.next_rest_url === "string" ? json.next_rest_url : null;
   }
   return out;
@@ -643,7 +649,7 @@ async function parseOnePage(
   // 2. The Events Calendar REST API (root/primary calendar hub only — never re-fetch site-wide API from venue/filter sub-pages)
   if (!events.length && network && opts.firstPage && isPrimaryCalendarHubUrl(url)) {
     const api = detectTribeApi(body, url);
-    if (api) use("tribe_rest", await tribeEvents(api, url, emails).catch(() => []));
+    if (api) use("tribe_rest", await tribeEvents(api, url, emails, opts.horizonMonths ?? 12).catch(() => []));
   }
   // 3. iCal feeds the page links to
   if (!events.length && network) {

@@ -42,6 +42,7 @@ import {
 } from "@/lib/events/crawl/helpers";
 import { parseICalEvents } from "@/lib/events/crawl/parsers";
 import { looksLikeStreetAddress, normalizeVenueName } from "@/lib/events/crawl/venueLocation";
+import { classifyLibraryProgramCategory } from "@/lib/events/libraryClassifier";
 import type { AdapterResult } from "./adapters";
 
 const UA = {
@@ -120,12 +121,12 @@ export function parsePostalAddressLine(raw: string): Omit<LibraryBranchAddress, 
     };
   }
 
-  // Match "304 South Main Street Mooresville, NC 28115" (no comma between street suffix and city)
+  // Match "304 South Main Street Mooresville, NC 28115" or comma-less CivicPlus "901 N Main St. High Point NC 27262"
   const noComma = clean.match(
-    /^(\d{1,5}\s+[A-Za-z0-9 .'-]{2,45}?\s+(?:St|Street|Ave|Avenue|Rd|Road|Dr|Drive|Blvd|Boulevard|Ln|Lane|Ct|Court|Way|Hwy|Highway|Pkwy|Parkway|Pl|Place|Cir|Circle|Trl|Trail|Sq|Square)\.?)\s+([A-Za-z][A-Za-z .'-]{1,30}),\s*([A-Z]{2})\s*(\d{5}(?:-\d{4})?)?$/i
+    /^(\d{1,5}\s+[A-Za-z0-9 .'-]{2,50}?\s+(?:Street|St|Avenue|Ave|Road|Rd|Drive|Dr|Boulevard|Blvd|Lane|Ln|Court|Ct|Way|Highway|Hwy|Parkway|Pkwy|Place|Pl|Circle|Cir|Trail|Trl|Square|Sq|Bypass|Byp|Ext|Loop|Pike|Pke|Terrace|Ter)\b\.?)\s*,?\s*([A-Za-z][A-Za-z .'-]{1,30}),?\s+([A-Z]{2})\s+(\d{5}(?:-\d{4})?)(?:\s*,?\s*(?:US|USA|United States))?$/i
   );
   if (noComma) {
-    const street = noComma[1].trim();
+    const street = noComma[1].replace(/\.$/, "").trim();
     const city = noComma[2].trim();
     const region = noComma[3].toUpperCase();
     const postal = (noComma[4] || "").trim();
@@ -140,6 +141,66 @@ export function parsePostalAddressLine(raw: string): Omit<LibraryBranchAddress, 
   }
 
   return null;
+}
+
+/**
+ * Parse CivicPlus iCal LOCATION strings like:
+ *   "High Point Public Library - 901 N Main St. High Point NC 27262"
+ *   "Stanley Branch - 205 North Peterson Street Stanley NC 28164"
+ *   "- 371 N Main St Mocksville NC 27028"
+ *   "- Southern Pines NC 28387"
+ */
+export function parseCivicPlusLocation(raw?: string): {
+  venue?: string;
+  street?: string;
+  city?: string;
+  region?: string;
+  postal?: string;
+  country?: string;
+  address?: string;
+} {
+  if (!raw) return {};
+  const cleaned = cleanStr(raw).replace(/^[-–—]\s*/, "").trim();
+  if (!cleaned) return {};
+
+  // Split "Venue Name - Address..." when there is a spaced dash separator
+  let venue: string | undefined;
+  let addrCandidate = cleaned;
+  const dashIdx = cleaned.indexOf(" - ");
+  if (dashIdx > 0) {
+    const left = cleaned.slice(0, dashIdx).trim();
+    const right = cleaned.slice(dashIdx + 3).trim();
+    if (left && right) {
+      venue = left;
+      addrCandidate = right;
+    } else if (left && !right) {
+      venue = left;
+      addrCandidate = left;
+    }
+  }
+
+  const parsed = parsePostalAddressLine(addrCandidate) || parsePostalAddressLine(cleaned);
+  if (parsed) {
+    return { venue, ...parsed };
+  }
+
+  // City + ST + ZIP without street (e.g. "Southern Pines NC 28387" or "Southern Pines, NC 28387")
+  const cityStateZip = addrCandidate.match(/^([A-Za-z][A-Za-z .'-]{1,32}),?\s+([A-Z]{2})\s+(\d{5}(?:-\d{4})?)$/);
+  if (cityStateZip) {
+    const city = cityStateZip[1].trim();
+    const region = cityStateZip[2].toUpperCase();
+    const postal = cityStateZip[3];
+    return {
+      venue,
+      city,
+      region,
+      postal,
+      country: "US",
+      address: joinAddress(city, `${region} ${postal}`),
+    };
+  }
+
+  return { venue };
 }
 
 /**
@@ -205,7 +266,7 @@ export function extractBranchAddressesFromHtml(html: string): LibraryBranchAddre
   // 2. General HTML text blocks containing street + City, ST ZIP (e.g. CivicPlus footers, Iredell homepage)
   if (!out.length) {
     const addrRe =
-      /\b\d{1,5}\s+[A-Za-z0-9 .'-]{2,45}?\s+(?:St|Street|Ave|Avenue|Rd|Road|Dr|Drive|Blvd|Boulevard|Ln|Lane|Ct|Court|Way|Hwy|Highway|Pkwy|Parkway|Pl|Place|Cir|Circle|Trl|Trail|Sq|Square)\.?,?\s+[A-Za-z][A-Za-z .'-]{1,30},\s*[A-Z]{2}\s*\d{5}(?:-\d{4})?\b/gi;
+      /\b\d{1,5}\s+[A-Za-z0-9 .'-]{2,50}?\s+(?:Street|St|Avenue|Ave|Road|Rd|Drive|Dr|Boulevard|Blvd|Lane|Ln|Court|Ct|Way|Highway|Hwy|Parkway|Pkwy|Place|Pl|Circle|Cir|Trail|Trl|Square|Sq|Bypass|Byp|Terrace|Ter)\b\.?,?\s+[A-Za-z][A-Za-z .'-]{1,30},?\s+[A-Z]{2}\s+\d{5}(?:-\d{4})?\b/gi;
 
     $("li, p, div, address, section, td").each((_, el) => {
       const $el = $(el);
@@ -288,19 +349,19 @@ export function matchLibraryBranch(
   return bestScore > 0 ? best : null;
 }
 
-/** Pick an accurate LiveTimeData category for a public library program (never "Nightlife & Social"). */
+/** Pick an accurate LiveTimeData category for a public library program (never "Nightlife & Social", and only "Concerts & Live Music" for explicit concerts). */
 function categorizeLibraryEvent(title: string, details: string, rawCategories?: string, audience?: string): string {
   const combined = `${title} ${rawCategories || ""} ${audience || ""}`;
-  if (/\b(story\s*time|storytime|toddler|babies|baby|preschool|lapsit|kids|children|lego|teen|tweens?|youth|family|pokemon|pok[eé]mon|anime|minecraft|homeschool)\b/i.test(combined)) {
+  if (/\b(adaptive\s+experiences?|sensory\s+(?:friendly|program|hour))\b/i.test(combined)) {
+    return "Community & Civic";
+  }
+  if (/\b(story\s*time|storytime|story\s+explorers|book\s+beginnings|music\s*(?:&|and)\s*movement|mini\s+mozarts|sing[- ]?along|toddlers?|babies|baby|preschool(?:ers?)?|lapsit|kids|children|lego|teens?|tweens?|youth|family|pokemon|pok[eé]mon|anime|minecraft|homeschool)\b/i.test(combined)) {
     return "Kids & Family";
   }
   if (/\b(book\s*club|book\s*group|book\s*lovers|reading\s*group|author\s*talk|poetry|writer|writing\s*group|literacy)\b/i.test(combined)) {
     return "Education & Workshops";
   }
-  if (/\b(craft|knit|crochet|yarn|needle|quilting|sewing|paint|watercolor|art|music|concert|movie|film|cinema|theater|theatre)\b/i.test(combined)) {
-    return "Arts & Culture";
-  }
-  if (/\b(computer|tech|excel|workshop|class|resume|job|genealogy|esl|english|citizenship|tax|tutor|homework|stem|coding|code\s*club)\b/i.test(combined)) {
+  if (/\b(computer|tech|excel|workshop|class(?:es)?|resume|job|genealogy|esl|english|citizenship|tax|tutor|homework|stem|coding|code\s*club)\b/i.test(combined)) {
     return "Education & Workshops";
   }
   if (/\b(yoga|tai\s*chi|walking|fitness|health|meditation|wellness)\b/i.test(combined)) {
@@ -309,8 +370,13 @@ function categorizeLibraryEvent(title: string, details: string, rawCategories?: 
   if (/\b(chess|mahjong|mah\s*jongg|board\s*game|bridge|scrabble|trivia|bingo|game\s*night|gaming|club)\b/i.test(combined)) {
     return "Community & Civic";
   }
-  const fallback = categorizeEvent(title, details, "Public Library");
-  return fallback === "Nightlife & Social" ? "Community & Civic" : fallback;
+  // Delegate to the shared library classifier (preserves genuine library concerts while routing craft/film/lectures/programs accurately)
+  const libCat = classifyLibraryProgramCategory(title, details, "Public Library");
+  if (libCat !== "Community & Civic") return libCat;
+  if (/\b(craft|knit|crochet|yarn|needle|quilting|sewing|paint|watercolor|art|movie|film|cinema|theater|theatre)\b/i.test(combined)) {
+    return "Arts & Culture";
+  }
+  return "Community & Civic";
 }
 
 // ---------------------------------------------------------------------------
@@ -323,21 +389,144 @@ export function isLibCalSite(url: string, html?: string): boolean {
   return false;
 }
 
-/** Find the library's main website origin linked from a LibCal header/nav (so we can read its published branch addresses). */
-function findParentLibraryHomeFromLibCal(html: string, libcalOrigin: string): string | null {
+const IGNORED_PARENT_HOSTS =
+  /(libcal\.com|libapps\.com|springshare\.com|nccardinal\.org|googleapis\.com|gstatic\.com|google\.com|cloudflare|jsdelivr|bootstrapcdn|fontawesome|w3\.org|facebook\.com|instagram\.com|twitter\.com|x\.com|youtube\.com|linkedin\.com|vimeo\.com|tiktok\.com|pinterest\.com|addthis|sharethis|apple\.com|microsoft\.com|adobe\.com|overdrive\.com|libbyapp\.com|hoopladigital\.com|kanopy\.com)/i;
+
+/**
+ * Find the library's own website URLs linked from a LibCal header/nav/footer (keeping the full path,
+ * e.g. https://www.hendersoncountync.gov/library rather than stripping to the county root).
+ */
+function findParentLibraryUrlsFromLibCal(html: string, libcalOrigin: string): string[] {
   const $ = cheerio.load(html);
-  const candidates: string[] = [];
-  $("header a[href], nav a[href], .s-lc-public-header a[href], .breadcrumb a[href], footer a[href]").each((_, el) => {
-    const href = $(el).attr("href") || "";
+  const scored: { url: string; score: number }[] = [];
+  const seen = new Set<string>();
+
+  $("header a[href], nav a[href], .s-lc-public-header a[href], .breadcrumb a[href], footer a[href], a[href]").each((_, el) => {
+    const href = ($(el).attr("href") || "").trim();
     if (!/^https?:\/\//i.test(href)) return;
     try {
       const u = new URL(href);
       if (u.origin === libcalOrigin) return;
-      if (/libcal\.com|springshare\.com|libguides\.com|google\.|facebook\.|instagram\.|twitter\.|youtube\.|x\.com|linkedin\.|vimeo\.|addthis/i.test(u.hostname)) return;
-      candidates.push(u.origin);
+      if (IGNORED_PARENT_HOSTS.test(u.hostname)) return;
+      if (/\.(pdf|png|jpe?g|gif|svg|css|js|ico|xml)(\?|$)/i.test(u.pathname)) return;
+      const clean = `${u.origin}${u.pathname}`.replace(/\/+$/, "") || u.origin;
+      if (seen.has(clean)) return;
+      seen.add(clean);
+
+      const txt = cleanStr($(el).text()).toLowerCase();
+      const pathLow = u.pathname.toLowerCase();
+      let score = 10;
+      if (/location|branch|hour|visit|contact|about/.test(pathLow + " " + txt)) score += 60;
+      if (/library|libraries|libguides/.test(u.hostname + pathLow + " " + txt)) score += 35;
+      if ($(el).closest("header, nav, .s-lc-public-header, .breadcrumb, footer").length) score += 20;
+      if (u.pathname === "/" || u.pathname === "") score += 10;
+      scored.push({ url: clean, score });
     } catch { /* ignore */ }
   });
-  return candidates[0] || null;
+
+  scored.sort((a, b) => b.score - a.score);
+  return scored.slice(0, 4).map((s) => s.url);
+}
+
+/** Find same-site "/locations", "/hours", "/branches", "/contact" links on a library webpage. */
+function findSameSiteLocationLinks(html: string, pageUrl: string): string[] {
+  const $ = cheerio.load(html);
+  let baseOrigin = "";
+  let baseHost = "";
+  try {
+    const u = new URL(pageUrl);
+    baseOrigin = u.origin;
+    baseHost = u.hostname.replace(/^www\./, "").toLowerCase();
+  } catch {
+    return [];
+  }
+  const scored: { url: string; score: number }[] = [];
+  const seen = new Set<string>([pageUrl.replace(/\/+$/, "")]);
+
+  $("a[href]").each((_, el) => {
+    const href = ($(el).attr("href") || "").trim();
+    if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:") || href.startsWith("javascript:")) return;
+    try {
+      const u = new URL(href, pageUrl);
+      const h = u.hostname.replace(/^www\./, "").toLowerCase();
+      if (h !== baseHost && !h.endsWith(`.${baseHost}`) && !baseHost.endsWith(`.${h}`)) return;
+      if (/\.(pdf|png|jpe?g|gif|svg|css|js|ics)(\?|$)/i.test(u.pathname)) return;
+      const clean = `${u.origin}${u.pathname}${u.search}`.replace(/\/+$/, "");
+      if (seen.has(clean)) return;
+
+      const txt = cleanStr($(el).text()).toLowerCase();
+      const pathLow = (u.pathname + " " + u.search).toLowerCase();
+      let score = 0;
+      if (/\b(locations?|branches|hours\s*(?:&|and)?\s*locations?|library\s*locations?|branch\s*locations?|our\s*libraries)\b/i.test(txt)) score += 80;
+      if (/\/(locations?|branches|hours-locations|locations-hours|hours-and-locations|libraries|library-locations)/i.test(pathLow)) score += 70;
+      if (/\b(hours|contact|about|find a library|visit)\b/i.test(txt)) score += 25;
+      if (/library/i.test(pathLow) && /location|branch|hour|contact/i.test(pathLow + " " + txt)) score += 30;
+      if (score >= 40) {
+        seen.add(clean);
+        scored.push({ url: clean, score });
+      }
+    } catch { /* ignore */ }
+  });
+
+  scored.sort((a, b) => b.score - a.score);
+  // Also consider site root if we started on a deep subpage (e.g., /Calendar.aspx)
+  const out = scored.slice(0, 4).map((s) => s.url);
+  if (baseOrigin && !seen.has(baseOrigin) && out.length < 4) out.push(baseOrigin);
+  return out;
+}
+
+/**
+ * Crawl up to 4 same-site library pages (parent library page + its /locations, /hours, /branches links)
+ * to collect all branch street addresses published by that library system itself.
+ */
+async function discoverBranchesFromLibraryPages(
+  startUrls: string[],
+  res: AdapterResult,
+  deadline?: number
+): Promise<LibraryBranchAddress[]> {
+  const merged: LibraryBranchAddress[] = [];
+  const seenAddr = new Set<string>();
+  const addAll = (list: LibraryBranchAddress[]) => {
+    for (const b of list) {
+      const k = b.address.toLowerCase();
+      if (!seenAddr.has(k)) {
+        seenAddr.add(k);
+        merged.push(b);
+      }
+    }
+  };
+
+  const visited = new Set<string>();
+  const queue: { url: string; depth: number }[] = startUrls.map((u) => ({ url: u, depth: 0 }));
+  let fetched = 0;
+  const MAX_FETCHES = 5;
+
+  while (queue.length && fetched < MAX_FETCHES) {
+    if (deadline && Date.now() > deadline) break;
+    const item = queue.shift()!;
+    const norm = item.url.replace(/\/+$/, "");
+    if (visited.has(norm)) continue;
+    visited.add(norm);
+    fetched++;
+
+    const r = await fetch(item.url, { headers: UA, redirect: "follow", signal: AbortSignal.timeout(10000) }).catch(() => null);
+    if (!r || !r.ok) continue;
+    res.pagesFetched++;
+    const html = await r.text();
+    addAll(extractBranchAddressesFromHtml(html));
+
+    // Follow /locations, /hours, /branches links from the library's main page (depth 0 -> 1)
+    if (item.depth === 0 && merged.length < 15) {
+      const locLinks = findSameSiteLocationLinks(html, r.url || item.url);
+      for (const ll of locLinks) {
+        if (!visited.has(ll.replace(/\/+$/, ""))) {
+          queue.push({ url: ll, depth: 1 });
+        }
+      }
+    }
+  }
+
+  return merged;
 }
 
 export async function libcalEvents(cfg: {
@@ -377,16 +566,14 @@ export async function libcalEvents(cfg: {
       }
     }
     branches = extractBranchAddressesFromHtml(pageHtml);
-    if (!branches.length) {
-      const parentUrl = cfg.parentSiteUrl || findParentLibraryHomeFromLibCal(pageHtml, origin);
-      if (parentUrl) {
-        const pR = await fetch(parentUrl, { headers: UA, signal: AbortSignal.timeout(12000) }).catch(() => null);
-        if (pR && pR.ok) {
-          res.pagesFetched++;
-          const pHtml = await pR.text();
-          branches = extractBranchAddressesFromHtml(pHtml);
-          if (branches.length) res.notes.push(`discovered ${branches.length} branch addresses from ${parentUrl}`);
+    if (branches.length < 2) {
+      const parentUrls = cfg.parentSiteUrl ? [cfg.parentSiteUrl] : findParentLibraryUrlsFromLibCal(pageHtml, origin);
+      if (parentUrls.length) {
+        const discovered = await discoverBranchesFromLibraryPages(parentUrls, res, cfg.deadline);
+        for (const b of discovered) {
+          if (!branches.some((x) => x.address.toLowerCase() === b.address.toLowerCase())) branches.push(b);
         }
+        if (discovered.length) res.notes.push(`discovered ${discovered.length} branch addresses from ${parentUrls[0]} (+ location subpages)`);
       }
     }
   }
@@ -741,7 +928,7 @@ export async function civicPlusLibraryEvents(cfg: {
     return res;
   }
 
-  const branches = cfg.branches?.length ? cfg.branches : extractBranchAddressesFromHtml(pageHtml);
+  let branches = cfg.branches?.length ? [...cfg.branches] : extractBranchAddressesFromHtml(pageHtml);
   const icalUrl = `${origin}/common/modules/iCalendar/iCalendar.aspx?catID=${encodeURIComponent(cid)}&feed=calendar`;
   const r = await fetch(icalUrl, {
     headers: { ...UA, Accept: "text/calendar,*/*;q=0.5" },
@@ -760,15 +947,37 @@ export async function civicPlusLibraryEvents(cfg: {
   }
 
   const parsed = parseICalEvents(ics, icalUrl);
+  // Pre-parse CivicPlus comma-less LOCATION strings ("Branch - 901 N Main St. High Point NC 27262")
+  let needSiteBranches = false;
   for (const ev of parsed) {
     if (LIBRARY_ADMIN_NOISE_RE.test(ev.title)) continue;
-    if (!ev.address && !ev.city && branches.length) {
-      const matched = matchLibraryBranch(ev.venue, branches, ev.details);
+    const cp = parseCivicPlusLocation(ev.address || ev.venue);
+    if (cp.venue && !ev.venue) ev.venue = cp.venue;
+    if (cp.city) ev.city = cp.city;
+    if (cp.region) ev.region = cp.region;
+    if (cp.country) ev.country = cp.country;
+    if (cp.address) ev.address = cp.address;
+    if (!ev.city) needSiteBranches = true;
+  }
+
+  // Only fetch same-site location pages when some VEVENTs lacked a parsable city/address
+  if (needSiteBranches && branches.length < 2) {
+    const locUrls = findSameSiteLocationLinks(pageHtml, cfg.url);
+    const discovered = await discoverBranchesFromLibraryPages(locUrls.length ? locUrls : [origin], res);
+    for (const b of discovered) {
+      if (!branches.some((x) => x.address.toLowerCase() === b.address.toLowerCase())) branches.push(b);
+    }
+  }
+
+  for (const ev of parsed) {
+    if (LIBRARY_ADMIN_NOISE_RE.test(ev.title)) continue;
+    if ((!ev.city || !ev.address) && branches.length) {
+      const matched = matchLibraryBranch(ev.venue, branches, `${ev.address || ""} ${ev.details}`);
       if (matched) {
-        ev.city = matched.city;
-        ev.region = matched.region;
-        ev.country = matched.country;
-        ev.address = matched.address;
+        if (!ev.city) ev.city = matched.city;
+        if (!ev.region) ev.region = matched.region;
+        if (!ev.country) ev.country = matched.country;
+        if (!ev.address || !looksLikeStreetAddress(ev.address)) ev.address = matched.address;
         ev.locationProvenance = "venue_site";
         if (!ev.venue) ev.venue = matched.name;
       }

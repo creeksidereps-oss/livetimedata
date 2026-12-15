@@ -45,12 +45,18 @@ export const MULTILINGUAL_SEARCH_TAXONOMY: Record<string, string[]> = {
     "bazar", "venda de garagem", "leilão"
   ],
   Kids: [
-    "kid", "kids", "child", "children", "family", "toddler", "youth", "preschool", "storytime", "circus", "puppet", "bounce house",
+    "kid", "kids", "child", "children", "family", "toddler", "youth", "preschool", "storytime", "story time",
+    "baby storytime", "toddler storytime", "preschool storytime", "lego club", "circus", "puppet", "bounce house",
     "niño", "niños", "niña", "niñas", "familia", "infantil", "títeres", "cuentacuentos",
     "enfant", "enfants", "famille", "marionnettes",
     "kinder", "familie", "puppentheater",
     "bambino", "bambini", "famiglia", "burattini",
     "criança", "crianças", "família", "fantoches"
+  ],
+  Libraries: [
+    "library", "libraries", "public library", "storytime", "story time",
+    "book club", "book clubs", "reading group", "reading groups", "author talk",
+    "biblioteca", "bibliotecas", "bibliothèque", "bibliothèques", "bibliothek", "bibliotheken"
   ],
   Holiday: [
     "holiday", "holidays", "christmas", "halloween", "thanksgiving", "easter", "4th of july", "independence day",
@@ -74,7 +80,7 @@ export const MULTILINGUAL_SEARCH_TAXONOMY: Record<string, string[]> = {
     "aula", "aulas", "oficina", "treinamento"
   ],
   Nightlife: [
-    "nightlife", "dj", "club", "karaoke", "trivia", "pub", "bar", "cocktail", "dance party", "happy hour",
+    "nightlife", "dj", "nightclub", "nightclubs", "night club", "dance club", "karaoke", "trivia", "pub", "bar", "cocktail", "dance party", "happy hour",
     "vida nocturna", "discoteca", "copas",
     "vie nocturne", "boîte de nuit",
     "nachtleben", "kneipe",
@@ -108,6 +114,12 @@ export const MULTILINGUAL_SEARCH_TAXONOMY: Record<string, string[]> = {
   ]
 };
 
+function hasWholeWordOrPhrase(haystack: string, needle: string): boolean {
+  if (haystack === needle) return true;
+  const escaped = needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(?:^|\\b)${escaped}(?:\\b|$)`, "i").test(haystack);
+}
+
 export function resolveCategoriesFromKeywords(query: string): string[] {
   const q = query.trim().toLowerCase();
   if (!q) return [];
@@ -116,7 +128,7 @@ export function resolveCategoriesFromKeywords(query: string): string[] {
 
   for (const [category, keywords] of Object.entries(MULTILINGUAL_SEARCH_TAXONOMY)) {
     for (const kw of keywords) {
-      if (q === kw || q.includes(kw) || kw.includes(q)) {
+      if (q === kw || hasWholeWordOrPhrase(q, kw) || (q.length >= 4 && hasWholeWordOrPhrase(kw, q))) {
         matched.add(category);
         break;
       }
@@ -124,6 +136,38 @@ export function resolveCategoriesFromKeywords(query: string): string[] {
   }
 
   return Array.from(matched);
+}
+
+const SEARCH_SYNONYM_GROUPS: string[][] = [
+  ["library", "libraries"],
+  ["storytime", "story time", "storytimes", "story times"],
+  ["book club", "book clubs", "reading group", "reading groups"],
+];
+
+/** Expand common singular/plural and spacing variants (e.g. "libraries" -> also match "library", "story time" <-> "storytime"). */
+export function expandSearchTextPatterns(rawQuery: string, specificTokens: string[]): string[] {
+  const qLower = rawQuery.trim().toLowerCase();
+  const patterns = new Set<string>();
+  if (qLower) patterns.add(`%${qLower}%`);
+
+  let matchedSynonym = false;
+  for (const group of SEARCH_SYNONYM_GROUPS) {
+    if (group.some((term) => qLower === term || hasWholeWordOrPhrase(qLower, term))) {
+      matchedSynonym = true;
+      for (const term of group) patterns.add(`%${term}%`);
+    }
+  }
+
+  if (!matchedSynonym && specificTokens.length > 0) {
+    patterns.add(`%${specificTokens[0]}%`);
+  }
+
+  // Basic English plural singularization for single-word queries ending in -ies (e.g. "libraries" -> "library", "galleries" -> "gallery")
+  if (/^[a-z]{5,}ies$/.test(qLower)) {
+    patterns.add(`%${qLower.slice(0, -3)}y%`);
+  }
+
+  return Array.from(patterns);
 }
 
 export function isPureCategoryQuery(query: string): boolean {

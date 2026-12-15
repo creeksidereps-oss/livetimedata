@@ -3,7 +3,7 @@
 // (src/lib/events/query.ts). No city-name prefix matching, no state-abbreviation heuristics.
 import { NextResponse } from "next/server";
 import { sql } from "@/lib/db";
-import { resolveCategoriesFromKeywords, isPureCategoryQuery, extractSearchTokens } from "@/lib/search-taxonomy";
+import { resolveCategoriesFromKeywords, isPureCategoryQuery, extractSearchTokens, expandSearchTextPatterns } from "@/lib/search-taxonomy";
 import { findPublicEvents, toEventDTO } from "@/lib/events/query";
 
 export const runtime = "nodejs";
@@ -55,7 +55,7 @@ export async function GET(request: Request) {
     const isPureCategory = isPureCategoryQuery(rawQuery) || (specificTokens.length === 0 && matchedCategories.length > 0);
     const phrasePattern = `%${qLower}%`;
     const specificPattern = specificTokens.length > 0 ? `%${specificTokens[0]}%` : phrasePattern;
-    const textPatterns = Array.from(new Set([phrasePattern, specificPattern]));
+    const textPatterns = expandSearchTextPatterns(rawQuery, specificTokens);
     const categoryPatterns = isPureCategory ? [phrasePattern, ...matchedCategories.map((c) => `%${c.toLowerCase()}%`)] : [];
 
     // 3. Entity lookup (scoped to the city name when one is given; entities are informational only)
