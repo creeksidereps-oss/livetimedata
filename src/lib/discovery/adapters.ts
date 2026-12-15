@@ -352,6 +352,7 @@ import {
 import {
   biblioCommonsEvents,
   civicPlusLibraryEvents,
+  communicoEvents,
   googleCalendarEmbedEvents,
   libcalEvents,
   libraryCalendarEvents,
@@ -418,16 +419,19 @@ export const ADAPTERS: Record<string, (cfg: any) => Promise<AdapterResult>> = {
   civicplus_municipal: civicPlusCalendar,
   google_calendar_embed: googleCalendarEmbedEvents,
   bibliocommons_events: biblioCommonsEvents,
+  communico_events: communicoEvents,
 };
 
 export {
   biblioCommonsEvents,
   civicPlusLibraryEvents,
+  communicoEvents,
   extractBiblioCommonsSlug,
   extractBranchAddressesFromHtml,
   extractGoogleCalendarIds,
   googleCalendarEmbedEvents,
   isCivicPlusCalendarUrl,
+  isCommunicoSite,
   isLibCalSite,
   isLibraryCalendarSite,
   libcalEvents,

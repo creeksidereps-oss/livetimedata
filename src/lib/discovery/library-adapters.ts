@@ -1225,3 +1225,136 @@ export async function biblioCommonsEvents(cfg: {
   res.notes.push(`BiblioCommons (${slug}) extracted ${res.events.length} upcoming in-person events across ${page} page(s)`);
   return res;
 }
+
+// ---------------------------------------------------------------------------
+// 6. Communico / LibNet Adapter (`communico_events`)
+// ---------------------------------------------------------------------------
+
+export function isCommunicoSite(url: string, html?: string): boolean {
+  if (/\.libnet\.info(\/|$)/i.test(url)) return true;
+  if (html && (/eeventcaldata|libnet\.info\/event\/|communico\.us|attend\.communico/i.test(html))) return true;
+  return false;
+}
+
+export async function communicoEvents(cfg: {
+  url: string;
+  html?: string;
+  monthsAhead?: number;
+  deadline?: number;
+  branches?: LibraryBranchAddress[];
+}): Promise<AdapterResult> {
+  const res: AdapterResult = { events: [], spawns: [], notes: [], pagesFetched: 0, ongoing: [] };
+  let origin = "";
+  try {
+    origin = new URL(cfg.url).origin;
+  } catch {
+    res.notes.push("invalid Communico URL");
+    return res;
+  }
+
+  let pageHtml = cfg.html || "";
+  if (!pageHtml) {
+    const r = await fetch(cfg.url, { headers: UA, signal: AbortSignal.timeout(12000) }).catch(() => null);
+    if (r && r.ok) {
+      res.pagesFetched++;
+      pageHtml = await r.text();
+    }
+  }
+
+  // Discover branch addresses from the Communico page itself or its linked parent library website
+  let branches: LibraryBranchAddress[] = cfg.branches ? [...cfg.branches] : extractBranchAddressesFromHtml(pageHtml);
+  if (branches.length < 2 && pageHtml) {
+    const parentUrls = findParentLibraryUrlsFromLibCal(pageHtml, origin);
+    const sameOriginLocs = findSameSiteLocationLinks(pageHtml, cfg.url);
+    const startUrls = [...new Set([...sameOriginLocs.slice(0, 2), ...parentUrls.slice(0, 2)])];
+    if (startUrls.length) {
+      const discovered = await discoverBranchesFromLibraryPages(startUrls, res, cfg.deadline);
+      for (const b of discovered) {
+        if (!branches.some((x) => x.address.toLowerCase() === b.address.toLowerCase())) branches.push(b);
+      }
+    }
+  }
+
+  const today = todayIso();
+  const days = Math.min(Math.max((cfg.monthsAhead ?? 3) * 30, 30), 180);
+  const reqParam = encodeURIComponent(JSON.stringify({ private: false, date: today, days, locations: [], ages: [], types: [] }));
+  const apiUrl = `${origin}/eeventcaldata?event_type=0&req=${reqParam}`;
+  const r = await fetch(apiUrl, {
+    headers: { ...UA, Accept: "application/json" },
+    signal: AbortSignal.timeout(20000),
+  }).catch(() => null);
+  res.pagesFetched++;
+
+  if (!r || !r.ok) {
+    res.notes.push(`Communico API returned ${r?.status ?? "fetch_error"}`);
+    return res;
+  }
+
+  const items: any = await r.json().catch(() => null);
+  if (!Array.isArray(items)) {
+    res.notes.push("Communico API did not return an array");
+    return res;
+  }
+
+  const seen = new Set<string>();
+  for (const item of items) {
+    if (String(item.private_event || "0") === "1" || String(item.staff_only_registration || "0") === "1") continue;
+    const title = cleanHtmlEntitiesAndTags(item.title || "");
+    if (!title || isNonEventTitle(title) || LIBRARY_ADMIN_NOISE_RE.test(title)) continue;
+
+    // Strict In-Person Only enforcement
+    const evType = String(item.event_type || "").toUpperCase();
+    const details = cleanHtmlEntitiesAndTags(item.long_description || item.description || "");
+    const locName = cleanStr(item.location || item.library || "");
+    const roomName = cleanStr(String(item.venues || "").replace(/^#/, ""));
+    if (
+      evType === "VIRTUAL" ||
+      evType === "ONLINE" ||
+      item.webinar_provider ||
+      isOnlineOrVirtualEvent(title, details, `${locName} ${roomName}`, item.url)
+    ) {
+      continue;
+    }
+
+    const startRaw = String(item.event_start || item.raw_start_time || "").trim();
+    if (!/^\d{4}-\d{2}-\d{2}/.test(startRaw)) continue;
+    const eventDate = startRaw.slice(0, 10);
+    if (eventDate < today || isClearlyPast(eventDate)) continue;
+
+    const startTime =
+      (typeof item.start_time === "string" && parseStartTime(item.start_time)) ||
+      (startRaw.length >= 16 ? format24hTime(startRaw.slice(11, 16)) : "");
+
+    const matched = matchLibraryBranch(locName, branches, `${item.library || ""} ${roomName}`);
+    const baseVenue = locName || matched?.name || "";
+    const venue = roomName && baseVenue && !baseVenue.toLowerCase().includes(roomName.toLowerCase()) ? `${baseVenue} - ${roomName}` : baseVenue || roomName;
+
+    const key = `${item.id || title}|${eventDate}|${startTime}|${venue}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+
+    const flyer = item.event_image || item.image || undefined;
+    res.events.push({
+      title,
+      details,
+      category: categorizeLibraryEvent(title, details, String(item.tags || ""), String(item.ages || "")),
+      venue,
+      startTime,
+      eventDate,
+      city: matched?.city,
+      region: matched?.region,
+      country: matched?.country,
+      address: matched?.address,
+      lat: matched?.lat,
+      lon: matched?.lon,
+      sourceUrl: `${origin}/events`,
+      officialInfoUrl: typeof item.url === "string" && item.url.startsWith("http") ? item.url : `${origin}/events`,
+      eventFlyerUrl: typeof flyer === "string" && /^https?:\/\//i.test(flyer) ? flyer : undefined,
+      strategy: "adapter_communico",
+      locationProvenance: matched ? "venue_site" : undefined,
+    });
+  }
+
+  res.notes.push(`Communico extracted ${res.events.length} upcoming in-person events (${branches.length} branches mapped)`);
+  return res;
+}

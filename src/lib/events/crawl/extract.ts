@@ -43,10 +43,12 @@ import {
   usChessTournaments,
   biblioCommonsEvents,
   civicPlusLibraryEvents,
+  communicoEvents,
   extractBiblioCommonsSlug,
   extractGoogleCalendarIds,
   googleCalendarEmbedEvents,
   isCivicPlusCalendarUrl,
+  isCommunicoSite,
   isLibCalSite,
   isLibraryCalendarSite,
   libcalEvents,
@@ -619,6 +621,12 @@ async function parseOnePage(
       } catch (err: any) { console.error(`[BIBLIOCOMMONS_CRAWL_ERROR] ${err.message}`); }
     }
   }
+  if (!events.length && network && opts.firstPage && isCommunicoSite(url, body)) {
+    try {
+      const r = await communicoEvents({ url, html: body, monthsAhead: Math.min(opts.horizonMonths ?? 3, 6), deadline: opts.deadline });
+      use("adapter_communico", r.events);
+    } catch (err: any) { console.error(`[COMMUNICO_CRAWL_ERROR] ${err.message}`); }
+  }
   if (!events.length && network && opts.firstPage && isCivicPlusCalendarUrl(url, body)) {
     try {
       const r = await civicPlusLibraryEvents({ url, html: body });
@@ -817,6 +825,7 @@ export async function extractFromContent(
       s === "adapter_civicplus" ||
       s === "adapter_google_calendar" ||
       s === "adapter_bibliocommons" ||
+      s === "adapter_communico" ||
       s === "sitemap"
   );
   const pagination = findPaginationLinks($, url).filter(withinHorizon);
@@ -921,7 +930,8 @@ export async function extractFromContent(
       s === "adapter_librarycalendar" ||
       s === "adapter_civicplus" ||
       s === "adapter_google_calendar" ||
-      s === "adapter_bibliocommons"
+      s === "adapter_bibliocommons" ||
+      s === "adapter_communico"
   );
   const subUrls = new Set<string>();
   if (!isWholeSiteAdapter && (events.length || venueCount || (isRoot && hubLinks.length > 0)) && pageClass !== "article") {

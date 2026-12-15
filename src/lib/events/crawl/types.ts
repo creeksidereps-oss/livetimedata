@@ -31,7 +31,8 @@ export type ExtractionStrategy =
   | "adapter_librarycalendar"
   | "adapter_civicplus"
   | "adapter_google_calendar"
-  | "adapter_bibliocommons";
+  | "adapter_bibliocommons"
+  | "adapter_communico";
 
 export interface ExtractedEvent {
   title: string;
