@@ -410,3 +410,105 @@ export async function resolveCandidate(candidate: EntityLookupCandidate): Promis
     ok: true,
   };
 }
+
+/**
+ * High-throughput batch resolver ($0 Google Search Grounding spend):
+ *   1. MusicBrainz / Wikidata / DuckDuckGo in parallel across the batch
+ *   2. Batched Gemini Parametric Memory (1 call per 30 misses instead of 1 per entity)
+ *   3. Option A HTTP 200 verification & calendar discovery in parallel
+ */
+export async function resolveCandidatesBatch(
+  candidates: EntityLookupCandidate[],
+  opts: { concurrency?: number; deadline?: number } = {}
+): Promise<Map<number | string, ResolutionResult>> {
+  const results = new Map<number | string, ResolutionResult>();
+  if (candidates.length === 0) return results;
+
+  const concurrency = Math.max(1, opts.concurrency ?? 15);
+  const deadline = opts.deadline;
+  const keyOf = (c: EntityLookupCandidate, idx: number) => c.id ?? idx;
+
+  const runPool = async <T>(items: T[], limit: number, fn: (item: T) => Promise<void>) => {
+    let i = 0;
+    const workers = Array.from({ length: Math.min(items.length, limit) }, async () => {
+      while (i < items.length) {
+        if (deadline && Date.now() > deadline) return;
+        const item = items[i++];
+        try { await fn(item); } catch { /* isolated per item */ }
+      }
+    });
+    await Promise.all(workers);
+  };
+
+  // Phase 1: Free open APIs (MusicBrainz -> Wikidata -> DuckDuckGo) in parallel
+  const foundUrls = new Map<number | string, { candidate: EntityLookupCandidate; url: string; method: ResolutionResult["method"]; confidence: ResolutionResult["confidence"] }>();
+  const missed: Array<{ key: number | string; candidate: EntityLookupCandidate }> = [];
+
+  await runPool(candidates.map((candidate, idx) => ({ key: keyOf(candidate, idx), candidate })), concurrency, async ({ key, candidate }) => {
+    const locStr = [candidate.city, candidate.state].filter(Boolean).join(", ");
+    let url: string | undefined;
+    let method: ResolutionResult["method"];
+    let confidence: ResolutionResult["confidence"] = "none";
+
+    if (candidate.type === "performer") {
+      const mb = await resolveViaMusicBrainz(candidate.name);
+      if (mb?.url) { url = mb.url; method = "musicbrainz"; confidence = mb.confidence; }
+    }
+    if (!url) {
+      const wd = await resolveViaWikidata(candidate.name, locStr);
+      if (wd?.url) { url = wd.url; method = "wikidata"; confidence = wd.confidence; }
+    }
+    if (!url) {
+      const ddg = await resolveViaDuckDuckGo(candidate.name, locStr);
+      if (ddg?.url) { url = ddg.url; method = "duckduckgo"; confidence = ddg.confidence; }
+    }
+
+    if (url) foundUrls.set(key, { candidate, url, method, confidence });
+    else missed.push({ key, candidate });
+  });
+
+  // Phase 2: Batch Gemini Parametric Memory (NO search tools, chunks of 30) for misses
+  if (missed.length > 0 && (!deadline || Date.now() < deadline)) {
+    for (let i = 0; i < missed.length; i += 30) {
+      if (deadline && Date.now() > deadline) break;
+      const chunk = missed.slice(i, i + 30);
+      const gpMap = await resolveBatchViaGemini(chunk.map((x) => x.candidate));
+      for (const { key, candidate } of chunk) {
+        const gp = gpMap.get(key);
+        if (gp?.url) {
+          foundUrls.set(key, { candidate, url: gp.url, method: "gemini_parametric", confidence: gp.confidence });
+        } else {
+          results.set(key, { candidate, confidence: "none", ok: false, reason: "No candidate URL found across any resolver source" });
+        }
+      }
+    }
+  }
+
+  // Phase 3: Option A HTTP 200 verification & calendar link discovery in parallel
+  const toVerify = [...foundUrls.entries()];
+  await runPool(toVerify, concurrency, async ([key, item]) => {
+    const verification = await verifyAndDiscoverCalendar(item.url);
+    if (!verification.ok) {
+      results.set(key, {
+        candidate: item.candidate,
+        foundUrl: item.url,
+        method: item.method,
+        confidence: item.confidence,
+        ok: false,
+        reason: `Verification failed: ${verification.error || "HTTP error"}`,
+      });
+    } else {
+      results.set(key, {
+        candidate: item.candidate,
+        foundUrl: item.url,
+        verifiedUrl: verification.rootUrl,
+        calendarUrl: verification.calendarUrl,
+        method: item.method,
+        confidence: item.confidence,
+        ok: true,
+      });
+    }
+  });
+
+  return results;
+}

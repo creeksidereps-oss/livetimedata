@@ -255,6 +255,28 @@ async function main() {
   eq("saffire: detected from the page build", isSaffireSite(`<script src="https://cdn.saffire.com/js/app.js"></script>`), true);
   eq("saffire: other sites not", isSaffireSite(`<script src="/wp-content/x.js"></script>`), false);
 
+  // 5. Multilingual calendar date-pagination traps (e.g. castine-en-plaine.fr ?annee=1920&mois=10)
+  const curY = new Date().getUTCFullYear();
+  eq("pagingInfo: French past year (?annee=1920&mois=10) is paged + past",
+    { paged: pagingInfo("https://www.castine-en-plaine.fr/evenements/agenda/?annee=1920&mois=10").paged,
+      past: pagingInfo("https://www.castine-en-plaine.fr/evenements/agenda/?annee=1920&mois=10").past },
+    { paged: true, past: true });
+  eq("pagingInfo: French out-of-range month (?annee=Y&mois=13 / mois=0) is paged + past",
+    [pagingInfo(`https://example.fr/agenda/?annee=${curY}&mois=13`).past, pagingInfo(`https://example.fr/agenda/?annee=${curY}&mois=0`).past],
+    [true, true]);
+  eq("pagingInfo: German past year (?jahr=2020&monat=6) is paged + past",
+    { paged: pagingInfo("https://example.de/termine/?jahr=2020&monat=6").paged,
+      past: pagingInfo("https://example.de/termine/?jahr=2020&monat=6").past },
+    { paged: true, past: true });
+  eq("pagingInfo: Spanish past year (?ano=2022&mes=5) is paged + past",
+    { paged: pagingInfo("https://example.es/eventos/?ano=2022&mes=5").paged,
+      past: pagingInfo("https://example.es/eventos/?ano=2022&mes=5").past },
+    { paged: true, past: true });
+  eq("pagingInfo: French valid upcoming month (?annee=Y&mois=1) is paged + NOT past",
+    { paged: pagingInfo(`https://example.fr/agenda/?annee=${Y}&mois=1`).paged,
+      past: pagingInfo(`https://example.fr/agenda/?annee=${Y}&mois=1`).past },
+    { paged: true, past: false });
+
   console.log(`\n${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);
 }

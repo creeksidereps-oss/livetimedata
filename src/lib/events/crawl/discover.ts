@@ -84,9 +84,12 @@ export function findHubLinks($: CheerioAPI, pageUrl: string, eventUrls: Set<stri
   return [...out];
 }
 
-// Query keys that page through one listing, and keys that pick a date / month of one calendar.
+// Query keys that page through one listing, and keys that pick a date / month of one calendar (multilingual).
 const PAGE_KEYS = /^(page|pg|paged|ao_pg|p|pagenum|page_num|pagenumber|tribe_paged|sf_paged|_page|offset|skip|start_index|startindex|posts_per_page|per_page|perpage)$/i;
-const DATE_KEYS = /^(month|mon|m|year|yr|y|date|day|d|week|wk|start|start_date|startdate|end|end_date|enddate|from|to|ym|yearmonth|cal|calendar|calender|cal_month|cal_year|calmonth|calyear|ao_month|ao_year|event_month|event_year|eventmonth|eventyear|cal_m|cal_y|em|ey|tribe-bar-date|eventdate|eventdisplay|view_date|viewdate|selected_date|mode|datefrom|dateto|date_from|date_to|startdt|enddt)$/i;
+const YEAR_KEYS = /^(year|yr|y|cal_year|calyear|ao_year|event_year|eventyear|cal_y|ey|annee|ann[eé]e|jahr|ano|a[nñ]o|anno|jaar|aar|rok)$/i;
+const MONTH_KEYS = /^(month|mon|m|cal_month|calmonth|ao_month|event_month|eventmonth|cal_m|em|mois|monat|mes|mese|maand|maned|maaned|miesiac)$/i;
+const DAY_KEYS = /^(day|d|jour|tag|dia|d[ií]a|giorno|dag)$/i;
+const DATE_KEYS = /^(month|mon|m|year|yr|y|date|day|d|week|wk|start|start_date|startdate|end|end_date|enddate|from|to|ym|yearmonth|cal|calendar|calender|cal_month|cal_year|calmonth|calyear|ao_month|ao_year|event_month|event_year|eventmonth|eventyear|cal_m|cal_y|em|ey|tribe-bar-date|eventdate|eventdisplay|view_date|viewdate|selected_date|mode|datefrom|dateto|date_from|date_to|startdt|enddt|annee|ann[eé]e|mois|jour|semaine|jahr|monat|tag|woche|datum|ano|a[nñ]o|anno|mes|mese|dia|d[ií]a|giorno|fecha|data|semana|settimana|jaar|maand|dag|aar|maned|maaned|rok|miesiac)$/i;
 
 /**
  * Page / date settings carried by a URL (query keys or /page/N/ path).
@@ -98,9 +101,10 @@ export function pagingInfo(url: string): { paged: boolean; past: boolean; dated?
   try { u = new URL(url); } catch { return { paged: false, past: false }; }
   let paged = /\/page\/\d+\/?$/i.test(u.pathname);
   let year: number | undefined, month: number | undefined, day: number | undefined;
+  let invalidDateParam = false;
   for (const [k, v] of u.searchParams.entries()) {
     if (PAGE_KEYS.test(k)) paged = true;
-    const isoLike = v.match(/^(\d{4})-(\d{1,2})(?:-(\d{1,2}))?$/);
+    const isoLike = v.match(/^(\d{4})[-/](\d{1,2})(?:[-/](\d{1,2}))?$/);
     if (!DATE_KEYS.test(k)) {
       // Catch any unrecognised date-picker query param (e.g. ?calender=2215-04 or ?datum=1836-06)
       if (isoLike && +isoLike[2] >= 1 && +isoLike[2] <= 12) {
@@ -112,14 +116,20 @@ export function pagingInfo(url: string): { paged: boolean; past: boolean; dated?
       continue;
     }
     paged = true;
-    const full = v.match(/^(\d{4})-(\d{1,2})(?:-(\d{1,2}))?/);
+    const full = v.match(/^(\d{4})[-/](\d{1,2})(?:[-/](\d{1,2}))?/);
     if (full) { year = +full[1]; month = +full[2]; day = full[3] ? +full[3] : undefined; continue; }
-    if (/^(year|yr|y|cal_year|calyear|ao_year|event_year|eventyear|cal_y|ey)$/i.test(k) && /^\d{4}$/.test(v)) year = +v;
-    else if (/^(month|mon|m|cal_month|calmonth|ao_month|event_month|eventmonth|cal_m|em)$/i.test(k) && /^\d{1,2}$/.test(v)) month = +v;
+    if (YEAR_KEYS.test(k) && /^\d{4}$/.test(v)) year = +v;
+    else if (MONTH_KEYS.test(k) && /^\d{1,2}$/.test(v)) {
+      month = +v;
+      if (month < 1 || month > 12) invalidDateParam = true;
+    }
     else if (/^(ym|yearmonth)$/i.test(k)) { const m = v.match(/^(\d{4})-?(\d{2})$/); if (m) { year = +m[1]; month = +m[2]; } }
-    else if (/^(day|d)$/i.test(k) && /^\d{1,2}$/.test(v)) day = +v;
+    else if (DAY_KEYS.test(k) && /^\d{1,2}$/.test(v)) {
+      day = +v;
+      if (day < 1 || day > 31) invalidDateParam = true;
+    }
   }
-  let past = false;
+  let past = invalidDateParam;
   if (year) {
     const now = new Date();
     const curY = now.getUTCFullYear(), curM = now.getUTCMonth() + 1, curD = now.getUTCDate();

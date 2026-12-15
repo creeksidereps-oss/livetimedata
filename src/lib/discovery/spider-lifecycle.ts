@@ -27,10 +27,12 @@
 
 import { sql } from "@vercel/postgres";
 import { crawlUrl, ingestCrawledEvents, type UrlCrawlResult } from "@/lib/events/crawl";
+import { canonicalUrl, pagingInfo } from "@/lib/events/crawl/discover";
+import { isValidCalendarSourceUrl } from "@/lib/events/crawl/helpers";
 import { spawnSource } from "@/lib/events/crawl/ingest";
 import { looksLikeStreetAddress, type VenueVerifier } from "@/lib/events/crawl/venueLocation";
 import { resolveLocation } from "@/lib/events/location/resolveLocation";
-import { resolveCandidate, isResolvableEntity } from "./entity-resolver";
+import { resolveCandidatesBatch, isResolvableEntity } from "./entity-resolver";
 
 export type LifecycleStats = {
   sourcesCrawled: number;
@@ -122,18 +124,38 @@ async function claimDueSources(limit: number): Promise<SourceRow[]> {
   return rows as SourceRow[];
 }
 
-/** Claim unfinished pagination pages left over by earlier runs. */
+/** Claim unfinished pagination pages left over by earlier runs (index-bounded via crawl_frontier_pending_idx). */
 async function claimFrontierPages(limit: number): Promise<{ id: number; source_id: number; url: string; attempts: number }[]> {
+  // Fast bounded recovery for any rows stranded in 'running' from a crashed worker (>30 min old).
+  await sql.query(
+    `UPDATE crawl_frontier
+     SET status = 'pending', updated_at = NOW()
+     WHERE id IN (
+       SELECT id FROM crawl_frontier
+       WHERE status = 'running' AND updated_at < NOW() - interval '30 minutes'
+       LIMIT 100
+     )`
+  );
+
+  // Pull a bounded slice of newest pending rows using the (status, created_at) btree index so this
+  // stays <100ms even if crawl_frontier grows large, then deduplicate 1 active page per domain.
+  const scanWindow = Math.max(limit * 200, 15000);
   const { rows } = await sql.query(
-    `WITH candidates AS (
+    `WITH raw_pending AS (
+       SELECT id, url, created_at, attempts
+       FROM crawl_frontier
+       WHERE status = 'pending'
+       ORDER BY created_at DESC
+       LIMIT $3
+     ),
+     candidates AS (
        SELECT id,
               ROW_NUMBER() OVER (
                 PARTITION BY regexp_replace(lower(substring(url from 'https?://([^/:]+)')), '^www\\.', '')
-                ORDER BY created_at ASC
+                ORDER BY created_at DESC
               ) AS domain_rn
-       FROM crawl_frontier
-       WHERE (status = 'pending' OR (status = 'running' AND updated_at < NOW() - interval '30 minutes'))
-         AND attempts < $1
+       FROM raw_pending
+       WHERE attempts < $1
      ),
      batch AS (
        SELECT id FROM candidates WHERE domain_rn = 1 LIMIT $2
@@ -142,8 +164,9 @@ async function claimFrontierPages(limit: number): Promise<{ id: number; source_i
      SET status = 'running', attempts = attempts + 1, updated_at = NOW()
      FROM batch
      WHERE f.id = batch.id
+       AND f.status = 'pending'
      RETURNING f.id, f.source_id, f.url, f.attempts`,
-    [MAX_FAILS, limit]
+    [MAX_FAILS, limit, scanWindow]
   );
   return rows as any;
 }
@@ -329,18 +352,18 @@ async function crawlOneSource(src: SourceRow, stats: LifecycleStats, deadline: n
          last_fetch_status = $4, page_class = $5, handler_queue = $6, status = $7,
          venue_location = COALESCE($8::jsonb, venue_location), venue_location_status = COALESCE($9, venue_location_status),
          name = CASE WHEN parent_source_id IS NOT NULL AND $10::text IS NOT NULL THEN $10 ELSE name END,
-         phase = 'recrawl',
-         next_scrape_due = CASE WHEN $3::boolean THEN NOW() + interval '1 hour' ELSE NOW() + make_interval(days => $2::int) END,
-         updated_at = NOW() WHERE id = $1`,
-      [src.id, src.scrape_interval_days || DEFAULT_INTERVAL_DAYS, r.retryNeeded, crawl.fetchStatus, crawl.pageClass, crawl.handlerQueue || null, status,
-       crawl.siteVenues?.length ? JSON.stringify({ venues: crawl.siteVenues, checkedAt: new Date().toISOString() }) : null,
-       crawl.venueLocationStatus || null, crawl.pageTitle ? crawl.pageTitle.slice(0, 200) : null]
-    );
-    stats.sourcesCrawled++;
-    log(`#${src.id} ${src.name || src.url}: ${crawl.events.length} found [${crawl.strategies.join(",") || "none"}] class=${crawl.pageClass}` +
-      `${crawl.venueLocationStatus ? ` venue_loc=${crawl.venueLocationStatus}` : ""}, ${r.ingested} new${r.outcomeSummary ? ` (${r.outcomeSummary})` : ""}, ` +
-      `${venueCount} venues, ${r.entitySpawned} entity + ${r.hubsSpawned} hub spiders spawned${crawl.paginationUrls.length ? `, ${crawl.paginationUrls.length} pages to frontier` : ""}` +
-      `${problem ? `, -> problem queue (${problem})` : ""}${r.retryNeeded ? ", geocoder unavailable -> retry in 1h" : ""}`);
+          phase = 'recrawl',
+          next_scrape_due = CASE WHEN $3::boolean THEN NOW() + interval '4 hours' ELSE NOW() + make_interval(days => $2::int) END,
+          updated_at = NOW() WHERE id = $1`,
+       [src.id, src.scrape_interval_days || DEFAULT_INTERVAL_DAYS, r.retryNeeded, crawl.fetchStatus, crawl.pageClass, crawl.handlerQueue || null, status,
+        crawl.siteVenues?.length ? JSON.stringify({ venues: crawl.siteVenues, checkedAt: new Date().toISOString() }) : null,
+        crawl.venueLocationStatus || null, crawl.pageTitle ? crawl.pageTitle.slice(0, 200) : null]
+     );
+     stats.sourcesCrawled++;
+     log(`#${src.id} ${src.name || src.url}: ${crawl.events.length} found [${crawl.strategies.join(",") || "none"}] class=${crawl.pageClass}` +
+       `${crawl.venueLocationStatus ? ` venue_loc=${crawl.venueLocationStatus}` : ""}, ${r.ingested} new${r.outcomeSummary ? ` (${r.outcomeSummary})` : ""}, ` +
+       `${venueCount} venues, ${r.entitySpawned} entity + ${r.hubsSpawned} hub spiders spawned${crawl.paginationUrls.length ? `, ${crawl.paginationUrls.length} pages to frontier` : ""}` +
+       `${problem ? `, -> problem queue (${problem})` : ""}${r.retryNeeded ? ", geocoder unavailable -> retry in 4h" : ""}`);
   } catch (err: any) {
     stats.sourcesFailed++;
     const msg = String(err?.message || err).slice(0, 1000);
@@ -392,71 +415,132 @@ async function runWithPacer<T>(items: T[], limit: number, fn: (item: T) => Promi
 }
 
 /**
- * Automatically drain a batch of pending rows from spider_lookup_needed on each generation ($0 Google spend).
- * Runs through the 4-step resolver: MusicBrainz -> Wikidata -> DuckDuckGo -> Gemini Parametric -> HTTP 200 verify.
+ * Automatically drain a batch of distinct pending entities from spider_lookup_needed ($0 Google spend).
+ * Deduplicates by (entity_type, LOWER(TRIM(entity_name))), runs MusicBrainz/Wikidata/DuckDuckGo + batched
+ * Gemini Parametric Memory + parallel Option A HTTP 200 verification, marks all sibling rows in one shot,
+ * and inserts ONLY genuinely new calendar URLs (ON CONFLICT DO NOTHING so existing/problem sources never loop).
  */
-async function drainSpiderLookupNeeded(limit: number = 20, stats: LifecycleStats, log: (m: string) => void, deadline?: number) {
+async function drainSpiderLookupNeeded(
+  limit: number = 50,
+  stats: LifecycleStats,
+  log: (m: string) => void,
+  deadline?: number,
+  concurrency: number = 15
+): Promise<{ claimed: number; resolved: number; spawned: number }> {
+  let claimed = 0, resolved = 0, spawned = 0;
   try {
     const { rows } = await sql.query(
-      `SELECT id, entity_name, entity_type, city_name, state_name, sample_event_title, found_on_source_id
-       FROM spider_lookup_needed
-       WHERE status = 'pending'
-       ORDER BY times_seen DESC
-       LIMIT $1
-       FOR UPDATE SKIP LOCKED`,
+      `WITH picked AS (
+         SELECT DISTINCT ON (entity_type, LOWER(TRIM(entity_name)))
+                id, entity_name, entity_type, city_name, state_name, sample_event_title, found_on_source_id, times_seen
+         FROM spider_lookup_needed
+         WHERE status = 'pending'
+            OR (status = 'resolving' AND last_seen_at < NOW() - interval '30 minutes')
+         ORDER BY entity_type, LOWER(TRIM(entity_name)), times_seen DESC, id ASC
+       ),
+       batch AS (
+         SELECT id FROM picked
+         ORDER BY times_seen DESC, id ASC
+         LIMIT $1
+       )
+       UPDATE spider_lookup_needed sln
+       SET status = 'resolving', last_seen_at = NOW()
+       FROM batch
+       WHERE sln.id = batch.id
+         AND (sln.status = 'pending' OR (sln.status = 'resolving' AND sln.last_seen_at < NOW() - interval '30 minutes'))
+       RETURNING sln.id, sln.entity_name, sln.entity_type, sln.city_name, sln.state_name, sln.sample_event_title, sln.found_on_source_id`,
       [limit]
     );
 
-    if (rows.length === 0) return;
+    claimed = rows.length;
+    if (rows.length === 0) return { claimed: 0, resolved: 0, spawned: 0 };
 
-    await runWithPacer(rows, 5, async (row) => {
-      if (deadline && Date.now() > deadline) return;
+    const resolvable: any[] = [];
+    for (const row of rows) {
       if (!isResolvableEntity(row.entity_name)) {
-        await sql.query(`UPDATE spider_lookup_needed SET status = 'skipped_generic', last_seen_at = NOW() WHERE id = $1`, [row.id]);
-        return;
+        await sql.query(
+          `UPDATE spider_lookup_needed
+           SET status = 'skipped_generic', last_seen_at = NOW()
+           WHERE entity_type = $1 AND LOWER(TRIM(entity_name)) = LOWER(TRIM($2)) AND status IN ('pending', 'resolving')`,
+          [row.entity_type, row.entity_name]
+        );
+      } else {
+        resolvable.push(row);
+      }
+    }
+
+    if (resolvable.length === 0) return { claimed, resolved: 0, spawned: 0 };
+
+    const batchResults = await resolveCandidatesBatch(
+      resolvable.map((row) => ({
+        id: row.id,
+        name: row.entity_name,
+        type: row.entity_type,
+        city: row.city_name || null,
+        state: row.state_name || null,
+        sampleEventTitle: row.sample_event_title || null,
+      })),
+      { concurrency, deadline }
+    );
+
+    const unreachedIds: number[] = [];
+    for (const row of resolvable) {
+      const res = batchResults.get(row.id);
+      if (!res) {
+        unreachedIds.push(row.id);
+        continue;
       }
 
-      try {
-        const res = await resolveCandidate({
-          id: row.id,
-          name: row.entity_name,
-          type: row.entity_type,
-          city: row.city_name || null,
-          state: row.state_name || null,
-          sampleEventTitle: row.sample_event_title || null,
-        });
+      const cleanUrl = res.ok && res.calendarUrl ? canonicalUrl(res.calendarUrl) : null;
+      const validUrl = cleanUrl && isValidCalendarSourceUrl(cleanUrl) && !pagingInfo(cleanUrl).paged ? cleanUrl : null;
 
-        if (res.ok && res.calendarUrl) {
-          const cityName = row.entity_type === "performer" ? null : row.city_name || null;
-          const stateName = row.entity_type === "performer" ? null : row.state_name || null;
+      if (validUrl) {
+        resolved++;
+        const ins = await sql.query(
+          `INSERT INTO sources (url, name, source_type, city_name, state_name, status, scrape_interval_days, scrape_horizon_months,
+                                next_scrape_due, phase, parent_source_id, created_at, updated_at)
+           VALUES ($1, $2, $3, NULL, NULL, 'active', 30, 12, NOW(), 'discovery', $4, NOW(), NOW())
+           ON CONFLICT (url) DO NOTHING`,
+          [validUrl, row.entity_name.slice(0, 200), row.entity_type, row.found_on_source_id || null]
+        );
 
-          await sql.query(
-            `INSERT INTO sources (url, name, source_type, city_name, state_name, status, scrape_interval_days, scrape_horizon_months,
-                                  next_scrape_due, phase, parent_source_id, created_at, updated_at)
-             VALUES ($1, $2, $3, $4, $5, 'active', 30, 12, NOW(), 'discovery', $6, NOW(), NOW())
-             ON CONFLICT (url) DO UPDATE SET status = 'active', next_scrape_due = NOW(), updated_at = NOW()`,
-            [res.calendarUrl, row.entity_name.slice(0, 200), row.entity_type, cityName, stateName, row.found_on_source_id || null]
-          );
+        await sql.query(
+          `UPDATE spider_lookup_needed
+           SET status = 'resolved', resolved_url = $1, resolved_at = NOW(), resolve_method = $2
+           WHERE entity_type = $3 AND LOWER(TRIM(entity_name)) = LOWER(TRIM($4)) AND status IN ('pending', 'resolving')`,
+          [validUrl, res.method || "auto_resolver", row.entity_type, row.entity_name]
+        );
 
-          await sql.query(
-            `UPDATE spider_lookup_needed
-             SET status = 'resolved', resolved_url = $1, resolved_at = NOW(), resolve_method = $2
-             WHERE id = $3`,
-            [res.calendarUrl, res.method || "auto_resolver", row.id]
-          );
-
+        const isNew = (ins.rowCount ?? 0) > 0;
+        if (isNew) {
+          spawned++;
           stats.entitySourcesSpawned++;
-          log(`[auto-resolver] Resolved ${row.entity_name} (${row.entity_type}) via ${res.method} -> ${res.calendarUrl}`);
-        } else {
-          await sql.query(`UPDATE spider_lookup_needed SET status = 'unresolved', last_seen_at = NOW() WHERE id = $1`, [row.id]);
+          log(`[auto-resolver] Spawned ${row.entity_name} (${row.entity_type}) via ${res.method} -> ${validUrl}`);
         }
-      } catch {
-        await sql.query(`UPDATE spider_lookup_needed SET status = 'unresolved', last_seen_at = NOW() WHERE id = $1`, [row.id]);
+      } else {
+        await sql.query(
+          `UPDATE spider_lookup_needed
+           SET status = 'unresolved', last_seen_at = NOW()
+           WHERE entity_type = $1 AND LOWER(TRIM(entity_name)) = LOWER(TRIM($2)) AND status IN ('pending', 'resolving')`,
+          [row.entity_type, row.entity_name]
+        );
       }
-    });
+    }
+
+    if (unreachedIds.length > 0) {
+      await sql.query(
+        `UPDATE spider_lookup_needed SET status = 'pending' WHERE id = ANY($1::int[]) AND status = 'resolving'`,
+        [unreachedIds]
+      );
+    }
+
+    if (claimed > 0) {
+      log(`[auto-resolver] batch: ${claimed} distinct entities checked, ${resolved} verified, ${spawned} new spiders spawned${unreachedIds.length ? `, ${unreachedIds.length} returned to pending` : ""}`);
+    }
   } catch (err: any) {
     log(`[auto-resolver] Warning: ${err?.message || err}`);
   }
+  return { claimed, resolved, spawned };
 }
 
 /** Fast, non-blocking spider_runs insert (uses pg_class estimate for massive crawl_frontier table). */
@@ -528,9 +612,9 @@ export async function runLifecycleRound(opts: {
   await ensureLifecycleSchema();
 
   try {
-    // Drain a bounded batch of pending spider_lookup_needed entities up front (parallel x5, capped at 45s)
-    // so new venues continuously flow into discovery even when crawl waves are heavy.
-    await drainSpiderLookupNeeded(20, stats, log, Math.min(startDeadline, started + 45_000));
+    // Up-front batch from spider_lookup_needed (parallel x15, batched Gemini parametric, $0 Google Search)
+    // so new venues & performers continuously enter discovery even during heavy crawl waves.
+    await drainSpiderLookupNeeded(50, stats, log, Math.min(startDeadline, started + 45_000), 15);
 
     // CONTINUOUS CASCADE LOOP:
     // Stop starting new waves at startDeadline (7 min) so in-flight crawls always finish before Vercel's 800s timeout.
@@ -561,11 +645,22 @@ export async function runLifecycleRound(opts: {
             [unexecuted]
           );
         }
+
+        // If this wave was thin (<15 due domains), proactively refill discovery from spider_lookup_needed
+        // so the waterfall expands instead of stalling on 1-2 leftover domains.
+        if (dueSources.length < 15 && Date.now() < startDeadline - 45_000) {
+          await drainSpiderLookupNeeded(60, stats, log, Math.min(startDeadline, Date.now() + 35_000), 15);
+        }
       }
 
-      // If no entity sources were due in this wave, check frontier pages
+      // If no entity sources were due in this wave, first feed the waterfall from spider_lookup_needed;
+      // only fall through to frontier pages once the pending lookup backlog is drained.
       if (dueSources.length === 0) {
-        const frontierPages = await claimFrontierPages(15);
+        const refill = await drainSpiderLookupNeeded(80, stats, log, Math.min(startDeadline, Date.now() + 60_000), 15);
+        if (refill.claimed > 0) {
+          continue;
+        }
+        const frontierPages = await claimFrontierPages(inFlightLimit);
         if (frontierPages.length > 0 && Date.now() < startDeadline) {
           await runWithPacer(frontierPages, inFlightLimit, async (page) => {
             if (Date.now() > deadline) return;
