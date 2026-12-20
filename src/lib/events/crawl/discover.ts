@@ -64,18 +64,52 @@ export function isListingShaped(url: string): boolean {
 }
 
 const FACET_FILTER_RE = /(?:^|[&?])(f|facet|facets|filter|filters)(?:\[|%5b)\d*(?:\]|%5d)=/i;
-const VIEW_VARIANT_RE = /(?:^|[&?])(print=true|path=general|shortcode=|event_types(?:\[|%5b))/i;
+const VIEW_VARIANT_RE = /(?:^|[&?])(print=true|path=general|shortcode=|event_types(?:\[|%5b)|chash=)/i;
+const FILTER_KEY_SUFFIX_RE = /(?:^|[_-])(month|year|date|day|week|filter|filters|facet|facets|sort|orderby|order_by|limit|view|display|chash|months|years)$/i;
+
+/**
+ * True if a URL carries combinatorial / multi-select filter, facet, sort, or cache-hash query parameters
+ * (e.g. ?eventstart_month=April,December, ?f=a,b, ?genre=1,2,3, ?cHash=...) that produce duplicate/combinatorial
+ * subsets of a base calendar rather than a distinct recurring source.
+ */
+export function isCombinatorialFilterUrl(url: string): boolean {
+  if (FACET_FILTER_RE.test(url) || VIEW_VARIANT_RE.test(url)) return true;
+  let u: URL;
+  try { u = new URL(url); } catch { return false; }
+  if (!u.search) return false;
+  const isCivicPlusCidOnly = /\/calendar\.aspx$/i.test(u.pathname) && [...u.searchParams.keys()].every((k) => /^cid$/i.test(k));
+  if (isCivicPlusCidOnly) return false;
+  for (const [k, v] of u.searchParams.entries()) {
+    // Multi-select checkbox / tag lists (comma or pipe separated values -> 2^N or N! permutations)
+    if (v.includes(",") || v.includes("|")) return true;
+    // Any prefixed/suffixed date, filter, facet, sort, limit, or view parameter
+    if (FILTER_KEY_SUFFIX_RE.test(k)) return true;
+  }
+  return false;
+}
+
+function basePathOf(url: string): string {
+  try {
+    const u = new URL(url);
+    return `${u.origin.toLowerCase()}${u.pathname.replace(/\/+$/, "").toLowerCase()}`;
+  } catch {
+    return "";
+  }
+}
 
 /** Same-site listing pages linked from this page (candidate hub spiders). */
 export function findHubLinks($: CheerioAPI, pageUrl: string, eventUrls: Set<string>): string[] {
   const self = canonicalUrl(pageUrl);
+  const selfBase = basePathOf(self || pageUrl);
   const out = new Set<string>();
   $("a[href]").each((_, a) => {
     const href = $(a).attr("href") || "";
     if (/^(mailto:|tel:|javascript:|#)/i.test(href)) return;
     const c = canonicalUrl(href, pageUrl);
     if (!c || c === self || eventUrls.has(c)) return;
-    if (FACET_FILTER_RE.test(c) || VIEW_VARIANT_RE.test(c)) return;
+    if (isCombinatorialFilterUrl(c)) return;
+    // Any query-string variant on the exact same pathname is a filter/sort/view of THIS calendar, never a new hub.
+    if (c.includes("?") && selfBase && basePathOf(c) === selfBase) return;
     if (!isSameSite(c, pageUrl) || !isValidCalendarSourceUrl(c) || !isListingShaped(c)) return;
     // A link with page or date settings is the same calendar's next/previous page, never a new source.
     if (pagingInfo(c).paged) return;
@@ -86,10 +120,10 @@ export function findHubLinks($: CheerioAPI, pageUrl: string, eventUrls: Set<stri
 
 // Query keys that page through one listing, and keys that pick a date / month of one calendar (multilingual).
 const PAGE_KEYS = /^(page|pg|paged|ao_pg|p|pagenum|page_num|pagenumber|tribe_paged|sf_paged|_page|offset|skip|start_index|startindex|posts_per_page|per_page|perpage)$/i;
-const YEAR_KEYS = /^(year|yr|y|cal_year|calyear|ao_year|event_year|eventyear|cal_y|ey|annee|ann[eé]e|jahr|ano|a[nñ]o|anno|jaar|aar|rok)$/i;
-const MONTH_KEYS = /^(month|mon|m|cal_month|calmonth|ao_month|event_month|eventmonth|cal_m|em|mois|monat|mes|mese|maand|maned|maaned|miesiac)$/i;
-const DAY_KEYS = /^(day|d|jour|tag|dia|d[ií]a|giorno|dag)$/i;
-const DATE_KEYS = /^(month|mon|m|year|yr|y|date|day|d|week|wk|start|start_date|startdate|end|end_date|enddate|from|to|ym|yearmonth|cal|calendar|calender|cal_month|cal_year|calmonth|calyear|ao_month|ao_year|event_month|event_year|eventmonth|eventyear|cal_m|cal_y|em|ey|tribe-bar-date|eventdate|eventdisplay|view_date|viewdate|selected_date|mode|datefrom|dateto|date_from|date_to|startdt|enddt|annee|ann[eé]e|mois|jour|semaine|jahr|monat|tag|woche|datum|ano|a[nñ]o|anno|mes|mese|dia|d[ií]a|giorno|fecha|data|semana|settimana|jaar|maand|dag|aar|maned|maaned|rok|miesiac)$/i;
+const YEAR_KEYS = /^(?:(?:cal|ao|event|eventstart|eventend|start|end|filter)[_-]?)?(year|yr|y|ey|annee|ann[eé]e|jahr|ano|a[nñ]o|anno|jaar|aar|rok)$/i;
+const MONTH_KEYS = /^(?:(?:cal|ao|event|eventstart|eventend|start|end|filter)[_-]?)?(month|mon|m|em|mois|monat|mes|mese|maand|maned|maaned|miesiac)$/i;
+const DAY_KEYS = /^(?:(?:cal|ao|event|eventstart|eventend|start|end|filter)[_-]?)?(day|d|jour|tag|dia|d[ií]a|giorno|dag)$/i;
+const DATE_KEYS = /^(?:(?:cal|ao|event|eventstart|eventend|start|end|view|selected|filter)[_-]?)?(month|mon|m|year|yr|y|date|day|d|week|wk|start|start_date|startdate|end|end_date|enddate|from|to|ym|yearmonth|cal|calendar|calender|em|ey|tribe-bar-date|eventdate|eventdisplay|mode|datefrom|dateto|date_from|date_to|startdt|enddt|annee|ann[eé]e|mois|jour|semaine|jahr|monat|tag|woche|datum|ano|a[nñ]o|anno|mes|mese|dia|d[ií]a|giorno|fecha|data|semana|settimana|jaar|maand|dag|aar|maned|maaned|rok|miesiac)$/i;
 
 /**
  * Page / date settings carried by a URL (query keys or /page/N/ path).
@@ -116,6 +150,8 @@ export function pagingInfo(url: string): { paged: boolean; past: boolean; dated?
       continue;
     }
     paged = true;
+    // Multi-select date checkbox permutations (e.g. ?eventstart_month=April,December) must never be paginated
+    if (v.includes(",") || v.includes("|")) { invalidDateParam = true; continue; }
     const full = v.match(/^(\d{4})[-/](\d{1,2})(?:[-/](\d{1,2}))?/);
     if (full) { year = +full[1]; month = +full[2]; day = full[3] ? +full[3] : undefined; continue; }
     if (YEAR_KEYS.test(k) && /^\d{4}$/.test(v)) year = +v;

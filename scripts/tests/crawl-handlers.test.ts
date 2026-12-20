@@ -9,7 +9,7 @@ import { parseCalendarLinks, parseDomCards } from "../../src/lib/events/crawl/pa
 import { extractFromContent } from "../../src/lib/events/crawl/extract";
 import { isoDateFromSource, localizeDateWords } from "../../src/lib/events/crawl/helpers";
 import {
-  canonicalUrl, classifyPage, collectEntities, detectHandlerQueue, findHubLinks, findPaginationLinks, isListingShaped, pagingInfo,
+  canonicalUrl, classifyPage, collectEntities, detectHandlerQueue, findHubLinks, findPaginationLinks, isCombinatorialFilterUrl, isListingShaped, pagingInfo,
 } from "../../src/lib/events/crawl/discover";
 import {
   applySiteVenues, collectSiteVenues, readVenueCandidates, readVenueDirectoryLinks, venueNamesMatch, type VenueVerifier,
@@ -276,6 +276,27 @@ async function main() {
     { paged: pagingInfo(`https://example.fr/agenda/?annee=${Y}&mois=1`).paged,
       past: pagingInfo(`https://example.fr/agenda/?annee=${Y}&mois=1`).past },
     { paged: true, past: false });
+
+  // 6. Structural combinatorial / multi-select filter & same-path query variant guards
+  eq("combinatorial filter: NYC schools multi-month permutation is blocked",
+    isCombinatorialFilterUrl("https://www.schools.nyc.gov/calendar?eventstart_month=March%2CJanuary&eventstart_year=2027"), true);
+  eq("combinatorial filter: pagingInfo marks multi-month permutation as paged + past",
+    { paged: pagingInfo("https://www.schools.nyc.gov/calendar?eventstart_month=March%2CJanuary&eventstart_year=2027").paged,
+      past: pagingInfo("https://www.schools.nyc.gov/calendar?eventstart_month=March%2CJanuary&eventstart_year=2027").past },
+    { paged: true, past: true });
+  eq("combinatorial filter: comma-separated facet (?f=a,b) is blocked",
+    isCombinatorialFilterUrl("https://lavenaria.it/de/programm/?f=aktivitaten%2Causstellungen"), true);
+  eq("combinatorial filter: TYPO3 cHash query is blocked",
+    isCombinatorialFilterUrl("https://www.josephinum.ac.at/en/events/?cHash=0148609a&ed=2112-09"), true);
+  eq("combinatorial filter: CivicPlus calendar.aspx?CID=23,28 is allowed",
+    isCombinatorialFilterUrl("https://www.owatonna.gov/calendar.aspx?CID=23%2C28%2C14"), false);
+  eq("hubs: same-path query filter variants are never spawned, distinct sub-paths are",
+    findHubLinks(
+      cheerio.load(`<a href="/calendar?category=music">Music Filter</a><a href="/calendar?eventstart_month=May,June">Months</a><a href="/events/music">Music Path</a>`),
+      "https://example.org/calendar",
+      new Set()
+    ),
+    ["https://example.org/events/music"]);
 
   console.log(`\n${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);

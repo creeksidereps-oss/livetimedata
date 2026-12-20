@@ -17,6 +17,7 @@ import {
   parseHumanDateString, parseStartTime, toNum,
 } from "./helpers";
 import { classifyTourEvent, categoryForTourClassification } from "../tourClassifier";
+import { isLibraryEvent, classifyLibraryProgramCategory } from "../libraryClassifier";
 
 function absUrl(u: unknown, base: string): string | undefined {
   if (typeof u !== "string" || !u.trim()) return undefined;
@@ -230,11 +231,18 @@ export function parseJsonLdEvents($: CheerioAPI, pageUrl: string, emails?: Set<s
 
     let performerName: string | undefined;
     let performerUrl: string | undefined;
+    let performerIsMusicGroup = false;
     const perf = Array.isArray(obj.performer) ? obj.performer[0] : obj.performer;
-    if (typeof perf === "string") performerName = cleanStr(perf);
-    else if (perf && typeof perf === "object") {
-      performerName = cleanStr(perf.name) || undefined;
+    const GENERIC_SCHEMA_PERFORMER_RE = /^(organization|person|performinggroup|musicgroup|localbusiness|event|place)$/i;
+    if (typeof perf === "string") {
+      const cleaned = cleanStr(perf);
+      if (cleaned && !GENERIC_SCHEMA_PERFORMER_RE.test(cleaned)) performerName = cleaned;
+    } else if (perf && typeof perf === "object") {
+      const cleaned = cleanStr(perf.name);
+      if (cleaned && !GENERIC_SCHEMA_PERFORMER_RE.test(cleaned)) performerName = cleaned;
       performerUrl = perf.url || perf.sameAs;
+      const pTypes = Array.isArray(perf["@type"]) ? perf["@type"] : [perf["@type"]];
+      performerIsMusicGroup = pTypes.some((t: any) => /MusicGroup/i.test(String(t || "")));
     }
 
     let organizerName: string | undefined;
@@ -249,12 +257,18 @@ export function parseJsonLdEvents($: CheerioAPI, pageUrl: string, emails?: Set<s
     const offers = Array.isArray(obj.offers) ? obj.offers[0] : obj.offers;
     const types = Array.isArray(obj["@type"]) ? obj["@type"] : [obj["@type"]];
     const isNonMusicTypedEvent = types.some((t: any) => /TheaterEvent|ComedyEvent|DanceEvent|SportsEvent|ChildrensEvent|EducationEvent|ExhibitionEvent|LiteraryEvent|FoodEvent|VisualArtsEvent/i.test(String(t || "")));
-    const isMusicEvent = types.some((t: any) => /MusicEvent/i.test(String(t || ""))) || (Boolean(performerName) && !isNonMusicTypedEvent);
+    // Only treat JSON-LD as a guaranteed music event when schema.org explicitly types it as MusicEvent
+    // or performer as MusicGroup (WordPress Tribe calendars put "performer": "Organization" on every non-music event!).
+    const isMusicEvent =
+      types.some((t: any) => /MusicEvent/i.test(String(t || ""))) ||
+      (performerIsMusicGroup && !isNonMusicTypedEvent);
     const isMusicVenue = /fillmore|houseofblues|wiltern|depotslc|historytoronto|musichall|themasquerade|first-avenue|bowerypresents/i.test(pageUrl) ||
       /fillmore|house of blues|the wiltern|the depot|history toronto|music hall|concert hall|amphitheat/i.test(loc.venue);
     const tourCls = classifyTourEvent(title, details, loc.venue);
-    const jsonLdCategory =
-      tourCls !== "none" && tourCls !== "concert_tour"
+    const isLib = isLibraryEvent(loc.venue, pageUrl, title);
+    const jsonLdCategory = isLib
+      ? classifyLibraryProgramCategory(title, details, loc.venue, pageUrl)
+      : tourCls !== "none" && tourCls !== "concert_tour"
         ? (categoryForTourClassification(tourCls) ?? undefined)
         : (isMusicEvent || isMusicVenue)
           ? "Concerts & Live Music"

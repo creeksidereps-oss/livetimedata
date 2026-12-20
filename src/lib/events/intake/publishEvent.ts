@@ -19,6 +19,7 @@ import { distanceKm, isRealCoordinate, normalizeGeoText } from "@/lib/events/loc
 import { canonicalUrl } from "@/lib/events/crawl/discover";
 import { formatTimeFromDate } from "@/lib/events/crawl/helpers";
 import { resolveTourCategoryOverride } from "@/lib/events/tourClassifier";
+import { resolveLibraryCategoryOverride } from "@/lib/events/libraryClassifier";
 
 export type IntakeOrigin =
   | "crawler" | "rescrape" | "spider_daemon" | "discover_entity" | "admin_scraper" | "trigger" // automated
@@ -248,6 +249,20 @@ async function evaluateAndWrite(sub: EventSubmission): Promise<IntakeResult> {
   const tourCategoryOverride = resolveTourCategoryOverride(sub.category, title, details, venue);
   if (tourCategoryOverride) {
     sub.category = tourCategoryOverride;
+  }
+
+  // Guard public/university library events centrally at intake so non-concert library programs
+  // (storytimes, toddler music & movement, adaptive experiences, tech help, book/chess clubs)
+  // never land in Concerts & Live Music, while preserving genuine library concerts/recitals.
+  const libraryCategoryOverride = resolveLibraryCategoryOverride(
+    sub.category,
+    title,
+    details,
+    venue,
+    sub.source || sub.sourceUrl || sub.officialInfoUrl
+  );
+  if (libraryCategoryOverride) {
+    sub.category = libraryCategoryOverride;
   }
 
   // date must be today or later in the event's own timezone
