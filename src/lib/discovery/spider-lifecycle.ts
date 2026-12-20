@@ -290,15 +290,16 @@ async function ingestCrawl(crawl: UrlCrawlResult, src: SourceRow, stats: Lifecyc
   for (const hub of crawl.subUrls) hubsSpawned += await spawnSource(hub, prettyName(hub), "calendar_hub", HORIZON_MONTHS, lineage);
   stats.subPagesSpawned += hubsSpawned;
 
-  // Pagination not reached inside this run: batch-insert in chunks of 500 instead of 1-by-1 roundtrips.
+  // Pagination not reached inside this run: canonicalize + deduplicate globally (UNIQUE (url) on crawl_frontier)
+  // and batch-insert in chunks of 500 instead of 1-by-1 roundtrips.
   if (crawl.paginationUrls.length > 0) {
-    const uniquePages = [...new Set(crawl.paginationUrls)];
+    const uniquePages = [...new Set(crawl.paginationUrls.map((u) => canonicalUrl(u) || u))];
     for (let i = 0; i < uniquePages.length; i += 500) {
       const chunk = uniquePages.slice(i, i + 500);
       await sql.query(
         `INSERT INTO crawl_frontier (source_id, url, kind)
          SELECT $1, u, 'pagination' FROM UNNEST($2::text[]) AS u
-         ON CONFLICT (source_id, url) DO NOTHING`,
+         ON CONFLICT DO NOTHING`,
         [src.id, chunk]
       );
     }
