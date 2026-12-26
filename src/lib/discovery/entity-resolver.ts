@@ -298,14 +298,18 @@ export async function verifyAndDiscoverCalendar(rootUrl: string): Promise<Verifi
         if (resolved.includes("#") && !path) return;
         if (!isValidCalendarSourceUrl(resolved)) return;
 
+        // Never pick past-concert archives, photo galleries, press kits, or merch pages as a calendar URL
+        if (/\b(past|passes|pass[eé]s|archive|archives|previous|photo|photos|gallery|galleries|media|press|merch|store|shop|discography|biography|bio|videos?)\b/i.test(path)) return;
+        if (/\b(past\s+(?:shows?|concerts?|events?|dates?)|concerts?\s+pass[eé]s|archive|photo|gallery)\b/i.test(text)) return;
+
         let score = 0;
         // Priority high: explicit tour/events keywords in pathname
-        if (/\/(?:tour|tour-dates|dates|shows|concerts|upcoming-shows)\b/i.test(path)) score += 10;
-        else if (/\/(?:events|calendar|schedule|programmation)\b/i.test(path)) score += 8;
+        if (/\/(?:tour|tour-dates|tourdates|dates|shows|live|gigs|concerts|upcoming-shows)\b/i.test(path)) score += 10;
+        else if (/\/(?:events|calendar|schedule|programmation|termine|agenda)\b/i.test(path)) score += 8;
         else if (/\/(?:tickets|lineup|performances)\b/i.test(path)) score += 5;
 
         // Check link anchor text
-        if (/\b(tour|tour dates|upcoming shows|live dates)\b/i.test(text)) score += 6;
+        if (/\b(tour|tour dates|upcoming shows|live dates|live|gigs|dates)\b/i.test(text)) score += 6;
         else if (/\b(events|calendar|schedule|all events|buy tickets)\b/i.test(text)) score += 4;
 
         if (score > 0) {

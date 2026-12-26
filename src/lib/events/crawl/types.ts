@@ -32,7 +32,9 @@ export type ExtractionStrategy =
   | "adapter_civicplus"
   | "adapter_google_calendar"
   | "adapter_bibliocommons"
-  | "adapter_communico";
+  | "adapter_communico"
+  | "adapter_artist_widget"
+  | "artist_tour_html";
 
 export interface ExtractedEvent {
   title: string;

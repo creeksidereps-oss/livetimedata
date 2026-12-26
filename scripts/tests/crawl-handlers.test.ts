@@ -16,6 +16,14 @@ import {
 } from "../../src/lib/events/crawl/venueLocation";
 import { isJsShell, isWafResponse } from "../../src/lib/events/crawl/fetch";
 import { findDetailLinks, isSaffireSite, jsonValuesIn, parseEmbeddedJson } from "../../src/lib/events/crawl/handlers";
+import {
+  detectBandsintownWidget,
+  detectSeatedWidgetId,
+  extractPerformerFromConcertTitle,
+  parseArtistTourHtml,
+  parseBandsintownEvents,
+  parseSeatedTourResponse,
+} from "../../src/lib/events/crawl/artistTour";
 import type { ExtractedEvent } from "../../src/lib/events/crawl/types";
 
 const Y = new Date().getUTCFullYear() + 1; // always in the future
@@ -297,6 +305,67 @@ async function main() {
       new Set()
     ),
     ["https://example.org/events/music"]);
+
+  // 7. Music Venue <-> Touring Artist Cascade (artistTour.ts)
+  eq("performer title: extracts clean touring artists",
+    [
+      extractPerformerFromConcertTitle("Yacht Rock Revue", "goBallantyne"),
+      extractPerformerFromConcertTitle("Ballantyne Beats: Cassette Rewind", "goBallantyne"),
+      extractPerformerFromConcertTitle("Billy Strings — Spring Tour 2027", "Red Rocks"),
+      extractPerformerFromConcertTitle("Grahame Lesh and Friends with Special Guest", "Orpheum Theater"),
+    ],
+    ["Yacht Rock Revue", "Cassette Rewind", "Billy Strings", "Grahame Lesh and Friends"]);
+  eq("performer title: ignores generic / community / school / tribute concerts",
+    [
+      extractPerformerFromConcertTitle("Open Mic Night", "The Local Bar"),
+      extractPerformerFromConcertTitle("Spring Concert (2027)", "Hodgson Hall"),
+      extractPerformerFromConcertTitle("Traditional Music Session", "O'Reilly's"),
+      extractPerformerFromConcertTitle("Ballantyne Beats: Allman Brothers Tribute", "goBallantyne"),
+      extractPerformerFromConcertTitle("Middle School Band Concert", "Auditorium"),
+    ],
+    [undefined, undefined, undefined, undefined, undefined]);
+  eq("seated widget: detects artist UUID and parses tour events pointing to artist's own URL",
+    (() => {
+      const id = detectSeatedWidgetId(`<div id="seated-55fdf2c0" data-artist-id="3b071935-db28-4f1a-b538-1fce1ec25b06"></div><script src="https://widget.seated.com/app.js"></script>`);
+      const evs = parseSeatedTourResponse({
+        data: { attributes: { name: "Alaska Thunderfuck" } },
+        included: [{
+          type: "tour-events",
+          attributes: { "starts-at-date-local": `${Y}-04-17`, "venue-name": "Wooly's", "formatted-address": "Des Moines, IA", details: "The Revolution Tour" },
+        }],
+      }, "https://alaskathunderfuck.com/tour");
+      return { id, count: evs.length, venue: evs[0]?.venue, city: evs[0]?.city, region: evs[0]?.region, official: evs[0]?.officialInfoUrl, perf: evs[0]?.performerName };
+    })(),
+    { id: "3b071935-db28-4f1a-b538-1fce1ec25b06", count: 1, venue: "Wooly's", city: "Des Moines", region: "IA", official: "https://alaskathunderfuck.com/tour", perf: "Alaska Thunderfuck" });
+  eq("bandsintown widget: detects inside iframe srcdoc and parses events + opening acts",
+    (() => {
+      const w = detectBandsintownWidget(`<iframe srcDoc="&lt;script src=&quot;https://widgetv3.bandsintown.com/main.min.js&quot;&gt;&lt;/script&gt;&lt;a class=&quot;bit-widget-initializer&quot; data-artist-name=&quot;Billy Strings&quot; data-app-id=&quot;abc123&quot;&gt;&lt;/a&gt;"></iframe>`);
+      const parsed = parseBandsintownEvents([{
+        title: "",
+        datetime: `${Y}-02-04T19:30:00`,
+        lineup: ["Billy Strings", "Molly Tuttle"],
+        venue: { name: "Harrah's Cherokee Center", street_address: "87 Haywood St", city: "Asheville", region: "NC", postal_code: "28801", country: "United States", latitude: "35.59731", longitude: "-82.555337" },
+      }], "Billy Strings", "https://www.billystrings.com/tour");
+      return {
+        artist: w?.artistName,
+        date: parsed.events[0]?.eventDate,
+        time: parsed.events[0]?.startTime,
+        venue: parsed.events[0]?.venue,
+        official: parsed.events[0]?.officialInfoUrl,
+        openers: parsed.entities.map((e) => e.name),
+      };
+    })(),
+    { artist: "Billy Strings", date: `${Y}-02-04`, time: "7:30 PM", venue: "Harrah's Cherokee Center", official: "https://www.billystrings.com/tour", openers: ["Molly Tuttle"] });
+  eq("artist tour HTML table: parses plain DD/MM/YYYY table rows on /tour",
+    (() => {
+      const html = `<html><head><title>Tour | Echo &amp; The Bunnymen</title></head><body><table>
+        <tr><td>Liverpool, Camp &amp; Furnace</td><td>16/05/${Y}</td><td><a href="#">Tickets</a></td></tr>
+        <tr><td>Glasgow, Barrowlands</td><td>20/05/${Y}</td><td>SOLD OUT</td></tr>
+      </table></body></html>`;
+      const evs = parseArtistTourHtml(cheerio.load(html), "https://www.bunnymen.com/tour/");
+      return evs.map((e) => [e.title, e.eventDate, e.city, e.venue]);
+    })(),
+    [["Echo & The Bunnymen", `${Y}-05-16`, "Liverpool", "Camp & Furnace"], ["Echo & The Bunnymen", `${Y}-05-20`, "Glasgow", "Barrowlands"]]);
 
   console.log(`\n${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);

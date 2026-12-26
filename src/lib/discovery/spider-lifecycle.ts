@@ -284,6 +284,11 @@ async function ingestCrawl(crawl: UrlCrawlResult, src: SourceRow, stats: Lifecyc
     if (ev.performerName && !ev.performerUrl) await queueLookup(ev.performerName, "performer", ev);
     if (ev.organizerName && ev.organizerName !== ev.venue && !ev.organizerUrl) await queueLookup(ev.organizerName, "organization", ev);
   }
+  for (const ent of crawl.entities) {
+    if (!ent.url && (ent.type === "performer" || ent.type === "venue")) {
+      await queueLookup(ent.name, ent.type, { city: "", region: null, title: crawl.pageTitle || null });
+    }
+  }
 
   // Same-site hubs (already filtered by the events-or-venues rule and the listing-shape rule). No cap.
   let hubsSpawned = 0;

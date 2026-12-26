@@ -10,7 +10,8 @@
 
 import * as cheerio from "cheerio";
 import type { CrawlResult, ExtractedEvent, ExtractionStrategy, FoundEntity, PageClass } from "./types";
-import { addEmail, collectEmails, hasAnyLocation } from "./helpers";
+import { addEmail, categorizeEvent, collectEmails, hasAnyLocation } from "./helpers";
+import { artistTourWidgetEvents, extractPerformerFromConcertTitle, parseArtistTourHtml } from "./artistTour";
 import {
   parseAegFeed, parseAlamoDrafthouseMarketJson, parseBarnesAndNobleStoreEvents, parseBoardAndBrushEvents, parseCalendarLinks, parseDomCards, parseHtmlTables, parseICalEvents, parseIkeaStoreEventsJson, parseJsonLdEvents, parsePaintingWithATwistEvents, parsePinotsPaletteEvents, parseSimpleviewDocs,
   parseTribeEvents,
@@ -642,6 +643,16 @@ async function parseOnePage(
       } catch (err: any) { console.error(`[GCAL_EMBED_CRAWL_ERROR] ${err.message}`); }
     }
   }
+  // 0c. First-party artist-site embedded tour widgets (Seated / Bandsintown hosted on the artist's own official site)
+  if (!events.length && network && opts.firstPage) {
+    try {
+      const r = await artistTourWidgetEvents(body, url);
+      if (r.events.length) {
+        use("adapter_artist_widget", r.events);
+        for (const ent of r.entities) adapterEntities.push(ent);
+      }
+    } catch (err: any) { console.error(`[ARTIST_WIDGET_CRAWL_ERROR] ${err.message}`); }
+  }
 
   // 1. schema.org JSON-LD
   let jsonLdEvs = parseJsonLdEvents($, url, emails);
@@ -723,6 +734,8 @@ async function parseOnePage(
   if (!events.length) use("dom_card", parseDomCards($, url));
   // 8. HTML table / accordion calendars
   if (!events.length && $("table").length) use("html_table", parseHtmlTables($, url, emails, tableSubUrls));
+  // 8b. Plain HTML artist tour schedule tables (e.g. bunnymen.com/tour/)
+  if (!events.length && $("table").length) use("artist_tour_html", parseArtistTourHtml($, url));
   // 9. WordPress site with no visible events: try the Tribe REST / iCal export on primary calendar hubs only
   if (!events.length && network && opts.firstPage && isPrimaryCalendarHubUrl(url) && /wp-content|wp-json/i.test(body)) {
     const probe = await probeDataApis(url, emails, { wordpress: true, simpleview: false });
@@ -741,10 +754,10 @@ async function parseOnePage(
     use("sitemap", r.events);
     appendAll(leftover, r.leftover);
   }
-  // 12. Root / portal navigation -> primary calendar hub (when homepage has 0 direct events)
+  // 12. Root / portal navigation -> primary calendar or artist tour hub (when homepage has 0 direct events)
   if (!events.length && network && opts.firstPage && isRootVenueUrl(url)) {
     const hubs = findHubLinks($, url, new Set());
-    const primary = hubs.find((h) => /\/(events?|calendar|shows?|schedule)\b/i.test(h)) || hubs[0];
+    const primary = hubs.find((h) => /\/(tour|tour-dates|tourdates|dates|live|concerts?|gigs|events?|calendar|shows?|schedule)\b/i.test(h)) || hubs[0];
     if (primary && primary !== url) {
       try {
         const hubHtml = await fetchText(primary, 12000);
@@ -826,6 +839,7 @@ export async function extractFromContent(
       s === "adapter_google_calendar" ||
       s === "adapter_bibliocommons" ||
       s === "adapter_communico" ||
+      s === "adapter_artist_widget" ||
       s === "sitemap"
   );
   const pagination = findPaginationLinks($, url).filter(withinHorizon);
@@ -889,14 +903,32 @@ export async function extractFromContent(
     };
   }
 
+  // Enrich Concerts & Live Music events across ALL parsers with clean headliner performer names
+  // when schema.org `performer` was omitted (powers the Venue -> Touring Band -> Other Venues cascade).
+  for (const ev of events) {
+    if (!ev.performerName) {
+      const cat = ev.category || categorizeEvent(ev.title, ev.details, ev.venue);
+      if (cat === "Concerts & Live Music") {
+        const inferred = extractPerformerFromConcertTitle(ev.title, ev.venue);
+        if (inferred) ev.performerName = inferred;
+      }
+    }
+  }
+
   // Entities and hubs.
   const venueLinks = readVenueDirectoryLinks($, url);
   const ownVenue = readVenueCandidates($, url);
   const entities = collectEntities(events, venueLinks);
   const seenEntityUrls = new Set(entities.map((e) => e.url).filter(Boolean));
+  const seenEntityNames = new Set(entities.map((e) => `${e.type}|${e.name.toLowerCase()}`));
   for (const ae of first.adapterEntities) {
+    const nameKey = `${ae.type}|${ae.name.toLowerCase()}`;
     if (ae.url && !seenEntityUrls.has(ae.url)) {
       seenEntityUrls.add(ae.url);
+      seenEntityNames.add(nameKey);
+      entities.push(ae);
+    } else if (!ae.url && !seenEntityNames.has(nameKey)) {
+      seenEntityNames.add(nameKey);
       entities.push(ae);
     }
   }
@@ -931,7 +963,8 @@ export async function extractFromContent(
       s === "adapter_civicplus" ||
       s === "adapter_google_calendar" ||
       s === "adapter_bibliocommons" ||
-      s === "adapter_communico"
+      s === "adapter_communico" ||
+      s === "adapter_artist_widget"
   );
   const subUrls = new Set<string>();
   if (!isWholeSiteAdapter && (events.length || venueCount || (isRoot && hubLinks.length > 0)) && pageClass !== "article") {

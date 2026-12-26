@@ -65,7 +65,7 @@
 3. **One entity per spider:** crawl it, spawn new spiders for what it discovered, die. No waiting. It is a continuous living cycle (`/api/cron/spider-lifecycle`, every 15 min).
 4. **Option A gatekeeper:** a venue/entity only gets a spider if it has a real events/calendar page found on the web. Never fabricate URLs (e.g. `www.{name}.com/events`). No calendar = address only.
 5. **Monthly (30-day) crawl** for all new spiders unless the owner says otherwise.
-6. **No aggregators** (Bandsintown, Seated, etc.).
+6. **No aggregators** (Bandsintown, Seated, Songkick, etc. are strictly banned as spider sources and never linked to). **First-Party Artist-Site Embed Exception (approved by owner, Dec 26 2026):** When crawling an artist's *own official website* (`/tour`, `/live`, `/dates`) that embeds a Seated or Bandsintown widget (`data-artist-id` / `bit-widget-initializer`), the crawler may read the embedded widget's upcoming tour stops strictly to capture the artist's schedule (linking `official_info_url` only to the artist's own official site) and feed the discovered venues & opening acts into `spider_lookup_needed` to power the `Venue → Band → Venue` cascade.
 7. **League roll-up:** team matches roll up to the league schedule source, not one spider per team.
 8. **No geographic borders.** LiveTimeData is a global site; never filter or default to one country/state.
 9. **No hardcoded seeds in code.** Seeds and sources live in the `sources` table (and `docs/EVENT_CALENDARS_TO_CRAWL.csv` / `NEW_LIFECYCLE_SOURCES.csv`).
