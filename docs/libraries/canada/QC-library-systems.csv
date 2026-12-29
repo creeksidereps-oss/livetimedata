@@ -1,0 +1,279 @@
+Jurisdiction,Library System Name,Region,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+QC,Bibliothèque Alain-Grandbois,03: Capitale-Nationale,Saint-Augustin-de-Desmaures,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Anne-Hébert,03: Capitale-Nationale,Sainte-Catherine-de-la-Jacques-Cartier,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Annie-St-Arneault,04: Mauricie,La Tuque,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Armand-Cardinal,16: Montérégie,Mont-Saint-Hilaire,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Armand-Frappier,16: Montérégie,Saint-Stanislas-de-Kostka,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Au jardin des livres,12: Chaudière-Appalaches,Saint-Apollinaire,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Auguste-Honoré Gosselin,03: Capitale-Nationale,Pont-Rouge,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Baie-D'Urfé Library,06: Montréal,Baie-D'Urfé,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Bernard-Patenaude,14: Lanaudière,Mascouche,3,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Blanche-Lamontagne (Sainte-Anne-des-Monts),11: Gaspésie-Îles-de-la-Madeleine,Sainte-Anne-des-Monts,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Brownsburg-Chatham,15: Laurentides,Brownsburg-Chatham,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Camille-Laurin,14: Lanaudière,Charlemagne,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Charles-Édouard-Mailhot et bibliothèque Alcide-Fleury,17: Centre-du-Québec,Victoriaville,2,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Christian-Roy,14: Lanaudière,L'Assomption,2,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Claude-Henri-Grignon de Sainte-Adèle,15: Laurentides,Sainte-Adèle,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Claude-Jasmin de Pointe-Calumet,15: Laurentides,Pointe-Calumet,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque commémorative Desautels,16: Montérégie,Marieville,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque commémorative Pettes,16: Montérégie,Lac-Brome,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque d'Alma,02: Saguenay-Lac-Saint-Jean,Alma,2,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque de Beauharnois,16: Montérégie,Beauharnois,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque de Candiac,16: Montérégie,Candiac,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque de Chelsea,07: Outaouais,Chelsea,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque de Chertsey,14: Lanaudière,Chertsey,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Armand-Frappier,,,1,https://www.colval.qc.ca/bibliotheque/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+QC,Bibliothèque Alain-Grandbois,,,1,https://catalogue.vsad.ca/,,No Calendar Found,,Newsletter Work List,,,
+QC,Bibliothèque de L'Île-Perrot,16: Montérégie,L'Île-Perrot,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,bibliothèque Christian-Roy,,,1,https://www.ville.lassomption.qc.ca/bibliotheque/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+QC,Bibliothèque de Blainville,,,1,https://biblio.ville.blainville.qc.ca/in/faces/homeInBook.xhtml,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+QC,Bibliothèque de Mercier,16: Montérégie,Mercier,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque de Montréal-Ouest,06: Montréal,Montréal-Ouest,2,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque de Notre-Dame-des-Prairies,14: Lanaudière,Notre-Dame-des-Prairies,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque de Notre-Dame-du-Mont-Carmel,04: Mauricie,Notre-Dame-du-Mont-Carmel,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque de Québec,03: Capitale-Nationale,Québec,26,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque de Boisbriand,,,1,https://www.ville.boisbriand.qc.ca/bibliotheque/services-sur-place,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+QC,Bibliothèque de Rigaud,16: Montérégie,Rigaud,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque de Blainville,,Blainville,1,https://blainville.ca/loisirs-et-culture/bibliotheque,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+QC,Bibliothèque de Candiac,,,1,https://www.biblio.ville.candiac.qc.ca,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+QC,Bibliothèque de Saint-Amable,16: Montérégie,Saint-Amable,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque de Saint-Boniface,04: Mauricie,Saint-Boniface,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque de Saint-Colomban,15: Laurentides,Saint-Colomban,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque de Saint-Constant,16: Montérégie,Saint-Constant,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,bibliothèque de Louiseville,,,1,https://ville.louiseville.qc.ca/ville/services-municipaux/bibliotheque/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+QC,Bibliotheque de Saint-Félix-de-Valois,14: Lanaudière,Saint-Félix-de-Valois,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque de Kirkland,,,1,https://www.ville.kirkland.qc.ca/bibliotheque-de-kirkland,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+QC,Bibliothèque de Saint-Hippolyte,15: Laurentides,Saint-Hippolyte,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque de Saint-Honoré,02: Saguenay-Lac-Saint-Jean,Saint-Honoré,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque de Chambly,,,1,https://www.reseaubibliomonteregie.qc.ca/fr/bibliotheques-horaire-et-localisation/b130/bibliotheque-de-chambly,,No Calendar Found,,Newsletter Work List,,,
+QC,Bibliothèque de Saint-Lambert,16: Montérégie,Saint-Lambert,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque de Saint-Lazare,16: Montérégie,Saint-Lazare,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Alice-Lane,,,1,http://example.com/,,No Calendar Found,,Newsletter Work List,,,
+QC,Bibliothèque de Saint-Raymond,03: Capitale-Nationale,Saint-Raymond,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque de Saint-Sauveur,15: Laurentides,Saint-Sauveur,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque de Sainte-Martine,16: Montérégie,Sainte-Martine,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque de Sainte-Thérèse,15: Laurentides,Sainte-Thérèse,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque de Beaconsfield,,Beaconsfield,1,https://www.beaconsfield.ca/fr/vivre-a-beaconsfield/bibliotheque,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+QC,bibliothèque de Saint-Ours,,,1,https://www.reseaubibliomonteregie.qc.ca/fr/bibliotheques-horaire-et-localisation/b49/bibliotheque-de-saint-ours-maison-de-la-culture-andre-melancon,,No Calendar Found,,Newsletter Work List,,,
+QC,Bibliothèque de Val-David,15: Laurentides,Val-David,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque de Varennes,16: Montérégie,Varennes,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,bibliothèque d'Aumond,,,1,https://www.reseaubibliooutaouais.qc.ca/fr/trouvez-votre-bibliotheque/b100/aumond,,No Calendar Found,,Newsletter Work List,,,
+QC,Bibliothèque de Vaudreuil-Dorion,16: Montérégie,Vaudreuil-Dorion,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque de Sainte-Thérèse,,,1,https://biblio.sainte-therese.ca/,,No Calendar Found,,Newsletter Work List,,,
+QC,bibliothèque de Lanoraie,,,1,https://www.reseaubiblioduquebec.qc.ca/fr,,No Calendar Found,,Newsletter Work List,,,
+QC,Bibliothèque de Terrebonne,,Terrebonne,4,https://terrebonne.ca/bibliotheques,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+QC,Bibliothèque de Westmount,06: Montréal,Westmount,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque de Beloeil,,,1,https://bibliotheque.beloeil.ca/accueil,,No Calendar Found,,Newsletter Work List,,,
+QC,Bibliothèque Deux-Montagnes,15: Laurentides,Deux-Montagnes,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Édith-Poiré,12: Chaudière-Appalaches,Saint-Lambert-de-Lauzon,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque de Varennes,,,1,https://biblio.ville.varennes.qc.ca/accueil,,No Calendar Found,,Newsletter Work List,,,
+QC,Bibliothèque Fernande-Richard,14: Lanaudière,Saint-Paul,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Françoise-Angers,14: Lanaudière,L'Épiphanie,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,"Bibliothèque Françoise-Maurice de Coaticook, sous l'égide de Bibliothèque et Archives de Coaticook",05: Estrie,Coaticook,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque de Rimouski,,Rimouski,4,https://rimouski.ca/vie-culturelle/bibliotheques,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+QC,Bibliothèque Gabrielle-Giroux-Bertrand,16: Montérégie,Cowansville,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Georges-Brossard,16: Montérégie,Saint-Bruno-de-Montarville,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Georges-Henri-Lévesque,02: Saguenay-Lac-Saint-Jean,Roberval,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Ginette-Rivard-Tremblay,14: Lanaudière,Lanoraie,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Gisèle Paré,14: Lanaudière,Sainte-Julienne,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque des Aulnaies,,,1,http://www.reseaubibliocnca.qc.ca/fr/ma-bibliotheque/b427/bibliotheque-des-aulnaies-saint-roch-des-aulnaies,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+QC,Bibliothèque H.-N.-Biron,17: Centre-du-Québec,Nicolet,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Honorius-Provost,12: Chaudière-Appalaches,Sainte-Marie,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Intermunicipale Joliette-Saint-Charles-Borromée,14: Lanaudière,Joliette,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Jean-Charles-Des Roches,15: Laurentides,Prévost,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Jean-Lapierre,11: Gaspésie-Îles-de-la-Madeleine,Les Îles-de-la-Madeleine,3,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Jean-Louis-Desrosiers,01: Bas-Saint-Laurent,Mont-Joli,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque de Vaudreuil-Dorion,,,1,https://www.ville.vaudreuil-dorion.qc.ca/fr/loisirs-et-culture/bibliotheque,https://www.ville.vaudreuil-dorion.qc.ca/fr/loisirs-et-culture/activites-et-evenements/calendrier,Custom Website / HTML,,Newsletter Work List,,nom@courriel.com; biblio@ville.vaudreuil-dorion.qc.ca,
+QC,Bibliothèque Jean-Luc-Grondin,03: Capitale-Nationale,Stoneham-et-Tewkesbury,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Jean-Paul-Plante,04: Mauricie,Louiseville,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Jocelyne-Larrivée-Bates,16: Montérégie,Sainte-Catherine,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Jules-Fournier,16: Montérégie,Coteau-du-Lac,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque La Reliure,12: Chaudière-Appalaches,Saint-Henri,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Laurent-Savage,15: Laurentides,Sainte-Marthe-sur-le-Lac,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque de Saint-Georges,,,1,https://ccmf.saint-georges.ca/bibliotheque/,https://ccmf.saint-georges.ca/calendrier/,WordPress Tribe,,Seeded (Priority Queue -> 30-day Recrawl),,ccmf@saint-georges.ca,
+QC,Bibliothèque et Archives nationales du Québec (BAnQ),,Montréal,12,"https://validate.perfdrive.com/56d6dba1ed7630e3755997247e3dd0ba/?ssa=0e7c9954-39bb-417c-943e-2f9c64b4ad6b&ssb=50581248147&ssc=https%3A%2F%2Fwww.banq.qc.ca%2F&ssi=c3fdd914-ch8n-45e2-8a02-76426ae922be&ssk=botmanager_support@radware.com&ssm=79062508272626713105036411516511&ssn=25ff64979a55362ae0e19bd0b894ae2f8cf77e8f78ff-ebd5-4881-a5a4cf&sso=75eede44-14eacde54e5b52ab9d19951fa4d4223a482ad4bf9451ed86&ssp=89061846231798536400179852725244424&ssq=87672825545935979067655459499058750449310&ssr=MzguNjQuMTkuMjUx&sst=Mozilla/5.0%20(Windows%20NT%2010.0;%20Win64;%20x64)%20AppleWebKit/537.36%20(KHTML,%20like%20Gecko)%20Chrome/126.0.0.0%20Safari/537.36&ssu=&ssv=&ssw=&ssx=eyJyZCI6ImJhbnEucWMuY2EiLCJfX3V6bWYiOiI3ZjkwMDA3ZThmNzhmZi1lYmQ1LTQ4ODEtYWU0NC0xNGVhY2RlNTRlNWIxLTE3OTg1NTU0NTk0MDcwLTAwNmRkZTgyNzE3ZTM0M2ZkNzcxMCIsInV6bXgiOiI3ZmMwMDA0OGRiZmM2Ny1hZmUxLTRlN2ItOTQxZS0yN2QwNDkyYjkyMzQxLTE3OTg1NTU0NTk0MDcwLTAxNDI3ZGZjNmFhZWRkYjNkMWQxMCJ9",,No Calendar Found,,Newsletter Work List,,,
+QC,Bibliothèque Le Trivent,03: Capitale-Nationale,Sainte-Brigitte-de-Laval,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Le Vaisseau d'Or,16: Montérégie,Saint-Philippe,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Léo-Lecavalier (La Prairie),16: Montérégie,La Prairie,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Linette-Jutras-Laperle,17: Centre-du-Québec,Plessisville,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Lise-Lavallée-Lamarche,14: Lanaudière,Saint-Roch-de-l'Achigan,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Louis-Ange-Santerre,09: Côte-Nord,Sept-Îles,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Lucile-C.-Sauvé,16: Montérégie,Les Coteaux,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Madeleine-Bélanger,17: Centre-du-Québec,Princeville,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Madeleine-Doyon,12: Chaudière-Appalaches,Beauceville,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Madeleine-Gagnon,01: Bas-Saint-Laurent,Amqui,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Marie-Uguay,16: Montérégie,Notre-Dame-de-l'Île-Perrot,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque de Villebois,,,1,https://www.villebois.qc.ca/municipal/service-municipal.php?noServMunicipaux=1,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+QC,Bibliothèque Marie-Victorin,03: Capitale-Nationale,L'Ancienne-Lorette,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Frontenac,,,1,https://montreal.ca/lieux/bibliotheque-frontenac,,No Calendar Found,,Newsletter Work List,,,
+QC,Bibliothèque Le Prévost,,,1,https://biblio.montreal.ca/catalogue,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+QC,Bibliothèque Memphrémagog,05: Estrie,Magog,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Micheline-Gagnon,06: Montréal,Montréal-Est,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Montarville-Boucher-De La Bruère,16: Montérégie,Boucherville,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale,06: Montréal,Sainte-Anne-de-Bellevue,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale Alice-Lane,09: Côte-Nord,Baie-Comeau,2,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale Alice-Quintal,14: Lanaudière,Rawdon,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale d'Acton Vale,16: Montérégie,Acton Vale,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale d'Amos,08: Abitibi-Témiscamingue,Amos,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale de Bécancour,17: Centre-du-Québec,Bécancour,6,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale de Beloeil,16: Montérégie,Beloeil,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale de Bois-des-Filion,15: Laurentides,Bois-des-Filion,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale de Boisbriand,15: Laurentides,Boisbriand,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale de Chambly,16: Montérégie,Chambly,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale de Chibougamau,10: Nord-du-Québec,Chibougamau,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale de Contrecoeur,16: Montérégie,Contrecoeur,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale de Delson,16: Montérégie,Delson,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale de Donnacona,03: Capitale-Nationale,Donnacona,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque de Dorval,,Dorval,1,https://www.ville.dorval.qc.ca/fr/loisirs-et-culture/page/bibliotheque-de-dorval,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+QC,Bibliothèque municipale de Kirkland / Kirkland Municipal Library,06: Montréal,Kirkland,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale de La Pêche,07: Outaouais,La Pêche,3,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale de Lorraine,15: Laurentides,Lorraine,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale de Matane,01: Bas-Saint-Laurent,Matane,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale de Mirabel,15: Laurentides,Mirabel,7,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale de Montmagny,12: Chaudière-Appalaches,Montmagny,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale de Repentigny,14: Lanaudière,Repentigny,2,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale de Rosemère,15: Laurentides,Rosemère,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Municipale de Rouyn-Noranda,08: Abitibi-Témiscamingue,Rouyn-Noranda,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale de Saint-Calixte,14: Lanaudière,Saint-Calixte,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale de Saint-Césaire,16: Montérégie,Saint-Césaire,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale de Saint-Félicien,02: Saguenay-Lac-Saint-Jean,Saint-Félicien,2,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale de Saint-Jean-sur-Richelieu,16: Montérégie,Saint-Jean-sur-Richelieu,3,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale de Saint-Joseph-du-Lac,15: Laurentides,Saint-Joseph-du-Lac,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale de Saint-Lin-Laurentides,14: Lanaudière,Saint-Lin-Laurentides,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale de Saint-Rémi,16: Montérégie,Saint-Rémi,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque de Brossard Georgette-Lepage,,Brossard,1,https://biblio.brossard.ca/,https://biblio.brossard.ca/activites/categories/activites-a-venir/,Custom Website / HTML,,Newsletter Work List,https://biblio.brossard.ca/les-infolettres-de-la-bibliotheque/,bibliotheque@brossard.ca,
+QC,Bibliothèque municipale de Saint-Zotique,16: Montérégie,Saint-Zotique,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale de Sainte-Julie,16: Montérégie,Sainte-Julie,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Marie-Victorin,,,1,https://catalogue.ville.lancienne-lorette.qc.ca/,,No Calendar Found,,Newsletter Work List,,,
+QC,Bibliothèque municipale de Sainte-Sophie,15: Laurentides,Sainte-Sophie,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale de Shannon,03: Capitale-Nationale,Shannon,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale de Val-d'Or,08: Abitibi-Témiscamingue,Val-d'Or,3,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale de Val-des-Sources,05: Estrie,Val-des-Sources,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale de Ville de Saint-Georges,12: Chaudière-Appalaches,Saint-Georges,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale Dolbeau-Mistassini,02: Saguenay-Lac-Saint-Jean,Dolbeau-Mistassini,2,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale Françoise-Bédard,01: Bas-Saint-Laurent,Rivière-du-Loup,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale de Gatineau,,Gatineau,11,https://www.gatineau.ca/portail/default.aspx?p=activites_evenements_idees_sorties/bibliotheque,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+QC,Bibliothèque municipale Gaston-Miron,15: Laurentides,Sainte-Agathe-des-Monts,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale Guy-Bélisle,15: Laurentides,Saint-Eustache,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale L'Écrin,03: Capitale-Nationale,Lac-Beauport,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale Le Manuscrit,09: Côte-Nord,Port-Cartier,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale Louise-Hall,16: Montérégie,Farnham,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque de Québec (26 Branches),,Québec,26,https://www.bibliothequedequebec.qc.ca/,https://www.bibliothequedequebec.qc.ca/programmes/,Custom Website / HTML,,Newsletter Work List,https://www.bibliothequedequebec.qc.ca/abonnement/abonnement/comment_abonner.aspx; https://www.bibliothequedequebec.qc.ca/joindre/infolettre.aspx,,
+QC,Bibliothèque municipale Marcel-Dugas,14: Lanaudière,Saint-Jacques,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale Richelieu,08: Abitibi-Témiscamingue,La Sarre,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale Saint-Pie,16: Montérégie,Saint-Pie,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale-scolaire Dansereau-Larose,16: Montérégie,Verchères,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale-scolaire de Chandler,11: Gaspésie-Îles-de-la-Madeleine,Chandler,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale-scolaire de McMasterville,16: Montérégie,McMasterville,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Myra-Cree,15: Laurentides,Oka,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque de Drummondville,,Drummondville,1,https://www.drummondville.ca/citoyens/culture-et-bibliotheque/bibliotheque/,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+QC,Bibliothèque P.-Rodolphe-Baril,17: Centre-du-Québec,Warwick,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Patrick-Dignan de Windsor,05: Estrie,Windsor,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Paul-O.-Trépanier,16: Montérégie,Granby,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Paul-O.-Trépanier (Granby),,Granby,1,https://www.granby.ca/fr/bibliotheque,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+QC,Bibliothèque Pauline Quinlan,16: Montérégie,Bromont,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Mariette-Lever,,,1,https://www.reseaubibliogim.qc.ca/fr/trouver-ma-bibliotheque,,No Calendar Found,,Newsletter Work List,,,
+QC,Bibliothèque publique de Dollard-des-Ormeaux,06: Montréal,Dollard-des-Ormeaux,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque publique de Drummondville,17: Centre-du-Québec,Drummondville,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque publique de Fermont,09: Côte-Nord,Fermont,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque publique de La Malbaie,03: Capitale-Nationale,La Malbaie,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque publique de la Ville de Saint-Jérôme,15: Laurentides,Saint-Jérôme,3,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque publique de Pincourt,16: Montérégie,Pincourt,2,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque municipale de Sainte-Julie,,,1,https://biblio.saintejulie.ca/,,No Calendar Found,,Newsletter Work List,,,
+QC,Bibliothèque publique de Sainte-Anne-des-Plaines,15: Laurentides,Sainte-Anne-des-Plaines,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Myra-Cree,,,1,https://www.mabiblioamoi.ca/fr/bibliotheques-horaires-et-localisation/b60/oka-bibliotheque-myra-cree,,No Calendar Found,,Newsletter Work List,,,
+QC,Bibliothèque publique Eleanor London Côte Saint-Luc,06: Montréal,Côte-Saint-Luc,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Raymond-Laberge,16: Montérégie,Châteauguay,2,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Reginald-J.-P.-Dawson / Reginald J.-P. Dawson Library,06: Montréal,Mont-Royal,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque René-Richard,03: Capitale-Nationale,Baie-Saint-Paul,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque publique de Côte Saint-Luc,,Côte Saint-Luc,1,https://csllibrary.org/,,No Calendar Found,,Newsletter Work List,,,
+QC,Bibliothèque publique de Pointe-Claire,,Pointe-Claire,2,https://www.pointe-claire.ca/fr/bibliotheque/,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+QC,Bibliothèque Roland-LeBlanc,16: Montérégie,Saint-Basile-le-Grand,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque de Victoriaville,,,1,https://victoriaville.ca/arts-culture-et-bibliotheques/bibliotheques,https://victoriaville.ca/calendriers-cours-et-ateliers/quoi-faire-a-victo/evenements/midis-ado,JSON-LD Event,,Seeded (Priority Queue -> 30-day Recrawl),,exemple@exemple.ca; email@villedevictoriaville.com,
+QC,Bibliothèque Samuel-Ouimet,15: Laurentides,Mont-Tremblant,2,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Simonne-Monet-Chartrand,16: Montérégie,Richelieu,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Sylvie-Thouin,14: Lanaudière,Lavaltrie,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Robert-Lussier,,,1,https://repentigny.ca/culture-loisirs/culture/bibliotheques,https://repentigny.ca/culture-loisirs/sports/activites,Custom Website / HTML,,Newsletter Work List,https://repentigny.ca/la-ville/actualites-publications/infolettres,,
+QC,Bibliothèque Roland-LeBlanc,,,1,https://www.villesblg.ca/loisirs-et-culture/bibliotheque/,https://www.villesblg.ca/loisirs-et-culture/activites/grands-evenements/,Custom Website / HTML,,Newsletter Work List,,bibliotheque@villesblg.ca; communications@villesblg.ca,
+QC,Bibliothèques de Mont-Laurier,15: Laurentides,Mont-Laurier,2,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèques de Montréal,06: Montréal,Montréal,46,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèques de Laval,,Laval,9,https://biblio.laval.ca/,,No Calendar Found,,Newsletter Work List,,,
+QC,Bibliothèque Jean-Luc Grondin,,,1,https://www.villestoneham.com/loisirs-et-culture/culture-tourisme-et-patrimoine/bibliotheque,https://www.villestoneham.com/evenements,Custom Website / HTML,,Newsletter Work List,https://www.villestoneham.com/ma-municipalite/vivre-a-stoneham/infolettre,biblio@villestoneham.com; kdesroches@villestoneham.com,
+QC,Bibliothèques de Rimouski,01: Bas-Saint-Laurent,Rimouski,4,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèques de Saguenay,02: Saguenay-Lac-Saint-Jean,Saguenay,6,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèques de Shawinigan,04: Mauricie,Shawinigan,6,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèques de Montréal (45 Branches),,Montréal,45,https://montreal.ca/bibliotheques,https://montreal.ca/evenements/pret-joue-decouvre-de-nouvelles-activites-sportives-outremont-126170,Custom Website / HTML,,Newsletter Work List,,,
+QC,"Bibliothèques de Sherbrooke: Éva-Senécal, Bertrand-Delisle, Saint-Élie, Gisèle-Bergeron, Lennoxville",05: Estrie,Sherbrooke,5,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèques de Trois-Rivières,,Trois-Rivières,5,https://www.biblio.v3r.net/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+QC,Bibliothèques de Sherbrooke,,Sherbrooke,4,https://www.sherbrooke.ca/fr/culture-sports-et-loisirs/bibliotheques,,No Calendar Found,,Newsletter Work List,,,
+QC,Bibliothèque Gisèle-Paré,,,1,https://www.sainte-julienne.com/loisirs-culture-et-vie-collective/espaces-culturels-et-recreatifs/bibliotheque,https://www.sainte-julienne.com/evenements/activites/atelier-les-ecosystemes-funambules,Custom Website / HTML,,Newsletter Work List,https://www.sainte-julienne.com/municipalite/decouvrir/inscriptions-a-linfolettre; https://www.sainte-julienne.com/services/services-en-ligne/inscription-a-linfolettre,bibliotheque@sainte-julienne.com; laurie.renaud@sainte-julienne.com,
+QC,Bibliothèques Longueuil,16: Montérégie,Longueuil,7,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèques municipales de la Municipalité de Val-des-Monts,07: Outaouais,Val-des-Monts,3,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèques de Lévis,,Lévis,10,https://levis.ca/loisirs-culture-et-vie-communautaire/bibliotheques/,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+QC,Bibliothèques publiques de Thetford,12: Chaudière-Appalaches,Thetford Mines,4,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèques Saint-Hyacinthe,16: Montérégie,Saint-Hyacinthe,2,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque René-Richard,,,1,https://www.baiesaintpaul.com/fr/bibliotheque-municipale-rene-richard/bibliotheque-municipale-rene-richard,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+QC,C.R.S.B.P. de la Gaspésie-Îles-de-la-Madeleine,11: Gaspésie-Îles-de-la-Madeleine,Bonaventure,39,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Centre régional de services aux bibliothèques publiques (C.R.S.B.P.) de la Côte-Nord inc.,09: Côte-Nord,Aguanish,32,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Chibougamau municipal library,,,1,http://example.com/,,No Calendar Found,,Newsletter Work List,,,
+QC,Bibliothèque municipale Françoise-Bédard,,,1,https://villerdl.ca/fr/loisirs/bibliotheque/votre-bibliotheque-6,https://villerdl.ca/fr/evenements,Custom Website / HTML,,Newsletter Work List,https://villerdl.us16.list-manage.com/subscribe?u=52ab5ec4a73e2481b57ea393a&id=ef7e831097,bibliotheque@villerdl.ca; isabelle.landry@villerdl.ca,
+QC,CRSBP de l'Abitibi-Témiscamingue - Nord-du-Québec,08: Abitibi-Témiscamingue,Angliers,50,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,CRSBP de l'Estrie,05: Estrie,Ascot Corner,52,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,CRSBP de l'Outaouais inc.,07: Outaouais,Alleyn-et-Cawood,40,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,CRSBP de la Capitale-Nationale et de la Chaudière-Appalaches,12: Chaudière-Appalaches,Armagh,111,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,CRSBP de la Montérégie,16: Montérégie,Bedford,57,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,CRSBP des Laurentides,15: Laurentides,Amherst,46,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,CRSBP du Bas-Saint-Laurent,01: Bas-Saint-Laurent,Albertville,93,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,"CRSBP du Centre-du-Québec, de Lanaudière et de la Mauricie",17: Centre-du-Québec,Aston-Jonction,114,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,CRSBP du Saguenay-Lac-Saint-Jean,02: Saguenay-Lac-Saint-Jean,Albanel,46,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Dolbeau-Mistassini municipal library,,,1,http://www.dolbeau.biblio.qc.ca,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+QC,Bibliothèque Marie-Uguay / Saint-Jérôme,,Saint-Jérôme,1,https://www.vsj.ca/carte-interactive/,https://www.vsj.ca/calendrier/,Custom Website / HTML,,Newsletter Work List,https://www.vsj.ca/infolettre-centrale-des-affaires/; https://biblio.vsj.ca/infolettre,accueil@parcrivieredunord.ca,
+QC,bibliothèque municipale de Saint-Zotique,,,1,https://st-zotique.com/bibliotheque-informations-et-horaire/,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+QC,Espace culturel de Cantley,07: Outaouais,Cantley,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Gaby-Farmer-Denis,16: Montérégie,Les Cèdres,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque de Deux-Montagnes,,,1,https://www.ville.deux-montagnes.qc.ca/sports-et-loisirs/bibliotheque,https://www.ville.deux-montagnes.qc.ca/evenements,Custom Website / HTML,,Newsletter Work List,https://www.ville.deux-montagnes.qc.ca/infolettre,info@ville.deux-montagnes.qc.ca,
+QC,Grande Bibliothèque (BAnQ),06: Montréal,Montréal,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Germaine-Guèvremont Library,,,1,https://www.laval.ca/lieux/Pages/Fr/bibliotheque-germaine-guevremont.aspx,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+QC,Bibliothèque publique de Westmount,,Westmount,1,https://westlibcat.org/iguana/www.main.cls?surl=home/,https://westmount.org/en/events/community-events/mcentyre-creative-writing-competition,Custom Website / HTML,,Newsletter Work List,https://westmount.org/en/newsletter,wpl@westmount.org; assistance@westmount.org,
+QC,Jean-Marc-Belzile,15: Laurentides,Lachute,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Haskell Free Library and Opera House,,,1,https://fr.haskelloperahouse.org/,,Weebly,,Newsletter Work List,http://eepurl.com/gnjfs1,,
+QC,Jewish Public Library,,,1,https://www.jewishpubliclibrary.org/,,Fetch Failed (429),,Newsletter Work List,,,Homepage fetch failed (429 )
+QC,Bibliothèques de Repentigny,,Repentigny,2,https://repentigny.ca/loisirs-et-culture/bibliotheques,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+QC,Médiathèque Nelly-Arcan,05: Estrie,Lac-Mégantic,1,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Bibliothèque Le Manuscrit,,,1,https://villeport-cartier.com/culture-et-loisirs/arts-et-culture/bibliotheque-municipale-le-manuscrit/,https://villeport-cartier.com/portail-citoyen/services-aux-citoyens/programmes-daide-financiere/,Custom Website / HTML,,Newsletter Work List,,,
+QC,Bibliothèques publiques de Saguenay,,Saguenay,6,https://ville.saguenay.ca/activites-et-loisirs/bibliotheque,https://ville.saguenay.ca/activites-et-loisirs,Custom Website / HTML,,Newsletter Work List,,,
+QC,Bibliothèque de Saguenay,,,1,https://ville.saguenay.ca/activites-et-loisirs/bibliotheque,https://ville.saguenay.ca/activites-et-loisirs,Custom Website / HTML,,Newsletter Work List,,,
+QC,Mirabel public library,,,1,https://mbel.ent.sirsidynix.net/client/fr_CA/default,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+QC,Municipal Library of St-Bruno-de-Montarville,,,1,http://www.ville.stbruno.qc.ca,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+QC,Haskell Free Library and Opera House,,,1,https://www.haskelloperahouse.org/,https://www.haskelloperahouse.org/whats-on.html,Weebly,,Newsletter Work List,http://eepurl.com/gnjfs1,,
+QC,Municipal Library of St-Bruno-de-Montarville,,,1,https://stbruno.ca/loisirs-et-culture/bibliotheque-municipale/,,No Calendar Found,,Newsletter Work List,,,
+QC,Médiathèque Nelly-Arcan,,,1,https://www.ville.lac-megantic.qc.ca/fr/sport-loisir-et-culture/mediatheque-nelly-arcan,,No Calendar Found,,Newsletter Work List,,,
+QC,Municipal Library of St-Bruno-de-Montarville,,,1,https://biblio.stbruno.ca/accueil,,No Calendar Found,,Newsletter Work List,,,
+QC,Claude-Henri-Grignon library,,,1,https://vdsa.ca/loisirs-et-culture/art-culture-et-patrimoine/bibliotheque,https://vdsa.ca/evenements,Custom Website / HTML,,Newsletter Work List,https://vdsa.ca/infolettre,info@vdsa.ca; biblio@vdsa.ca,
+QC,Bibliothèques de Trois-Rivières,,,1,https://www.v3r.net/activites-et-loisirs/bibliotheques/,https://www.v3r.net/culture/activites-culturelles,Custom Website / HTML,,Newsletter Work List,https://www.v3r.net/a-propos-de-la-ville/communications/infolettre,,
+QC,Réseau des bibliothèques de Sorel-Tracy,16: Montérégie,Sorel-Tracy,2,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Pettes Memorial Library,,,1,https://www.pettes.ca/,https://www.pettes.ca/storytime,Custom Website / HTML,,Newsletter Work List,,pettes.bpl@gmail.com,
+QC,Réseau des bibliothèques publiques de Longueuil,,Longueuil,8,https://longueuil.quebec/fr/services/bibliotheques,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+QC,Drummondville Public Library,,,1,https://www.drummondville.ca/culture-loisirs-et-sports/bibliotheque/,https://www.drummondville.ca/culture-loisirs-et-sports/evenements/calendrier-des-evenements-sportifs-ou-de-loisirs-organises-par-la-ville/,Custom Website / HTML,,Newsletter Work List,https://www.drummondville.ca/citoyens/infolettre-municipale/; https://app.cyberimpact.com/clients/58797/subscribe-forms/946B8541-98B6-4A44-B598-FFD1CA12D4E3,,
+QC,Opasatika Public Library,,,1,https://accounts.google.com/v3/signin/identifier?continue=https://sites.google.com/site/bibliothequeopasatika/&followup=https://sites.google.com/site/bibliothequeopasatika/&osid=1&passive=1209600&service=wise&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-1777501372:1798555463920702,,No Calendar Found,,Newsletter Work List,,,
+QC,Mandragore,,,1,https://www.lamandragore.xyz/,,No Calendar Found,,Newsletter Work List,,bibliofeministequeer@riseup.net,
+QC,Rouyn-Noranda Public Library,,,1,https://www.biblrn.qc.ca/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+QC,Service des bibliothèques et des lettres de la Ville de Lévis,12: Chaudière-Appalaches,Lévis,10,,,No Website,,Newsletter Work List,,,No public website listed in directory
+QC,Réseau des bibliothèques publiques de Thetford Mines,,,1,https://www.villethetford.ca/vie-culturelle-sportive/bibliotheque-publique/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+QC,Saint-Sulpice Library,,,1,https://banq-saint-sulpice.business.site/,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+QC,"Bibliothèque de Saint-Félicien, Québec",,,1,https://ville.stfelicien.qc.ca/bibliotheque/,https://ville.stfelicien.qc.ca/activites/,Custom Website / HTML,,Newsletter Work List,,info@ville.stfelicien.qc.ca; biblio@ville.stfelicien.qc.ca,
+QC,Bibliothèques de Val-d'Or,,,1,https://culturevd.ca/bibliotheques/,https://culturevd.ca/offre-culturelle/calendrier/,Custom Website / HTML,,Newsletter Work List,,culturel@ville.valdor.qc.ca; infobibliotheques@ville.valdor.qc.ca,
+QC,Memphremagog Library,,,1,https://www.ville.magog.qc.ca/bibliotheque/,https://www.ville.magog.qc.ca/bibliotheque/activites/activites-jeunesse/,Custom Website / HTML,,Newsletter Work List,,biblio@ville.magog.qc.ca,
+QC,Nicolet Library,,,1,https://nicolet.ca/fr/services-a-la-communaute/bibliotheque-municipale,https://nicolet.ca/fr/evenements,Custom Website / HTML,,Newsletter Work List,,bibliotheque@nicolet.ca; communication@nicolet.ca,
+QC,Bibliothèque de Dorval,,,1,https://biblioweb.ville.dorval.qc.ca/iguana/www.main.cls?surl=Dorval,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+QC,Saint-Lambert library,,,1,https://www.saint-lambert.ca/?sl_404_notice=accueil,https://www.saint-lambert.ca/evenements/,Custom Website / HTML,,Newsletter Work List,https://www.saint-lambert.ca/services-aux-citoyens/services-en-ligne/medias-sociaux/; https://app.cyberimpact.com/clients/60773/subscribe-forms/F83781C8-1F05-4B37-B94E-6EA9712A3366,info.citoyens@saint-lambert.ca,
+QC,Library of Sainte-Marthe-sur-le-Lac,,,1,https://vsmsll.ca/loisirs-et-culture/culture-et-communaute/bibliotheque-laurent-savage,https://vsmsll.ca/evenements,Custom Website / HTML,,Newsletter Work List,,info@vsmsll.ca; bibliotheque@vsmsll.ca,
+QC,Westmount Public Library,,,1,https://westlibcat.org/iguana/www.main.cls?surl=home/,https://westmount.org/en/events/community-events/mcentyre-creative-writing-competition,Custom Website / HTML,,Newsletter Work List,https://westmount.org/en/newsletter,wpl@westmount.org; assistance@westmount.org,
+QC,Bibliothèque Adélard-Berger,,,1,https://sjsr.ca/bibliotheques/,https://sjsr.ca/bibliotheques/activites-et-inscription/,Custom Website / HTML,,Newsletter Work List,https://sjsr.ca/infolettre/,,
+QC,Reginald J. P. Dawson Library,,,1,https://www.ville.mont-royal.qc.ca/fr/loisirs-installations-et-bibliotheque/bibliotheque,https://www.ville.mont-royal.qc.ca/fr/calendrier,Custom Website / HTML,,Newsletter Work List,https://www.ville.mont-royal.qc.ca/fr/infolettre,info@ville.mont-royal.qc.ca; greffier@ville.mont-royal.qc.ca,
+QC,Bibliothèque de Saint-Jean-sur-Richelieu,,Saint-Jean-sur-Richelieu,3,https://biblio.sjsr.ca/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+QC,Bibliothèque municipale Louise-Hall,,,1,https://ville.farnham.qc.ca/lieu/bibliotheque-municipale-louise-hall/,https://accounts.google.com/v3/signin/identifier?continue=https://calendar.google.com/calendar/render?cid%3Dwebcal://ville.farnham.qc.ca/?ical%253D1%2526eventDisplay%253Dlist&emr=1&followup=https://calendar.google.com/calendar/render?cid%3Dwebcal://ville.farnham.qc.ca/?ical%253D1%2526eventDisplay%253Dlist&osid=1&passive=1209600&service=cl&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S2031609598:1798555467393981,WordPress Tribe,,Seeded (Priority Queue -> 30-day Recrawl),https://app.cyberimpact.com/clients/39376/subscribe-forms/8BEEA610-45FD-4065-BE7B-5B4F66E81BFB?fbclid=IwAR0BIHZT2QCDUDvtdD3toyhdcTN71w_nbvpO5iOyXwPy4aoqTpC2n-3SQQM; https://ville.farnham.qc.ca/ville/informations/infolettre/,administration@ville.farnham.qc.ca; bibliotheque@ville.farnham.qc.ca,
+QC,Saint-Eustache Public Library,,,1,https://www.saint-eustache.ca/citoyens/bibliotheque,https://www.saint-eustache.ca/evenements,Custom Website / HTML,,Newsletter Work List,https://www.saint-eustache.ca/recherche?q=Infolettre,sem@saint-eustache.ca; urbanisme@saint-eutache.ca,
+QC,Municipal Library of St-Bruno-de-Montarville,,,1,https://stbruno.ca/loisirs-et-culture/bibliotheque-municipale/,,No Calendar Found,,Newsletter Work List,,,
+QC,Bourcherville Library,,,1,https://bibliotheque.ville.boucherville.qc.ca/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+QC,Dollard-des-Ormeaux Public Library,,,1,https://webopac.ddo.qc.ca/iguana/www.main.cls?sURL=Accueil,https://webopac.ddo.qc.ca/iguana/www.main.cls?p=*&v=1285ed7c-18fb-4804-9df5-23d5cec6f135,Custom Website / HTML,,Newsletter Work List,,bibliotheque@ddo.qc.ca,

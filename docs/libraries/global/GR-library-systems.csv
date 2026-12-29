@@ -1,0 +1,29 @@
+Jurisdiction,Library System Name,Region,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+GR,Chania public library,,Chania Municipality,1,https://www.librarychania.gr/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+GR,Kavala Municipal Library,,Kavala Municipality,1,http://library.kavala.gov.gr/,,No Calendar Found,,Newsletter Work List,,dimotikibibl@kavala.gov.gr,
+GR,"Library of Zagora, Pelion",,Zagora-Mouresi Municipality,1,http://www.library-zagora.gr/,,No Calendar Found,,Newsletter Work List,,mail@vivl-zagor.mag.sch.gr,
+GR,National Library of Greece,,Athens,1,https://nlg.gr/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+GR,Public Library of Rethymno,,Rethymno,1,https://libret.weebly.com/,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+GR,Public Library of Milies,,Southern Pelion Municipality,1,http://vivl-mileon.mag.sch.gr/index.html,,No Calendar Found,,Newsletter Work List,,,
+GR,Public library of Pyrgos,,Pyrgos Municipality,1,https://www.vivliothiki-pirgou.gr/,,No Calendar Found,,Newsletter Work List,,mail@vivl-pyrgou.ilei.sch.gr,
+GR,Q12876131,,,1,http://www.edessalibrary.gr/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+GR,Central Public Library Halkida,,Chalcis,1,https://www.vivlchalkida.gr/,,No Calendar Found,,Newsletter Work List,,,
+GR,Roumaneios Public Library,,Molaoi,1,https://molai.publiclibrary.gr/,,No Calendar Found,,Newsletter Work List,,xe.iaso@techaro.lol,
+GR,Public Library of Veroia,,Veria,1,https://www.libver.gr/,https://www.libver.gr/events/,WordPress Tribe,,Seeded (Priority Queue -> 30-day Recrawl),,,
+GR,Corinth public library,,Corinth Municipality,1,https://libkor.gr/,,No Calendar Found,,Newsletter Work List,,contact@vegazone.gr,
+GR,Public library of Livadeia,,Livadia Municipality,1,https://liblivadia.wikidot.com/,https://libevents.wikidot.com/system:page-tags/tag/%CE%95%CE%BA%CE%B4%CF%8C%CF%83%CE%B5%CE%B9%CF%82-%CE%92%CE%B9%CE%B2%CE%BB%CE%B9%CE%BF%CE%B8%CE%AE%CE%BA%CE%B7%CF%82,Custom Website / HTML,,Newsletter Work List,,,
+GR,Public library of Tripoli,,Tripoli Municipality,1,https://www.vivltri.gr/,,No Calendar Found,,Newsletter Work List,,,
+GR,Central Public Library of Rhodes,,Rodos Municipality,1,https://rhodeslibrary.gr/,,No Calendar Found,,Newsletter Work List,,,
+GR,Lefkada public library,,Lefkada Municipality,1,https://www.lefkaslibrary.gr/,,No Calendar Found,,Newsletter Work List,,vivllefk@sch.gr,
+GR,Central library of Lamia,,Lamia Municipality,1,https://www.vivlamias.gr/,,No Calendar Found,,Newsletter Work List,,,
+GR,Zakynthos public library,,Zakynthos,1,http://vivl-zakynth.zak.sch.gr/,,No Calendar Found,,Newsletter Work List,,mail@vivl-zakynth.zak.sch.gr; info@zakynthos-net.gr,
+GR,Veria Central Public Library,,Veria,1,https://www.libver.gr/,https://www.libver.gr/events/,WordPress Tribe,,Covered by Shared Regional Calendar,,,
+GR,Central Public Library of Serres,,Serres Municipality,1,https://serrelib.gr/,,No Calendar Found,,Newsletter Work List,,serrelib@gmail.com; serrelib@serrelib.gr,
+GR,Central public library of Kalamata,,Kalamata Municipality,1,https://librarykalamata.gr/,https://librarykalamata.gr/events/%cf%87%cf%81%ce%b9%cf%83%cf%84%ce%bf%cf%85%ce%b3%ce%b5%ce%bd%ce%bd%ce%b9%ce%ac%cf%84%ce%b9%ce%ba%ce%b5%cf%82-%ce%b5%ce%ba%ce%b4%ce%b7%ce%bb%cf%8e%cf%83%ce%b5%ce%b9%cf%82-%ce%b3%ce%b9%ce%b1-%cf%84-2/,Google Calendar,,Newsletter Work List,,mail@vivlkkal.mes.sch.gr; kalamata.library@gmail.com,
+GR,Municipal Library of Trikala,,Trikala,1,https://trikalacity.gr/category/epikairotita/deltia-tipou/politismos/dimotiki-vivliothiki/,,No Calendar Found,,Newsletter Work List,,,
+GR,Koraes central public library,,Chios Municipality,1,https://koraeslibrary.gr/,,No Calendar Found,,Newsletter Work List,,,
+GR,Central Public Historic Library of Corfu,,Corfu Municipality,1,https://corfulibrary.gr/el/,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+GR,Vikelaia Municipal Library of Heraklion,,Heraklion Municipality,1,https://vikelaia.gr/,,No Calendar Found,,Newsletter Work List,,vikelaia@heraklion.gr,
+GR,Public library of Aegina,,Aegina Municipality,1,http://vivl-aigin.att.sch.gr/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+GR,Kilkis Central Public Library,,Kilkis Municipality,1,http://vivl-kilkis.kil.sch.gr/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+GR,Municipal library of Paros,,Paros Municipality,1,http://vivl-parou.kyk.sch.gr/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)

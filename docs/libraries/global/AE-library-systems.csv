@@ -1,0 +1,4 @@
+Jurisdiction,Library System Name,Region,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+AE,Dubai Public Library,,Dubai,8,https://dubaiculture.gov.ae/404?item=%2flive-our-heritage%2fpages%2fdubai-public-library&user=extranet%5cAnonymous&site=website,,No Calendar Found,,Newsletter Work List,,,
+AE,UAE Public Library and Cultural Center,,Emirate of Abu Dhabi,1,http://adach.ae/en,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+AE,Mohammed Bin Rashid Library,,Dubai,1,https://www.mbrl.ae/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 timeout)

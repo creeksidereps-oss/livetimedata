@@ -1,0 +1,34 @@
+Jurisdiction,Library System Name,Region,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+UA,Bar district library,,Bar,1,http://www.bar-library.com/,,No Calendar Found,,Newsletter Work List,,,
+UA,Lesya Ukrainka Public Library,,Shevchenkivskyi District,1,https://lukl.kiev.ua,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+UA,Library of Pavlo Tychyna Uman State Pedagogical University,,,1,https://library.udpu.edu.ua/,,No Calendar Found,,Newsletter Work List,,library@udpu.edu.ua,
+UA,Ternopil Central Municipal Children's Library,,Ternopil,1,https://cdbter.blogspot.com/,,No Calendar Found,,Newsletter Work List,https://www.netvibes.com/subscribe.php?url=https%3A%2F%2Fcdbter.blogspot.com%2Ffeeds%2Fposts%2Fdefault; https://www.netvibes.com/subscribe.php?url=https%3A%2F%2Fcdbter.blogspot.com%2Ffeeds%2Fcomments%2Fdefault,cdb.biblternopil@gmail.com,
+UA,Dubensk Central District Library,,Dubno,1,http://crbdubno.org.ua/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+UA,Lesya Ukrainka Lvov Central City Library,,Lviv,1,http://cbs.lviv.ua/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+UA,Scientific library of the Ukrainian Academy of Banking,,Sumy,1,http://lib.uabs.edu.ua/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+UA,The Central Library of the Saltivskyi District of Kharkiv,,Saltivskyi District,1,http://biblioland.info/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+UA,Taras Shevchenko Central City Library,,Kamyanske,1,http://lib.dndz.gov.ua/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+UA,Library «Svichado» (Kyiv),,Sviatoshynskyi District,1,http://www.svichado.com.ua/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+UA,Fedir Dostoyevskyi Library in Kyiv,,Solomianskyi District,1,https://www.wikidata.org/.well-known/genid/5144130ce8f840cafa9ae9341668c164,,Fetch Failed (429),,Newsletter Work List,,,Homepage fetch failed (429 )
+UA,Library named after Peter Panch (Kyiv),,Holosiivskyi District,1,http://petropanchlibrary.moyblog.net/,,Fetch Failed (410),,Newsletter Work List,,,Homepage fetch failed (410 )
+UA,Mykola Kostomarov Library (Kyiv),,Shevchenkivskyi District,1,https://biblio-nivki.blogspot.com/,,No Calendar Found,,Newsletter Work List,,,
+UA,Rivne State Oblast Library,,,1,https://www.libr.rv.ua/,,No Calendar Found,,Newsletter Work List,,,
+UA,Polonsk Library,,Polonne,1,https://polonne-crb.at.ua/,,No Calendar Found,,Newsletter Work List,,,
+UA,Pokrovske Library,,,1,https://pokrlib.at.ua/,,No Calendar Found,,Newsletter Work List,,pokrlib@gmail.com,
+UA,Severodonetsk City Public Library,,Siverskodonetsk,1,http://lib-sed.at.ua/,,Fetch Failed (503),,Newsletter Work List,,,Homepage fetch failed (503 )
+UA,Kramatorsk Central City Public Library,,Kramatorsk,1,http://lib-krm.org/ukr/,http://lib-krm.org/ukr/programs_projects/%d0%bd%d0%b0%d1%88%d0%b5-%d0%b2%d0%b8%d0%b4%d0%b5%d0%be-%d0%bf%d1%80%d0%b5%d0%b7%d0%b5%d0%bd%d1%82%d0%b0%d1%86%d1%96%d1%97-%d1%82%d0%b0-%d0%b2%d1%96%d1%80%d1%82%d1%83%d0%b0%d0%bb%d1%8c%d0%bd%d1%96/,Custom Website / HTML,,Newsletter Work List,http://feeds.feedburner.com/lib-krm/txxN,,
+UA,Ivan Franko Central District Library (Kyiv),,Podilskyi District,1,https://cbspodil.org.ua/,,No Calendar Found,,Newsletter Work List,,crb_franko@ukr.net; web@cbspodil.org.ua,
+UA,Vernadsky National Library of Ukraine,,Holosiivskyi District,1,http://www.nbuv.gov.ua/,http://www.nbuv.gov.ua/calendar-field-eventdate/month,Custom Website / HTML,,Newsletter Work List,,service@nbuv.gov.ua; library@nbuv.gov.ua,
+UA,Pokrovske Library,,,1,https://pokrlib.org/,,No Calendar Found,,Newsletter Work List,,,
+UA,Yaroslav Mudryi National Library of Ukraine,,Pecherskyi District,1,https://oth.nlu.org.ua/,,No Calendar Found,,Newsletter Work List,,oth@nplu.org,
+UA,Kharkiv Korolenko State Scientific Library,,Kharkiv,1,https://korolenko.kharkov.com/,https://calendar.google.com/calendar/embed?src=e58a621bf766d6b6289344930dcc0c8528041e4267264f3a60ae665dbcf87621@group.calendar.google.com&ctz=Europe/Kiev,Google Calendar,google_calendar_embed,Seeded (Priority Queue -> 30-day Recrawl),,info@korolenko.kharkov.com; e58a621bf766d6b6289344930dcc0c8528041e4267264f3a60ae665dbcf87621@group.calendar.google.com,
+UA,Slavutych City Centralized Library System,,,1,https://slavutichlib.com.ua/,https://slavutichlib.com.ua/kalendar/eventsbyday/2026/12/1/41,Custom Website / HTML,,Newsletter Work List,,infozbic@gmail.com,
+UA,Yaroslav Mudryi National Library of Ukraine,,Pecherskyi District,1,https://nlu.org.ua/,https://nlu.org.ua/calendar_dat.php,Custom Website / HTML,,Newsletter Work List,,office@nplu.org,
+UA,Central District Library named after Pavlo Tychyna (Kyiv),,Dniprovskyi District,1,https://dniprolib.com.ua/,https://dniprolib.com.ua/events/%d0%b7%d1%83%d1%81%d1%82%d1%80%d1%96%d1%87-%d1%83-%d1%8f%d0%ba%d1%96%d0%b9-%d0%b7%d0%b2%d1%83%d1%87%d0%b0%d1%82%d0%b8%d0%bc%d1%83%d1%82%d1%8c-%d0%bc%d0%b0%d1%80%d1%96%d1%83%d0%bf%d0%be%d0%bb%d1%8c/,Custom Website / HTML,,Newsletter Work List,,username@gmail.com,
+UA,Barvinkivska Central District Library,,Barvinkove,1,https://barvinkove-lib.edu.kh.ua/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+UA,Berestyn Public Library,,Berestyn,1,http://krasnohrad-biblioteka.edu.kh.ua/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+UA,Library of the Industrial District of Kharkiv,,Kharkiv,1,http://www.biblioteka-chekhova.edu.kh.ua/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+UA,Nova Vodolaha Central Raion Library,,Nova Vodolaha,1,http://www.novavodolaga-bibl.edu.kh.ua/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+UA,The Central Library of the Saltivskyi District of Kharkiv,,Saltivskyi District,1,http://bibl-furmanova.edu.kh.ua/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+UA,Zmiiv Central Library,,,1,http://zmiiv-cbs.edu.kh.ua/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+UA,Ірпінська центральна міська бібліотека,,Irpin,1,http://www.irpin-bibl.kiev.sch.in.ua/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)

@@ -1,0 +1,96 @@
+Code,Name,World Region,Status,Directory Source,Audited Unique Systems,Cron Sources Seeded,Branches Covered by Cron,Newsletter Worklist Count,Top Platforms,Updated At
+AL,Albania,Central & Eastern Europe,Seeded,Wikidata Public Libraries (4),4,0,0,4,No Calendar Found:4,2026-12-29
+DZ,Algeria,Middle East & North Africa,Seeded,Wikidata Public Libraries (2),2,0,0,2,No Calendar Found:2,2026-12-29
+AR,Argentina,Latin America & Caribbean,Seeded,Wikidata Public Libraries (19) + Major Municipal/National Systems,19,0,0,19,Fetch Failed (timeout):6; No Calendar Found:6; Custom Website / HTML:5; Fetch Failed (503):1; Fetch Failed (404):1,2026-12-29
+AU,Australia,Oceania,Seeded,Wikidata Australia Public Libraries (383 entries) + Major State & Council Systems,183,8,27,174,Custom Website / HTML:66; Fetch Failed (404):30; WAF / HTTP 403:27; Fetch Failed (timeout):19; No Calendar Found:18; WordPress Tribe:5,2026-12-29
+AT,Austria,Western Europe,Seeded,Wikidata Austria Public Libraries (806 entries),727,6,6,721,Custom Website / HTML:423; Fetch Failed (timeout):154; No Calendar Found:77; Fetch Failed (429):31; Fetch Failed (404):25; WordPress Tribe:3,2026-12-29
+BD,Bangladesh,Asia & Pacific,Seeded,Wikidata Public Libraries (2),2,0,0,2,Fetch Failed (timeout):1; No Calendar Found:1,2026-12-29
+BB,Barbados,Latin America & Caribbean,Seeded,Wikidata Public Libraries (1),1,0,0,1,Fetch Failed (timeout):1,2026-12-29
+BE,Belgium,Western Europe,Seeded,Wikidata Public Libraries (25) + Major Municipal/National Systems,28,1,1,27,WAF / HTTP 403:15; Fetch Failed (timeout):6; Custom Website / HTML:4; No Calendar Found:2; WordPress Tribe:1,2026-12-29
+BO,Bolivia,Latin America & Caribbean,Seeded,Wikidata Public Libraries (3),2,0,0,2,Fetch Failed (500):1; No Calendar Found:1,2026-12-29
+BA,Bosnia and Herzegovina,Central & Eastern Europe,Seeded,Wikidata Public Libraries (2),2,0,0,2,No Calendar Found:1; Fetch Failed (timeout):1,2026-12-29
+BW,Botswana,Sub-Saharan Africa,Seeded,Wikidata Public Libraries (1),1,0,0,1,Fetch Failed (timeout):1,2026-12-29
+BR,Brazil,Latin America & Caribbean,Seeded,Wikidata Public Libraries (22) + Major Municipal/National Systems,18,0,0,18,Fetch Failed (timeout):14; No Calendar Found:3; WAF / HTTP 403:1,2026-12-29
+BG,Bulgaria,Central & Eastern Europe,Seeded,Wikidata Public Libraries (4),4,0,0,4,No Calendar Found:3; Custom Website / HTML:1,2026-12-29
+CL,Chile,Latin America & Caribbean,Seeded,Wikidata Public Libraries (4) + Major Municipal/National Systems,4,0,0,4,No Calendar Found:2; Custom Website / HTML:2,2026-12-29
+CN,China,Asia & Pacific,Seeded,Wikidata Public Libraries (165),23,0,0,23,Fetch Failed (timeout):13; No Calendar Found:8; Custom Website / HTML:2,2026-12-29
+CO,Colombia,Latin America & Caribbean,Seeded,Wikidata Public Libraries (35) + Major Municipal/National Systems,31,0,0,31,No Calendar Found:20; Custom Website / HTML:6; Fetch Failed (timeout):3; No Website:2,2026-12-29
+CR,Costa Rica,Latin America & Caribbean,Seeded,Wikidata Public Libraries (1),1,0,0,1,WAF / HTTP 403:1,2026-12-29
+HR,Croatia,Southern Europe,Seeded,Wikidata Public Libraries (4),3,0,0,3,No Calendar Found:3,2026-12-29
+CY,Cyprus,Southern Europe,Seeded,Wikidata Public Libraries (1),1,0,0,1,Fetch Failed (timeout):1,2026-12-29
+CZ,Czechia,Central & Eastern Europe,Seeded,"Wikidata Czechia Public Libraries (1,614 entries)",1554,18,20,1536,No Calendar Found:812; Custom Website / HTML:459; Fetch Failed (timeout):161; Fetch Failed (455):50; Fetch Failed (404):24; Google Calendar:16,2026-12-29
+DK,Denmark,Northern Europe,Seeded,Wikidata Public Libraries (66) + Major Municipal/National Systems,29,0,0,29,Custom Website / HTML:17; Fetch Failed (404):10; No Calendar Found:2,2026-12-29
+DO,Dominican Republic,Latin America & Caribbean,Seeded,Wikidata Public Libraries (1),1,0,0,1,WAF / HTTP 403:1,2026-12-29
+EC,Ecuador,Latin America & Caribbean,Seeded,Wikidata Public Libraries (2),2,1,1,1,No Calendar Found:1; WordPress Tribe:1,2026-12-29
+EG,Egypt,Middle East & North Africa,Seeded,Wikidata Public Libraries (6),5,0,0,5,Fetch Failed (timeout):2; Custom Website / HTML:2; Fetch Failed (503):1,2026-12-29
+SV,El Salvador,Latin America & Caribbean,Seeded,Wikidata Public Libraries (1),1,0,0,1,Fetch Failed (timeout):1,2026-12-29
+EE,Estonia,Northern Europe,Seeded,Wikidata Public Libraries (1),1,0,0,1,WAF / HTTP 403:1,2026-12-29
+ET,Ethiopia,Sub-Saharan Africa,Seeded,Wikidata Public Libraries (1),1,0,0,1,Custom Website / HTML:1,2026-12-29
+FI,Finland,Northern Europe,Seeded,Wikidata Public Libraries (400) + Major Municipal/National Systems,126,5,6,120,Custom Website / HTML:58; Fetch Failed (404):29; WAF / HTTP 403:14; No Calendar Found:11; Fetch Failed (timeout):6; WordPress Tribe:5,2026-12-29
+FR,France,Western Europe,Seeded,Wikidata Public Libraries (140) + Major Municipal/National Systems,87,3,3,84,Fetch Failed (timeout):25; Custom Website / HTML:20; WAF / HTTP 403:19; No Calendar Found:16; Fetch Failed (404):4; JSON-LD Event:2,2026-12-29
+DE,Germany,Western Europe,Seeded,"Wikidata Germany Public Libraries (1,511 entries)",1254,66,81,1186,Custom Website / HTML:589; Fetch Failed (404):220; No Calendar Found:172; Fetch Failed (timeout):144; JSON-LD Event:47; WAF / HTTP 403:27,2026-12-29
+GR,Greece,Southern Europe,Seeded,Wikidata Public Libraries (28),28,1,2,26,No Calendar Found:16; WAF / HTTP 403:3; Fetch Failed (timeout):3; Fetch Failed (404):2; WordPress Tribe:2; Custom Website / HTML:1,2026-12-29
+GT,Guatemala,Latin America & Caribbean,Seeded,Wikidata Public Libraries (1),1,0,0,1,Fetch Failed (404):1,2026-12-29
+HK,Hong Kong,Asia & Pacific,Seeded,Wikidata Public Libraries (0) + Major Municipal/National Systems,1,0,0,1,No Calendar Found:1,2026-12-29
+HU,Hungary,Central & Eastern Europe,Seeded,Wikidata Public Libraries (20),20,2,2,18,No Calendar Found:10; Fetch Failed (404):4; Custom Website / HTML:2; WordPress Tribe:1; Wix:1; JSON-LD Event:1,2026-12-29
+IS,Iceland,Northern Europe,Seeded,Wikidata Public Libraries (1) + Major Municipal/National Systems,2,0,0,2,No Calendar Found:1; Custom Website / HTML:1,2026-12-29
+IN,India,Asia & Pacific,Seeded,Wikidata Public Libraries (14),14,0,0,14,No Calendar Found:6; Fetch Failed (timeout):5; Custom Website / HTML:2; WAF / HTTP 403:1,2026-12-29
+ID,Indonesia,Asia & Pacific,Seeded,Wikidata Public Libraries (5),5,0,0,5,WAF / HTTP 403:2; Fetch Failed (timeout):2; No Calendar Found:1,2026-12-29
+IE,Ireland,UK & Ireland,Seeded,Ireland County & City Library Services + Wikidata,27,1,5,26,Custom Website / HTML:15; Fetch Failed (404):5; WAF / HTTP 403:4; Weebly:2; LibCal:1,2026-12-29
+IL,Israel,Middle East & North Africa,Seeded,Wikidata Public Libraries (16) + Major Municipal/National Systems,16,1,1,15,Custom Website / HTML:6; WAF / HTTP 403:4; Fetch Failed (472):2; No Calendar Found:2; Fetch Failed (405):1; Google Calendar:1,2026-12-29
+IT,Italy,Southern Europe,Seeded,"Wikidata Italy Public Libraries (6,122 entries)",4203,87,133,4108,Fetch Failed (timeout):1996; Custom Website / HTML:993; No Calendar Found:514; Fetch Failed (404):314; WAF / HTTP 403:65; JSON-LD Event:60,2026-12-29
+JM,Jamaica,Latin America & Caribbean,Seeded,Wikidata Public Libraries (1),1,0,0,1,Fetch Failed (500):1,2026-12-29
+JP,Japan,Asia & Pacific,Seeded,"Wikidata Japan Public Libraries (4,389 entries)",1789,36,53,1752,Custom Website / HTML:541; Fetch Failed (timeout):437; Fetch Failed (404):428; No Calendar Found:238; WAF / HTTP 403:60; Google Calendar:29,2026-12-29
+JO,Jordan,Middle East & North Africa,Seeded,Wikidata Public Libraries (1),1,0,0,1,Fetch Failed (timeout):1,2026-12-29
+KE,Kenya,Sub-Saharan Africa,Seeded,Wikidata Public Libraries (3),2,0,0,2,Fetch Failed (timeout):1; Custom Website / HTML:1,2026-12-29
+KW,Kuwait,Middle East & North Africa,Seeded,Wikidata Public Libraries (1),1,0,0,1,WAF / HTTP 403:1,2026-12-29
+LV,Latvia,Northern Europe,Seeded,Wikidata Public Libraries (2),2,0,0,2,No Calendar Found:1; Custom Website / HTML:1,2026-12-29
+LB,Lebanon,Middle East & North Africa,Seeded,Wikidata Public Libraries (1),1,0,0,1,No Calendar Found:1,2026-12-29
+LT,Lithuania,Northern Europe,Seeded,Wikidata Public Libraries (5),2,0,0,2,No Calendar Found:2,2026-12-29
+LU,Luxembourg,Western Europe,Seeded,Wikidata Public Libraries (12),12,1,1,11,No Calendar Found:5; Custom Website / HTML:3; Fetch Failed (508):1; Fetch Failed (timeout):1; Squarespace:1; JSON-LD Event:1,2026-12-29
+MY,Malaysia,Asia & Pacific,Seeded,Wikidata Public Libraries (6),6,0,0,6,Fetch Failed (timeout):2; No Calendar Found:2; Fetch Failed (404):2,2026-12-29
+MU,Mauritius,Sub-Saharan Africa,Seeded,Wikidata Public Libraries (1),1,0,0,1,No Calendar Found:1,2026-12-29
+MX,Mexico,Latin America & Caribbean,Seeded,Wikidata Public Libraries (12) + Major Municipal/National Systems,10,0,0,10,Fetch Failed (timeout):7; WAF / HTTP 403:1; Custom Website / HTML:1; No Calendar Found:1,2026-12-29
+MD,Moldova,Central & Eastern Europe,Seeded,Wikidata Public Libraries (2),2,0,0,2,No Calendar Found:2,2026-12-29
+ME,Montenegro,Central & Eastern Europe,Seeded,Wikidata Public Libraries (1),1,0,0,1,No Calendar Found:1,2026-12-29
+MA,Morocco,Middle East & North Africa,Seeded,Wikidata Public Libraries (1),1,0,0,1,Custom Website / HTML:1,2026-12-29
+NA,Namibia,Sub-Saharan Africa,Seeded,Wikidata Public Libraries (1),1,0,0,1,Fetch Failed (timeout):1,2026-12-29
+NP,Nepal,Asia & Pacific,Seeded,Wikidata Public Libraries (1),1,0,0,1,No Calendar Found:1,2026-12-29
+NL,Netherlands,Western Europe,Seeded,Wikidata Public Libraries (750) + Major Municipal/National Systems,185,7,10,175,Custom Website / HTML:108; Fetch Failed (timeout):38; No Calendar Found:15; Fetch Failed (404):9; JSON-LD Event:6; WordPress Tribe:4,2026-12-29
+NZ,New Zealand,Oceania,Seeded,Wikidata New Zealand Public Libraries (94 entries) + Major Council Library Systems,39,3,33,36,Custom Website / HTML:11; No Calendar Found:9; WAF / HTTP 403:7; Fetch Failed (404):4; Fetch Failed (timeout):2; Trumba:2,2026-12-29
+NG,Nigeria,Sub-Saharan Africa,Seeded,Wikidata Public Libraries (9),7,0,0,7,No Calendar Found:2; Custom Website / HTML:2; Fetch Failed (timeout):2; Fetch Failed (500):1,2026-12-29
+MK,North Macedonia,Central & Eastern Europe,Seeded,Wikidata Public Libraries (2),2,0,0,2,No Calendar Found:2,2026-12-29
+NO,Norway,Northern Europe,Seeded,Wikidata Public Libraries (27) + Major Municipal/National Systems,19,1,1,18,Custom Website / HTML:9; Fetch Failed (timeout):5; No Calendar Found:2; Fetch Failed (404):2; WordPress Tribe:1,2026-12-29
+OM,Oman,Middle East & North Africa,Seeded,Wikidata Public Libraries (1),1,0,0,1,Custom Website / HTML:1,2026-12-29
+PK,Pakistan,Asia & Pacific,Seeded,Wikidata Public Libraries (2),2,0,0,2,No Calendar Found:1; Custom Website / HTML:1,2026-12-29
+PA,Panama,Latin America & Caribbean,Seeded,Wikidata Public Libraries (1),1,0,0,1,Fetch Failed (404):1,2026-12-29
+PY,Paraguay,Latin America & Caribbean,Seeded,Wikidata Public Libraries (2),2,0,0,2,No Calendar Found:1; Fetch Failed (timeout):1,2026-12-29
+PE,Peru,Latin America & Caribbean,Seeded,Wikidata Public Libraries (3),3,0,0,3,Fetch Failed (404):1; No Calendar Found:1; Fetch Failed (timeout):1,2026-12-29
+PH,Philippines,Asia & Pacific,Seeded,Wikidata Public Libraries (2),2,0,0,2,Fetch Failed (timeout):1; Custom Website / HTML:1,2026-12-29
+PL,Poland,Central & Eastern Europe,Seeded,Wikidata Public Libraries (60),58,3,3,55,Custom Website / HTML:22; No Calendar Found:16; Fetch Failed (timeout):10; WordPress Tribe:3; WAF / HTTP 403:2; Fetch Failed (404):2,2026-12-29
+PT,Portugal,Southern Europe,Seeded,Wikidata Public Libraries (31),31,1,1,30,Fetch Failed (timeout):12; No Calendar Found:6; Custom Website / HTML:6; Fetch Failed (404):3; WAF / HTTP 403:2; Fetch Failed (500):1,2026-12-29
+QA,Qatar,Middle East & North Africa,Seeded,Wikidata Public Libraries (2) + Major Municipal/National Systems,1,0,0,1,Custom Website / HTML:1,2026-12-29
+RO,Romania,Central & Eastern Europe,Seeded,Wikidata Public Libraries (5),5,0,0,5,No Calendar Found:2; Fetch Failed (timeout):2; Google Calendar:1,2026-12-29
+SA,Saudi Arabia,Middle East & North Africa,Seeded,Wikidata Public Libraries (2),2,0,0,2,Fetch Failed (timeout):2,2026-12-29
+SN,Senegal,Sub-Saharan Africa,Seeded,Wikidata Public Libraries (1),1,0,0,1,No Calendar Found:1,2026-12-29
+RS,Serbia,Central & Eastern Europe,Seeded,Wikidata Public Libraries (16),16,0,0,16,No Calendar Found:12; Custom Website / HTML:1; Fetch Failed (404):1; WordPress Tribe:1; Fetch Failed (timeout):1,2026-12-29
+SG,Singapore,Asia & Pacific,Seeded,Wikidata Public Libraries (9) + Major Municipal/National Systems,3,0,0,3,No Calendar Found:2; Fetch Failed (timeout):1,2026-12-29
+SK,Slovakia,Central & Eastern Europe,Seeded,Wikidata Public Libraries (3),2,0,0,2,Fetch Failed (500):1; No Calendar Found:1,2026-12-29
+SI,Slovenia,Southern Europe,Seeded,Wikidata Public Libraries (4),4,1,1,3,No Calendar Found:2; Fetch Failed (timeout):1; WordPress Tribe:1,2026-12-29
+ZA,South Africa,Sub-Saharan Africa,Seeded,Wikidata Public Libraries (6) + Major Municipal/National Systems,7,0,0,7,Fetch Failed (timeout):2; Custom Website / HTML:2; No Calendar Found:2; Fetch Failed (404):1,2026-12-29
+KR,South Korea,Asia & Pacific,Seeded,Wikidata Public Libraries (8) + Major Municipal/National Systems,9,0,0,9,Custom Website / HTML:4; Fetch Failed (timeout):3; Fetch Failed (500):1; No Calendar Found:1,2026-12-29
+ES,Spain,Southern Europe,Seeded,"Wikidata Spain Public Libraries (2,214 entries)",896,36,60,860,Custom Website / HTML:231; Fetch Failed (timeout):206; Fetch Failed (404):182; No Calendar Found:150; WAF / HTTP 403:40; WordPress Tribe:31,2026-12-29
+LK,Sri Lanka,Asia & Pacific,Seeded,Wikidata Public Libraries (2),2,0,0,2,No Calendar Found:2,2026-12-29
+SE,Sweden,Northern Europe,Seeded,Wikidata Public Libraries (172) + Major Municipal/National Systems,128,0,0,128,Fetch Failed (timeout):83; Custom Website / HTML:28; No Calendar Found:14; Fetch Failed (404):3,2026-12-29
+CH,Switzerland,Western Europe,Seeded,Wikidata Public Libraries (77) + Major Municipal/National Systems,55,3,3,52,Custom Website / HTML:27; Fetch Failed (timeout):15; No Calendar Found:5; WAF / HTTP 403:2; Direct iCal:2; Fetch Failed (473):1,2026-12-29
+TW,Taiwan,Asia & Pacific,Seeded,Wikidata Public Libraries (25),15,0,0,15,No Calendar Found:4; Custom Website / HTML:4; Fetch Failed (timeout):4; Fetch Failed (404):1; Fetch Failed (400):1; Google Calendar:1,2026-12-29
+TH,Thailand,Asia & Pacific,Seeded,Wikidata Public Libraries (1),1,0,0,1,No Calendar Found:1,2026-12-29
+TT,Trinidad and Tobago,Latin America & Caribbean,Seeded,Wikidata Public Libraries (1),1,0,0,1,Fetch Failed (timeout):1,2026-12-29
+TN,Tunisia,Middle East & North Africa,Seeded,Wikidata Public Libraries (1),1,0,0,1,Fetch Failed (timeout):1,2026-12-29
+TR,Turkey,Middle East & North Africa,Seeded,Wikidata Public Libraries (8),8,0,0,8,No Calendar Found:5; Fetch Failed (timeout):3,2026-12-29
+UG,Uganda,Sub-Saharan Africa,Seeded,Wikidata Public Libraries (9),9,0,0,9,No Calendar Found:4; Custom Website / HTML:3; Fetch Failed (404):1; WAF / HTTP 403:1,2026-12-29
+UA,Ukraine,Central & Eastern Europe,Seeded,Wikidata Public Libraries (33),33,1,1,32,Fetch Failed (timeout):12; No Calendar Found:10; Custom Website / HTML:5; WAF / HTTP 403:2; Fetch Failed (429):1; Fetch Failed (410):1,2026-12-29
+AE,United Arab Emirates,Middle East & North Africa,Seeded,Wikidata Public Libraries (1) + Major Municipal/National Systems,3,0,0,3,No Calendar Found:1; Fetch Failed (404):1; Fetch Failed (timeout):1,2026-12-29
+GB,United Kingdom,UK & Ireland,Seeded,"Wikidata UK Public Libraries (2,180 entries) + Major UK Council Library Services",341,9,9,332,Custom Website / HTML:74; Fetch Failed (404):63; No Calendar Found:62; Fetch Failed (timeout):57; WAF / HTTP 403:43; Eventbrite:12,2026-12-29
+UY,Uruguay,Latin America & Caribbean,Seeded,Wikidata Public Libraries (3),3,0,0,3,No Calendar Found:2; Fetch Failed (timeout):1,2026-12-29
+VN,Vietnam,Asia & Pacific,Seeded,Wikidata Public Libraries (4),2,0,0,2,Fetch Failed (timeout):2,2026-12-29

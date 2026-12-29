@@ -1,0 +1,10 @@
+Jurisdiction,Library System Name,Region,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+KR,Jeongdok Public Library,,Seoul,1,http://www.jeongdoklib.go.kr/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+KR,National Library for Children and Young Adults,,Yeoksam-dong,1,https://www.nlcy.go.kr/en/,,Fetch Failed (500),,Newsletter Work List,,,Homepage fetch failed (500 )
+KR,Seoul Metropolitan Library,,Seoul,1,https://lib.seoul.go.kr/,,No Calendar Found,,Newsletter Work List,https://lib.seoul.go.kr/newsletter/list,,
+KR,Haman Public Library,,Haman County,1,https://hmlib.gne.go.kr/index.es?sid=a7,https://hmlib.gne.go.kr/calendar.es?mid=a70309000000&act=view&seq=90372&sel_date=20261204,Custom Website / HTML,,Newsletter Work List,,,
+KR,Hanokgeulbang,,,1,https://www.suncheon.go.kr/minju/0004/0006/?mode=view&facilityGroupIdx=9,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 timeout)
+KR,선유정보문화도서관,,Seoul,1,https://ydplib.or.kr/sylib/index.do,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 timeout)
+KR,National Library of Korea,,Seocho District,1,https://www.nl.go.kr/,https://www.nl.go.kr/NL/contents/search.do?detailSearch=true&gu2=ddc&guCode2=614&infoTxt=%EC%A3%BC%EC%A0%9C%EC%96%B4%7CForensic+medicine%3B+incidence+of+injuries%2C+wounds%2C+disease%3B+public+preventive+medicine&sort=iregdate&desc=desc&pageSize=30,Custom Website / HTML,,Newsletter Work List,,,
+KR,National Library of Korea,,Seocho District,1,https://www.nl.go.kr/EN/main/index.do,https://www.nl.go.kr/EN/contents/engSearch.do?detailSearch=true&gu2=kdc&guCode2=025&infoTxt=%EC%A3%BC%EC%A0%9C%EC%96%B4%7CLibrary+services+and+activities&sort=iregdate&desc=desc&pageSize=30,Custom Website / HTML,,Newsletter Work List,,,
+KR,National Assembly Library of Korea,,Seoul,1,https://www.nanet.go.kr/main.do,https://assembly.go.kr/portal/na/agenda/agendaSchl.do?menuNo=600015,Custom Website / HTML,,Newsletter Work List,,webw3@nanet.go.kr; webmaster@assembly.go.kr,

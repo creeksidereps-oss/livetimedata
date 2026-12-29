@@ -1,0 +1,20 @@
+Jurisdiction,Library System Name,Region,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+AR,Biblioteca Esteban Echeverría,,Buenos Aires,1,https://biblioteca.legislatura.gov.ar/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+AR,Biblioteca Popular Rafael de Aguiar,,San Nicolás de los Arroyos,1,https://biblioaguiar.com/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+AR,Popular Library On the other side of the tree,,La Plata,1,http://www.delotroladodelarbol.org.ar,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+AR,Biblioteca popular Cachilo,,Rosario,1,https://airelibre.org.ar/category/biblioteca-cachilo/,,No Calendar Found,,Newsletter Work List,,airelibre@airelibre.org.ar,
+AR,Biblioteca Popular Naciones americanas,,Allen,1,https://bibliotecanacionesamericanas.org.ar/,,No Calendar Found,,Newsletter Work List,,nacionesamericanasbiblioteca@gmail.com,
+AR,Juan Nepomuceno Madero Popular Library and Museum,,San Fernando Partido,1,https://www.sanfernando.gob.ar/municipio/lugares-historicos/biblioteca-y-museo-popular-juan-nepomuceno-madero,https://www.sanfernando.gob.ar/agenda-de-eventos,Custom Website / HTML,,Newsletter Work List,https://www.sanfernando.gob.ar/boletin-informativo,vecinos@sanfernando.gov.ar,
+AR,Biblioteca Argentina Dr. Juan Álvarez,,Rosario,1,http://biblioargentina.gob.ar/suspended.page/1/,,No Calendar Found,,Newsletter Work List,,,
+AR,Red de Bibliotecas Públicas de Buenos Aires,,Buenos Aires,31,https://buenosaires.gob.ar/cultura/bibliotecas-publicas-de-la-ciudad,,No Calendar Found,,Newsletter Work List,https://boletinoficial.buenosaires.gob.ar/,,
+AR,Biblioteca Popular Rafael Obligado,,San Pedro,1,https://bibliotecapopularrafaelobligado.com.ar/,,No Calendar Found,,Newsletter Work List,,bibliosp@gmail.com,
+AR,Popular Library and Cultural Center Dumesnil,,La Calera,1,http://4290.bepe.ar/,,Fetch Failed (503),,Newsletter Work List,,,Homepage fetch failed (503 )
+AR,Mariano Moreno National Library,,Buenos Aires,1,https://www.bn.gov.ar/,https://www.bn.gov.ar/agenda-cultural/1926-memorias-del-futuro,Custom Website / HTML,,Newsletter Work List,,consultas@bn.gob.ar,
+AR,Biblioteca Pedagógica Eudoro Díaz,,Rosario,1,https://www.bibliotecaediaz.com.ar/,,No Calendar Found,,Newsletter Work List,https://drive.google.com/drive/folders/1u_4BeFQ_4D3RTV-BMsx-dNzX5tuOgRLr?usp=sharing; https://www.bibliotecaediaz.com.ar/news.php?extend.117,,
+AR,Biblioteca Franklin,,San Juan,1,https://bibliotecafranklin.org.ar/,https://bibliotecafranklin.org.ar/actividades/muestra-pictorica-3,Custom Website / HTML,,Newsletter Work List,,bibliotecapopularfranklin@gmail.com; contacto@bibliotecafranklin.org.ar,
+AR,Library of the National Congress of Argentina,,Buenos Aires,1,https://bcn.gob.ar/,https://bcn.gob.ar/agenda/eventos,Custom Website / HTML,,Newsletter Work List,,,
+AR,Biblioteca Popular Ped. Domingo Faustino Sarmiento,,Santa Fe,1,http://www.bibpedagogica-stafe.org.ar/,http://www.bibpedagogica-stafe.org.ar/tag/eventos/,Custom Website / HTML,,Newsletter Work List,,,
+AR,Biblioteca Ricardo Güiraldes,,Buenos Aires,1,https://buenosaires.gob.ar/gcaba_historico/bienes/bibliotecaguiraldes,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+AR,Biblioteca Popular de Bella Vista,,Córdoba,1,https://www.fundacionpmilesi.org.ar/la-biblioteca/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+AR,Biblioteca Pública General San Martín,,Mendoza,1,https://www.mendoza.gov.ar/bibliotecageneralsanmartin/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+AR,National Library of Teachers,,Buenos Aires,1,http://www.bnm.me.gov.ar/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)

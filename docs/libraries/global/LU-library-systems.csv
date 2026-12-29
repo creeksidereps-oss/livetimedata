@@ -1,0 +1,13 @@
+Jurisdiction,Library System Name,Region,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+LU,Bibliothèque Municipale de Grevenmacher,,Grevenmacher,1,https://grevenmacher.lu/bibliotheque/,,Fetch Failed (508),,Newsletter Work List,,,Homepage fetch failed (508 )
+LU,Bibliothéik Eschdoerf,,Eschdorf,1,http://bies.lu/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+LU,Lënster Bibliothéik,,Junglinster,1,https://www.lensterbibliotheik.lu/,https://www.lensterbibliotheik.lu/events-summary,Squarespace,,Newsletter Work List,https://www.lensterbibliotheik.lu/newsletter,moien@lensterbibliotheik.lu,
+LU,Bibliothèque Publique Régionale de Dudelange,,Dudelange,1,https://www.bibliodudelange.lu/,https://www.bibliodudelange.lu/olefacalendar?com=0I54,Custom Website / HTML,,Newsletter Work List,,,
+LU,Centre Culturel et d'education Populaire,,Bonnevoie,1,https://www.ccep-bonnevoie.lu/,,No Calendar Found,,Newsletter Work List,,,
+LU,Ourdallbibliothéik,,Vianden,1,https://www.ourdallbibliotheik-vianden.lu/,,No Calendar Found,,Newsletter Work List,,kulteil@pt.lu,
+LU,Bichertheik Gemeng Schengen Schwéidsbengen,,Schengen,1,https://www.schengen.lu/bichertheik/,https://www.schengen.lu/events/,JSON-LD Event,,Seeded (Priority Queue -> 30-day Recrawl),,bichertheik@schengen.lu; fototheik@bichertheik.onmicrosoft.com,
+LU,Welubi - Weeltzer Ludo-Bibliothek,,Wiltz,1,https://www.welubi.lu/,,No Calendar Found,,Newsletter Work List,,,
+LU,Bibliothèque Municipale de Differdange,,Differdange,1,https://biblio.differdange.lu/,,No Calendar Found,,Newsletter Work List,,,
+LU,Musel-Sauer-Mediathéik,,Wasserbillig,1,https://msm.lu/,,No Calendar Found,,Newsletter Work List,,info@msm.lu,
+LU,Ettelbrécker Bibliothéik,,,1,https://ettel-biblio.lu/,https://ettel-biblio.lu/events/la-shoah-a-travers-les-regards-des-temoins-de-la-1re-et-2e-generation/,Custom Website / HTML,,Newsletter Work List,,bibliotheik@ettelbruck.lu; info@ettel-biblio.lu,
+LU,National Library of Luxembourg,,Luxembourg,1,https://bnl.public.lu/fr.html,https://bnl.public.lu/fr/a-la-une/agenda/2027/sdl/1.html,Custom Website / HTML,,Newsletter Work List,https://bnl.public.lu/fr/support/newsletter.html,prenom.nom@exemple.lu,

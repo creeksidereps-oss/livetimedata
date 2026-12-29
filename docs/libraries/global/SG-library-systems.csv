@@ -1,0 +1,4 @@
+Jurisdiction,Library System Name,Region,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+SG,Woodlands Regional Library,,Woodlands,1,http://woodlandsregionallibrary.org/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+SG,National Library Board Singapore (NLB — 28 Libraries),,Singapore,28,https://www.nlb.gov.sg/,,No Calendar Found,,Newsletter Work List,,,
+SG,Bukit Batok Library,,Bukit Batok Central,1,https://www.nlb.gov.sg/Corporate.portal?_nfpb=true&_windowLabel=PlLibraryLocations_1_1&PlLibraryLocations_1_1_actionOverride=%2FIBMS%2FplLibraryLocations%2FlibraryDetailsDisplay&PlLibraryLocations_1_1BranchCode=BBCL&_pageLabel=corporate_page_visitus_AllLibraries,,No Calendar Found,,Newsletter Work List,,,

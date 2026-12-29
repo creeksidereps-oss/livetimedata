@@ -1,0 +1,3 @@
+Jurisdiction,Library System Name,Region,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+NT,NWT Public Library Services (19 Branches),,Hay River,19,https://www.nwtpls.gov.nt.ca/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+NT,Yellowknife Public Library,,Yellowknife,1,https://www.yellowknife.ca/en/living-here/library.aspx,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )

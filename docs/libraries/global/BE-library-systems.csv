@@ -1,0 +1,29 @@
+Jurisdiction,Library System Name,Region,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+BE,Bibliotheek De Zorge,,Sint-Kruis,1,https://brugge.bibliotheek.be/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+BE,Ghent Public Library,,Ghent,1,https://gent.bibliotheek.be/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+BE,Library of Heusden-Zolder,,Heusden,1,https://heusden-zolder.bibliotheek.be/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+BE,Library Rotselaar,,Rotselaar,1,https://rotselaar.bibliotheek.be/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+BE,Openbare bibliotheek Balen,,Balen,1,https://balen.bibliotheek.be/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+BE,Openbare bibliotheek Diepenbeek,,Diepenbeek,1,https://diepenbeek.bibliotheek.be/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+BE,Openbare bibliotheek Ham,,Ham,1,https://ham.bibliotheek.be/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+BE,Openbare Bibliotheek Heist-op-den-Berg,,,1,https://heist-op-den-berg.bibliotheek.be/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+BE,Muntpunt (Brussels),,Brussels,1,https://muntpunt.be/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+BE,Openbare Bibliotheek Kasterlee,,Kasterlee,1,https://kasterlee.bibliotheek.be/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+BE,Muntpunt,,Brussels,1,https://www.muntpunt.be/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+BE,Openbare bibliotheek Leopoldsburg,,Leopoldsburg,1,https://leopoldsburg.bibliotheek.be/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+BE,Bib Leuven,,Leuven,1,http://bib.leuven.be,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+BE,bib hoegaarden,,Hoegaarden,1,http://www.bib-hoegaarden.be,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+BE,Public library Tienen,,Tienen,1,https://bibliotheek.tienen.be/aanbod,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+BE,Bibliotheek Permeke (Antwerp),,Antwerp,12,https://antwerpen.bibliotheek.be/permeke,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+BE,Hoofdstedelijke Openbare Bibliotheek,,,1,https://trusted.domainseller.site/hob.be,,No Calendar Found,,Newsletter Work List,,,
+BE,Openbare Bibliotheek Brugge,,Bruges,1,https://brugge.bibliotheek.be/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+BE,Permeke,,Antwerp,1,https://antwerpen.bibliotheek.be/permeke,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+BE,De Krook (Ghent Public Library),,Ghent,14,https://dekrook.be/,https://dekrook.be/agenda,Custom Website / HTML,,Newsletter Work List,,,
+BE,Provincial Library Limburg,,Hasselt,1,https://bibliotheek.hasselt.be/nl,https://bibliotheek.hasselt.be/nl/agenda,Custom Website / HTML,,Newsletter Work List,,bibliotheek@hasselt.be,
+BE,Bib Leuven,,Leuven,1,https://leuven.bibliotheek.be/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+BE,openbare bibliotheek Kampenhout,,Kampenhout,1,https://kampenhout.bibliotheek.be/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+BE,Theek 5,,,1,https://www.theek5.nl/,https://www.theek5.nl/activiteiten/alle-activiteiten,Custom Website / HTML,,Newsletter Work List,,info@cre8ion.com; info@theek5.nl,
+BE,Openbare bibliotheek Kortrijk,,Kortrijk,1,https://www.kortrijk.be/bibliotheek,https://www.kortrijk.be/bibliotheek/kalender,Custom Website / HTML,,Newsletter Work List,,bibliotheek@kortrijk.be,
+BE,Royal Library of Belgium,,Brussels,1,https://www.kbr.be/en/,https://www.google.com/calendar/render?cid=webcal%3A%2F%2Fwww.kbr.be%2Fen%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist,WordPress Tribe,,Seeded (Priority Queue -> 30-day Recrawl),https://www.kbr.be/newsletter/; https://www.kbr.be/newsletter,,
+BE,De Bethune Foundation: Archive and Library,,Kortrijk,1,https://stichtingdebethune.be/,,No Calendar Found,,Newsletter Work List,,stichtingdebethune@gmail.com,
+BE,Plantentuin Meise - Bibliotheek,,Meise,1,http://www.br.fgov.be,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)

@@ -1,0 +1,21 @@
+Jurisdiction,Library System Name,Region,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+HU,Aszód Integrated Cultural Institution,,Aszód,1,https://www.kulturaaszod.hu/,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+HU,Illyés Gyula Library of Tolna County,,Szekszárd,1,https://www.igyuk.hu/,,No Calendar Found,,Newsletter Work List,,info@grammaticus.hu,
+HU,Klimo Library,,Pécs,1,https://www.lib.pte.hu/,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+HU,Public library of Szigetvár,,Szigetvár,1,http://www.szigetvar-konyvtar.hu/,,No Calendar Found,,Newsletter Work List,,szigetvarikonyvtar@gmail.com; varbaratikor@gmail.com,
+HU,Q119514376,,Dabas,1,https://www.dabasikonyvtar.hu/,,No Calendar Found,,Newsletter Work List,,,
+HU,Q113870518,,Pápa,1,http://www.jmvk.papa.hu/,,No Calendar Found,,Newsletter Work List,,,
+HU,Üröm library,,Üröm,1,https://muvhaz.hu/konyvtar/,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+HU,Somogyszob Public Library,,Somogyszob,1,https://somogykszr.hu/szolgaltatohely/somogyszob/,,No Calendar Found,,Newsletter Work List,,kszr@konyvtar.mvkkvar.hu; beatastenna@gmail.com,
+HU,"Endre Ady Library, Baja",,Baja,1,https://www.bajaikonyvtar.hu/,https://www.bajaikonyvtar.hu/events/,WordPress Tribe,,Seeded (Priority Queue -> 30-day Recrawl),https://www.bajaikonyvtar.hu/newsletter/,,
+HU,National Széchényi Library,,Budapest,1,https://oszk.hu/,,No Calendar Found,,Newsletter Work List,,,
+HU,Metropolitan Ervin Szabo Library,,Budapest,1,https://www.fszek.hu/,,No Calendar Found,,Newsletter Work List,,hirlevel@fszek.hu; fszek0101@fszek.hu,
+HU,Q130487426,,Győr,1,https://gyorikonyvtar.hu/,,No Calendar Found,,Newsletter Work List,,,
+HU,Public library of Szentes,,Szentes,1,https://www.szentesvarosikonyvtar.hu/,,Wix,,Newsletter Work List,,szentesvarosikonyvtar@gmail.com; tajekoztatas@vksz.hu,
+HU,Csorba Győző Public Library,,Pécs,1,https://www.csgyk.hu/,,No Calendar Found,,Newsletter Work List,,001pinokkio.gyermekkonyvtar@csgyk.hucsgyk.hu; belvarosi.fiokkonyvtar@csgyk.hucsgyk.hu,
+HU,Somogyi Károly City and County Library,,Szeged,1,https://www.sk-szeged.hu/,https://www.sk-szeged.hu/events/legyen-velunk-harom-testor-ironia-hala-es-szeretet-v-kulcsar-ildiko-eloadasa/,JSON-LD Event,,Seeded (Priority Queue -> 30-day Recrawl),,,
+HU,Kemenesalja Cultural Centre and Library,,Celldömölk,1,https://cellbibl.hu/,https://cellbibl.hu/palyazatok/olvasasnepszerusito-programsorozatok/,Custom Website / HTML,,Newsletter Work List,,,
+HU,"""Chernel Kálmán"" City Library",,Kőszeg,1,http://www.koszeg-konyvtar.hu/,,No Calendar Found,,Newsletter Work List,,igazgatosag@kvmkl.hu; olvasoszolgalat@kvmkl.hu,
+HU,South Transdanubian Regional Library and Knowledge Centre,,Pécs,1,https://www.tudaskozpont-pecs.hu/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+HU,Kemenesalja Cultural Centre and Library,,Celldömölk,1,https://celldomolk.hu/aloldal.php?mod=cikk&id=43,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+HU,Eotvos Karoly County Library,,Veszprém,1,https://www.ekmk.hu/hu/,"https://www.ekmk.hu/hu/programjaink/esem%C3%A9ny%20r%C3%A9szletei/7705/15,17,255,256,257,258,259,275,279/konyvcim-activity?filter_reset=1",Custom Website / HTML,,Newsletter Work List,,ekmk@ekmk.hu,

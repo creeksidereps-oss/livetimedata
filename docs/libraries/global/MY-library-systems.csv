@@ -1,0 +1,7 @@
+Jurisdiction,Library System Name,Region,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+MY,Pasir Gudang Public Library,,Pasir Gudang,1,http://www.mppg.gov.my/en/citizens/services/library,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+MY,National Library of Malaysia,,Kuala Lumpur,1,https://www.pnm.gov.my/,,No Calendar Found,,Newsletter Work List,,,
+MY,Kedah Public Library Corporation,,Alor Setar,1,https://www.kedahlib.gov.my/web/,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+MY,Johor Public Library Corporation Mersing Branch,,Mersing,1,https://www.mdmersing.gov.my/ms/pelawat/pendidikan/perpustakaan,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+MY,Public Library Alor Setar,,Kedah,1,https://pbt.kedah.gov.my/index.php/perpustakaan-pbt-hi-tech-kulim/,,No Calendar Found,,Newsletter Work List,,,
+MY,Johor Public Library Corporation,,Johor Bahru,1,https://ppaj.johor.gov.my/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 timeout)

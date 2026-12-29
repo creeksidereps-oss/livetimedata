@@ -1,0 +1,59 @@
+Jurisdiction,Library System Name,Region,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+PL,Biblioteka Publiczna Gminy Szemud im. ks. dr Leona Heyke,,Gmina Szemud,1,https://www.bibliotekaszemud.pl/,https://www.bibliotekaszemud.pl/wydarzenia/,Custom Website / HTML,,Newsletter Work List,,,
+PL,Centralna Biblioteka Josepha von Eichendorffa w Opolu,,Opole,1,https://cbje.pl/,,No Calendar Found,,Newsletter Work List,,biuro@cbje.pl,
+PL,Biblioteka Publiczna w Bolszewie,,Q2577584,1,https://bckgw.pl/do-pobrania/?tab=regulaminy,https://bckgw.pl/wydarzenia/,Custom Website / HTML,,Newsletter Work List,,centrumkultury@bckgw.pl,
+PL,Miejska Biblioteka Publiczna im. Aleksandra Majkowskiego w Wejherowie,,Wejherowo,1,https://biblioteka.wejherowo.pl/,https://biblioteka.wejherowo.pl/wydarzenia/,Custom Website / HTML,,Newsletter Work List,,biblioteka@biblioteka.wejherowo.pl,
+PL,Mediateka MeMo,,Katedralna,1,https://memo.lodz.pl/,https://memo.lodz.pl/wydarzenia,Custom Website / HTML,,Newsletter Work List,,kontakt@memo.lodz.pl,
+PL,Adam Asnyk Municipal Public Library,,Kalisz,1,http://www.mbp.kalisz.pl/,,No Calendar Found,,Newsletter Work List,,biblio@mbp.kalisz.pl,
+PL,Miejska Biblioteka Publiczna z Oddziałem Dziecięcym w Czarnkowie,,Czarnków,1,https://mbp.czarnkow.pl,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+PL,Dolnośląska Biblioteka Publiczna im. Tadeusza Mikulskiego we Wrocławiu,,Wrocław,1,https://rynek58.pl/,https://rynek58.pl/dla-bibliotekarzy/wydarzenia-dla-bibliotekarzy/,Custom Website / HTML,,Newsletter Work List,,wbp@wbp.wroc.pl,
+PL,Metroteka,,Targówek,1,https://www.multibiblioteka.waw.pl/metroteka/,https://www.multibiblioteka.waw.pl/metroteka/wydarzenia-w-metrotece/,Custom Website / HTML,,Newsletter Work List,,w98@multibiblioteka.waw.pl; info@multibiblioteka.waw.pl,
+PL,Miejska Biblioteka Publiczna w Lęborku im. Jarosława Iwaszkiewicza,,,1,https://www.biblioteka.lebork.pl/,,No Calendar Found,,Newsletter Work List,,mbp@biblioteka.lebork.pl; filia@biblioteka.lebork.pl,
+PL,Miejska Biblioteka Publiczna im. Gustawa Daniłowskiego,,Sosnowiec,1,https://www.biblioteka.sosnowiec.pl/,,No Calendar Found,,Newsletter Work List,,sekretariat@biblioteka.sosnowiec.pl; mediateka@biblioteka.sosnowiec.pl,
+PL,Miejska Biblioteka Publiczna im. Hieronima Derdowskiego w Redzie,,"Reda, Poland",1,https://biblioteka.reda.pl/,,No Calendar Found,,Newsletter Work List,,rezerwacje@biblioteka.reda.pl,
+PL,National Library of Poland,,Warsaw,1,https://www.bn.org.pl/,,No Calendar Found,,Newsletter Work List,,kontakt@bn.org.pl; palac@bn.org.pl,
+PL,Adam Prochnika Municipal Public Library,,Piotrków Trybunalski,1,https://biblioteka.piotrkow.pl/,https://biblioteka.piotrkow.pl/wydarzenia/,Custom Website / HTML,,Newsletter Work List,,kancelaria@biblioteka.piotrkow.pl; filia1@biblioteka.piotrkow.pl,
+PL,Pedagogiczna Biblioteka Wojewódzka im. Józefa Lompy w Katowicach,,Katowice,1,https://pbw.katowice.pl/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+PL,Pedagogical Provincial Library,,Bydgoszcz,1,https://pbw.bydgoszcz.pl/,,No Calendar Found,,Newsletter Work List,,wypozyczalnia@pbw.bydgoszcz.pl,
+PL,Lublin Public Library,,Lublin,1,https://mbp.lublin.pl/,https://mbp.lublin.pl/component/djevents/details/2026-10-14/1204-festiwal-bozego-narodzenia-od-4-grudnia-1,Custom Website / HTML,,Newsletter Work List,,,
+PL,Municipal Public Library in Chojnów,,Chojnów,1,http://biblioteka.chojnow.eu/,,No Calendar Found,,Newsletter Work List,,,
+PL,Municipal Public Library in Bytom,,Bytom,1,https://biblioteka.bytom.pl/,,No Calendar Found,,Newsletter Work List,,,
+PL,Municipal Public Library in Katowice,,Katowice,1,https://mbp.katowice.pl/,,No Calendar Found,,Newsletter Work List,,,
+PL,Provincial Education Library Łódź,,Katedralna,1,http://www.pbw.lodz.pl,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+PL,Municipal Public Library in Legionowo,,Legionowo,1,https://bibliotekalegionowo.pl/,,WordPress Tribe,,Newsletter Work List,,biblioteka@bibliotekalegionowo.pl; przypomnienie@bibliotekalegionowo.pl,
+PL,Miejsko-Powiatowa Biblioteka Publiczna w Rypinie,,Rypin,1,http://www.biblioteka.rypin.eu,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+PL,Municipal and District Public Library in Brodnica,,Brodnica,1,http://www.biblioteka.brodnica.pl/,,No Calendar Found,,Newsletter Work List,,,
+PL,Pedagogiczna Biblioteka Wojewódzka im. Hugona Kołłątaja w Krakowie,,Kraków,1,https://www.pbw.edu.pl/,https://www.pbw.edu.pl/wydarzenia,Custom Website / HTML,,Newsletter Work List,,wypozyczalnia@pbw.edu.pl; sekretariat@pbw.edu.pl,
+PL,Miejska Biblioteka Publiczna w Radomiu,,Radom,1,https://www.mbpradom.pl/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+PL,City and District Public Library in Wąbrzeźno of Witalis Szlachcikowski,,Wąbrzeźno,1,https://biblioteka.wabrzezno.com/,https://biblioteka.wabrzezno.com/wydarzenia/wydarzeniawroku/2026/-,Custom Website / HTML,,Newsletter Work List,,kontakt@biblioteka.wabrzezno.com; u0022webmaster@biblioteka.wabrzezno.com,
+PL,Miejska Biblioteka Publiczna im. Zofii Urbanowskiej w Koninie,,Konin,1,https://www.mbp.konin.pl/,https://www.mbp.konin.pl/wydarzenia/rozstrzygniecie-konkursu-senioralny-czytelnik-roku-2027.html,Custom Website / HTML,,Newsletter Work List,,,
+PL,City and District Public Library of Franciszek Beciński in Radziejów,,Radziejów,1,http://www.bibliotekaradziejow.cdx.pl/,,Fetch Failed (503),,Newsletter Work List,,,Homepage fetch failed (503 )
+PL,Pedagogiczna Biblioteka Wojewódzka im. Gdańskiej Macierzy Szkolnej w Gdańsku,,Gdańsk,1,http://pbw.gda.pl/,,Fetch Failed (500),,Newsletter Work List,,,Homepage fetch failed (500 )
+PL,Public library Grudziadz,,Grudziądz,1,https://www.biblioteka.grudziadz.pl/,,No Calendar Found,,Newsletter Work List,,,
+PL,Jozef Pilsudski Regional and Municipal Public Library in Lodz,,Old Polesie in Łódź,1,http://www.wimbp.lodz.pl,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+PL,Pedagogiczna Biblioteka Wojewódzka im. Józefa Lompy w Katowicach Filia w Pszczynie,,Katowice,1,https://pszczyna.pbw.katowice.pl/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+PL,Norwid Library in Zielona Góra,,Zielona Góra,1,http://www.wimbp.zgora.pl/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+PL,Biblioteka Kraków,,Kraków,1,https://biblioteka.krakow.pl/,https://biblioteka.krakow.pl/wydarzenia,Direct iCal,,Seeded (Priority Queue -> 30-day Recrawl),,informatyzacja@biblioteka.krakow.pl,
+PL,Zgorzelec municipal library,,Zgorzelec,1,https://biblioteka-zgorzelec.pl/,,No Calendar Found,,Newsletter Work List,,dyrekcja@biblioteka-zgorzelec.pl,
+PL,Przystanek Książka,,Ochota,1,https://bpochota.waw.pl/placowki/185-biblioteka-przystanek-ksiazka-w93-bd41,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+PL,Pedagogiczna Biblioteka Wojewódzka w Bielsku-Białej,,Bielsko-Biała,1,http://www.pbw.bielsko.pl/,,No Calendar Found,,Newsletter Work List,http://www.pbw.bielsko.pl/component/content/article/newsletter?catid=8:biblioteka-bielsko&Itemid=107,biblioteka@pbw.bielsko.pl; wypozyczalnia@pbw.bielsko.pl,
+PL,Pedagogiczna Biblioteka Wojewódzka im. KEN w Lublinie Filia w Janowie Lubelskim,,Janów Lubelski,1,https://ken.pbw.lublin.pl/janow,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+PL,Pomeranian Library in Szczecin,,Szczecin,1,https://ksiaznica.szczecin.pl/,https://ksiaznica.szczecin.pl/wydarzenia,WordPress Tribe,,Seeded (Priority Queue -> 30-day Recrawl),,ksiaznica@ksiaznica.szczecin.pl; u003Eksiaznica@ksiaznica.szczecin.pl,
+PL,Zygmunt Gloger Municipal Public Library in Tykocin,,Tykocin,1,https://gbptykocin.naszabiblioteka.com/,https://gbptykocin.naszabiblioteka.com/wydarzenia,Custom Website / HTML,,Newsletter Work List,,,
+PL,Provincial Public Library in Poznań,,Poznań,1,https://bw.poznan.pl/,https://bw.poznan.pl/biblioteka/wydarzenia/,Custom Website / HTML,,Newsletter Work List,,sekretariat@wbp.poznan.pl; wypozyczalnia@bw.poznan.pl,
+PL,Ochota District Public Library,,Warsaw,1,https://bpochota.waw.pl/,https://bpochota.waw.pl/wydarzenia/lista/wyrozniony/?shortcode=f63a028b,WordPress Tribe,,Seeded (Priority Queue -> 30-day Recrawl),https://bpochota.waw.pl/newsletter/,bibpub@bpochota.waw.pl,
+PL,Warsaw Public Library – Central Library of the Masovian Voivodeship,,Warsaw,1,http://www.koszykowa.pl/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+PL,Voivodeship and Municipal Public Library in Bydgoszcz,,Bydgoszcz,1,https://biblioteka.bydgoszcz.pl/,https://biblioteka.bydgoszcz.pl/wydarzenia/vii-ogolnopolski-konkurs-literacki-im-wandy-dobaczewskiej-na-chwale-slonca/,Custom Website / HTML,,Newsletter Work List,https://biblioteka.bydgoszcz.pl/newsletter/,joanna.pawlowska@wimbp.bydgoszcz.pl,
+PL,Wojewódzka Biblioteka Publiczna w Krakowie,,Kraków,1,https://www.rajska.info/,https://www.rajska.info/wydarzenia,Custom Website / HTML,,Newsletter Work List,,biblioteka@rajska.info,
+PL,Voivodship Public Library in Opole,,Opole,1,https://wbp.opole.pl/,https://wbp.opole.pl/szybkie-akcje/wydarzenia,Custom Website / HTML,,Newsletter Work List,https://audioteka.com/pl/zaloguj/?redirectTo=%2Fpl%2Fv2%2Fwa-subscribe%2Fcode,sekretariat@wbp.opole.pl,
+PL,Silesian Library,,Katowice,1,https://bs.katowice.pl/en/,,No Calendar Found,,Newsletter Work List,,info@bs.katowice.pl,
+PL,Copernicus Library in Toruń,,Toruń,1,https://www.ksiaznica.torun.pl/,https://www.ksiaznica.torun.pl/wydarzenia,Custom Website / HTML,,Newsletter Work List,,sekretariat@ksiaznica.torun.pl,
+PL,Wojewódzka i Miejska Biblioteka Publiczna w Gorzowie Wielkopolskim,,Gorzów Wielkopolski,1,https://www.wimbp.gorzow.pl/,https://www.wimbp.gorzow.pl/aktualnosci/wydarzenia/,Custom Website / HTML,,Newsletter Work List,,sekretariat@wimbp.gorzow.pl,
+PL,Wojewódzka Biblioteka Publiczna w Kielcach,,Kielce,1,https://wbp.kielce.pl/,,No Calendar Found,,Newsletter Work List,,wypozyczalnia@wbp.kielce.pl; sekretariat@wbp.kielce.pl,
+PL,The Provincial Public Library in Olsztyn,,Olsztyn,1,https://www.wbp.olsztyn.pl/,https://wydarzenia.wbp.olsztyn.pl/,Custom Website / HTML,,Newsletter Work List,,wbp@wbp.olsztyn.pl,
+PL,Miejska Biblioteka Publiczna w Radomiu,,Radom,1,https://mbpradom.pl/,https://mbpradom.pl/wydarzenia-2/,Custom Website / HTML,,Newsletter Work List,,iod@mbpradom.pl; biblioteka@mbpradom.pl,
+PL,Biblioteka Miejska w Łodzi,,Łódź,1,https://www.biblioteka.lodz.pl/,https://www.biblioteka.lodz.pl/wydarzenia/,Custom Website / HTML,,Newsletter Work List,,sekretariat@biblioteka.lodz.pl,
+PL,Pedagogiczna Biblioteka Wojewódzka im. Komisji Edukacji Narodowej,,Warsaw,1,https://pbw.waw.pl/,https://pbw.waw.pl/events/emocje-zapisane-w-ksiazkach-webinar-3/,Custom Website / HTML,,Newsletter Work List,,wypozyczalnia.goclawska@pbw.waw.pl; wspomaganie.edukacji@pbw.waw.pl,
+PL,Wola Public Library,,Warsaw,1,https://www.bpwola.waw.pl/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+PL,Hieronim Łopaciński Regional Public Library in Lublin,,Lublin,1,http://hl.wbp.lublin.pl/wbp/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+PL,Wojewódzka i Miejska Biblioteka Publiczna w Rzeszowie,,Rzeszów,1,http://www.wimbp.rzeszow.pl,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)

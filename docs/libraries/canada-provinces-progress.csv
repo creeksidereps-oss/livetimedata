@@ -1,0 +1,14 @@
+Code,Name,World Region,Status,Directory Source,Audited Unique Systems,Cron Sources Seeded,Branches Covered by Cron,Newsletter Worklist Count,Top Platforms,Updated At
+AB,Alberta,Canada,Seeded,Alberta Municipal & Regional Library Systems + Wikidata,35,15,96,17,BiblioCommons:11; Custom Website / HTML:8; LibCal:6; No Calendar Found:3; Fetch Failed (timeout):2; Google Calendar:2,2026-12-29
+BC,British Columbia,Canada,Seeded,BC Government Open Data Service Points (250) + Major BC Systems + Wikidata,84,17,155,60,WordPress Tribe:34; Fetch Failed (503):16; BiblioCommons:9; Communico (LibNet):5; LibCal:4; Custom Website / HTML:4,2026-12-29
+MB,Manitoba,Canada,Seeded,Manitoba Municipal & Regional Library Systems + Wikidata,13,1,5,12,Fetch Failed (503):4; Fetch Failed (timeout):3; Custom Website / HTML:3; Fetch Failed (421):1; No Calendar Found:1; JSON-LD Event:1,2026-12-29
+NB,New Brunswick,Canada,Seeded,New Brunswick Public Library Service + Wikidata,6,1,1,5,Fetch Failed (timeout):2; No Calendar Found:1; Fetch Failed (404):1; Custom Website / HTML:1; LibraryCalendar:1,2026-12-29
+NL,Newfoundland and Labrador,Canada,Seeded,Newfoundland & Labrador Public Libraries (nlpl.ca) + Wikidata,2,1,94,1,WordPress Tribe:1; Fetch Failed (404):1,2026-12-29
+NT,Northwest Territories,Canada,Seeded,NWT Public Library Services + Yellowknife Public Library,2,0,0,2,Fetch Failed (timeout):1; Fetch Failed (404):1,2026-12-29
+NS,Nova Scotia,Canada,Seeded,All 9 Nova Scotia Regional Public Library Systems + Wikidata,18,9,86,2,BiblioCommons:5; LibraryCalendar:4; WordPress Tribe:3; Google Calendar:2; JSON-LD Event:2; Fetch Failed (404):2,2026-12-29
+NU,Nunavut,Canada,Seeded,Nunavut Public Library Services,2,0,0,2,No Calendar Found:2,2026-12-29
+ON,Ontario,Canada,Seeded,Ontario Major Systems + Wikidata (350+ Ontario Libraries),298,80,500,193,Fetch Failed (timeout):54; BiblioCommons:50; Custom Website / HTML:49; No Calendar Found:27; Communico (LibNet):17; Fetch Failed (404):16,2026-12-29
+PE,Prince Edward Island,Canada,Seeded,PEI Public Library Service,1,0,0,1,No Calendar Found:1,2026-12-29
+QC,Quebec,Canada,Seeded,Quebec Major Municipal Libraries + Wikidata + Bottin 2025 (Données Québec),278,3,3,275,No Website:182; Custom Website / HTML:30; No Calendar Found:25; Fetch Failed (404):14; Fetch Failed (timeout):11; WAF / HTTP 403:10,2026-12-29
+SK,Saskatchewan,Canada,Seeded,All 10 Saskatchewan Provincial & Regional Library Systems + Wikidata,10,0,0,10,WAF / HTTP 403:8; Custom Website / HTML:1; Fetch Failed (timeout):1,2026-12-29
+YT,Yukon,Canada,Seeded,Yukon Public Libraries,1,0,0,1,WAF / HTTP 403:1,2026-12-29

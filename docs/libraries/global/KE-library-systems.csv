@@ -1,0 +1,3 @@
+Jurisdiction,Library System Name,Region,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+KE,"Kenya National Library Service, Nairobi Area",,Nairobi,1,https://www.knls.ac.ke/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+KE,"McMillan Memorial Library, Nairobi",,Nairobi,1,https://bookbunk.org/,https://bookbunk.org/community-engagement/,Custom Website / HTML,,Newsletter Work List,,hello@bookbunk.org,

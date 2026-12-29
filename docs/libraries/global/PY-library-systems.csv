@@ -1,0 +1,3 @@
+Jurisdiction,Library System Name,Region,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+PY,National Library of Paraguay,,Asunción,1,https://bibliotecanacional.gov.py/,,No Calendar Found,,Newsletter Work List,,biblioteca.nacional.py@gmail.com; digitalizacionbn2021@gmail.com,
+PY,Library and Central Archive of the National Congress,,Asunción,1,https://www.bacn.gov.py,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 timeout)

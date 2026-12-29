@@ -1,0 +1,5 @@
+Jurisdiction,Library System Name,Region,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+SI,Lendava Public Library,,Lendava,1,http://www3.knjiznica-lendava.si/,,No Calendar Found,,Newsletter Work List,,,
+SI,National and University Library of Slovenia,,Ljubljana City Municipality,1,http://www.nuk.uni-lj.si/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+SI,Ljubljana City Library,,Ljubljana,1,https://www.mklj.si/,https://www.mklj.si/dogodki/2026-11-30/?shortcode=tribe-widget-events-month--1,WordPress Tribe,,Seeded (Priority Queue -> 30-day Recrawl),,,
+SI,Public Library of Zagorje,,Zagorje ob Savi Municipality,1,http://www.zag.sik.si/,,No Calendar Found,,Newsletter Work List,,sikzag@zag.sik.si,

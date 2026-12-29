@@ -1,0 +1,24 @@
+Jurisdiction,Library System Name,Region,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+CN,Fuzhou Library,,Fuzhou,1,https://fzlib.org/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+CN,Guangzhou Library,,Liede Subdistrict,1,https://www.gzlib.org.cn/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+CN,Changsha Library,,,1,https://www.changshalib.cn/,,No Calendar Found,,Newsletter Work List,,,
+CN,Fujian Provincial Library,,Fuzhou,1,https://www.fjlib.net/,,No Calendar Found,,Newsletter Work List,,,
+CN,Haining Library,,Haining,1,https://www.hnlib.com/,,No Calendar Found,,Newsletter Work List,,hnlib2007@163.com,
+CN,Sun Yat-sen Library of Guangdong Province,,Guangzhou,1,https://www.zslib.com.cn/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+CN,National Library of China,,Zizhuyuan Subdistrict,1,https://www.nlc.cn/web/,,No Calendar Found,,Newsletter Work List,,webmaster@nlc.cn,
+CN,Lam Tin Public Library,,Kwun Tong District,1,https://www.hkpl.gov.hk/en/locations/kwun-tong/library/lam-tin.html,,No Calendar Found,,Newsletter Work List,,ltpl@lcsd.gov.hk,
+CN,Henan Provincial Library,,Zhengzhou,1,https://www.henanlib.com/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 timeout)
+CN,Sir Robert Ho Tung Library,,Macau,1,https://library.gov.mo/en/branch-libraries/public-library/macao/hotung,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 timeout)
+CN,The Guangxi Zhuang Autonomous Region Guilin Library,,Guilin,1,https://www.gxgllib.org.cn/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 timeout)
+CN,Xiamen Municipal Library,,Siming District,1,https://www.xmlib.net/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 timeout)
+CN,Shanghai Library,,Shanghai,1,https://www.library.sh.cn/,https://www.library.sh.cn/activity?tabName=%E5%B1%95%E8%A7%88,Custom Website / HTML,,Newsletter Work List,,,
+CN,Suzhou Library,,Suzhou,1,https://www.szlib.com/,,No Calendar Found,,Newsletter Work List,,,
+CN,Library of Guangxi Zhuang Autonomous Region,,Nanning,1,http://www.gxlib.org.cn/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 timeout)
+CN,Sun Yat-sen Memorial Library,,Dongqu Subdistrict,1,https://www.zslib.cn/,,No Calendar Found,,Newsletter Work List,,zslibcn@163.com,
+CN,Tianjin Library,,Tianjin,1,https://www.tjl.tj.cn/Default.aspx,,No Calendar Found,,Newsletter Work List,,,
+CN,Capital Library of China,,Beijing,1,https://www.clcn.net.cn/,https://www.clcn.net.cn/event/activity/detail?id=4a3bd83a-61ed-451d-a812-211d8831ccc2,Custom Website / HTML,,Newsletter Work List,,jd@clcn.net.cn,
+CN,Guangdong Province Science and Technology Library,,Guangzhou,1,http://www.stlib.cn/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 timeout)
+CN,Guizhou Library,,Guiyang,1,http://www.gzlib.com.cn/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 timeout)
+CN,Hunan Library,,Kaifu District,1,http://www.library.hn.cn/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 timeout)
+CN,Shaanxi Library,,Xi'an,1,http://www.sxlib.org.cn/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 timeout)
+CN,Xiaogan Library,,Xiaonan District,1,http://www.xglib.net/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 timeout)

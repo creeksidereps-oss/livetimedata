@@ -1,0 +1,30 @@
+Jurisdiction,Library System Name,Region,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+DK,Aars bibliotek,,Vesthimmerland Municipality,1,https://www.vhbib.dk/bibliotek/aars,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+DK,Biblioteks-afhentningssted Fynshav,,Sønderborg Municipality,1,https://biblioteket.sonderborg.dk/bibliotek/biblioteksafhentningssted-fynshav,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+DK,Bornholms Folkebiblioteker,,Bornholm regional municipality,1,https://bibliotek.brk.dk/,https://bibliotek.brk.dk/arrangementer,Custom Website / HTML,,Newsletter Work List,,roennebibliotek@brk.dk,
+DK,Fejø Bibliotekspunkt,,Lolland Municipality,1,https://lollandbib.dk/bibliotekspunkter/fejoe-bibliotekspunkt,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+DK,Fensmark Bibliotek,,Næstved Municipality,1,https://www.naesbib.dk/bibliotek/fensmarkbibliotek,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+DK,Frederiksberg Hovedbibliotek,,Frederiksberg Municipality,1,https://fkb.dk/bibliotek/hovedbiblioteket,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+DK,Gadehavebiblioteket,,Høje-Taastrup Municipality,1,https://bibliotek.htk.dk/bibliotek/gadehave,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+DK,Fredericia Bibliotek,,Fredericia Municipality,1,https://fredericiabib.dk/,https://fredericiabib.dk/arrangementer,Custom Website / HTML,,Newsletter Work List,,biblioteket@fredericia.dk,
+DK,Gladsaxe Hovedbibliotek,,Gladsaxe Municipality,1,https://gladbib.dk/bibliotek/hb,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+DK,Hareskov Library,,Furesø Municipality,1,https://furbib.dk/bibliotek/hareskovbibliotek,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+DK,Hadsten Bibliotek,,Favrskov Municipality,1,https://favrskovbib.dk/hadsten-bibliotek,https://favrskovbib.dk/arrangementer,Custom Website / HTML,,Newsletter Work List,,hadstenbibliotek@favrskov.dk; favrskovbibliotekerne@favrskov.dk,
+DK,Odense Central Library,,Odense Municipality,1,https://www.odensebib.dk/,https://www.odensebib.dk/arrangementer,Custom Website / HTML,,Newsletter Work List,,,
+DK,Dokk1 / Aarhus Public Libraries,,Aarhus,18,https://www.aakb.dk/,https://www.aakb.dk/arrangementer,Custom Website / HTML,,Newsletter Work List,,post@aakb.dk; edm@slaegt-aarhus.dk,
+DK,Q21106996,,Esbjerg Municipality,1,https://www.esbjergbibliotek.dk/,https://www.esbjergbibliotek.dk/arrangementer,Custom Website / HTML,,Newsletter Work List,,biblio@esbjerg.dk,
+DK,Københavns Biblioteker (Copenhagen),,Copenhagen,20,https://bibliotek.kk.dk/,https://bibliotek.kk.dk/arrangementer,Custom Website / HTML,,Newsletter Work List,,makusk@kk.dk,
+DK,Randers Bibliotek,,Randers Municipality,1,https://www.randersbib.dk/,https://www.randersbib.dk/arrangementer,Custom Website / HTML,,Newsletter Work List,https://randers.peytzmail.com/f/subscribe/randersbib; https://www.randersbib.dk/1-hovedbiblioteket/arrangementer/foredrag-og-debat/ai-skabt-fake-news-hvordan-undgar-du-blive-0,hovedbiblioteket@randersbib.dk; lf@randersbib.dk,
+DK,Thyholm Bibliotek,,Struer Municipality,1,https://www.struerbibliotek.dk/bibliotek/thyholmbibliotek,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+DK,Rudersdal Bibliotekerne. Hovedbiblioteket i Birkerød,,Rudersdal Municipality,1,https://rudbib.dk/,https://rudbib.dk/arrangementer,Custom Website / HTML,,Newsletter Work List,,bibliotek@rudersdal.dk,
+DK,Sorø Bibliotek,,Sorø Municipality,1,https://www.soroebib.dk/,https://www.soroebib.dk/arrangementer,Custom Website / HTML,,Newsletter Work List,,biblioteket@soroe.dk; roseg@soroe.dk,
+DK,Aalborg Libraries,,Aalborg Municipality,1,https://www.aalborgbibliotekerne.dk/,https://www.aalborgbibliotekerne.dk/arrangementer,Custom Website / HTML,,Newsletter Work List,,bibliotek@aalborg.dk,
+DK,Sankt Andreas Bibliotek,,,1,https://www.sanktandreasbibliotek.dk/,,No Calendar Found,,Newsletter Work List,,,
+DK,Frederikshavn Library,,Frederikshavn Municipality,1,https://bibl.frederikshavn.dk/,https://bibl.frederikshavn.dk/arrangementer,Custom Website / HTML,,Newsletter Work List,,bibl@frederikshavn.dk,
+DK,Taarbæk Branch Library,,Lyngby-Taarbæk Municipality,1,https://www.lyngbybib.dk/taarbaekbibliotek,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+DK,Royal Danish Library,,,1,https://soeg.kb.dk/discovery/search?vid=45KBDK_KGL:KGL,,No Calendar Found,,Newsletter Work List,,,
+DK,Tune Library,,Greve Municipality,1,https://www.grevebibliotek.dk/tune-bibliotek,https://www.grevebibliotek.dk/arrangementer?f%5B0%5D=m%C3%A5lgruppe%3A255,Custom Website / HTML,,Newsletter Work List,,tune@grevebib.dk,
+DK,Århus State and University Library,,Aarhus Municipality,1,https://www.kb.dk/,https://www.kb.dk/arrangementer/tidligere,Custom Website / HTML,,Newsletter Work List,,kb@kb.dk,
+DK,Bjerringbro Bibliotek,,Viborg Municipality,1,https://viborgbib.dk/bjerringbro,https://viborgbib.dk/arrangementer,Custom Website / HTML,,Newsletter Work List,,viborgbibliotekerne@viborg.dk,
+DK,Ringsted Bibliotek,,Ringsted Municipality,1,https://ringstedbib.dk/,https://ringstedbib.dk/arrangementer,Custom Website / HTML,,Newsletter Work List,,biblioteket@ringsted.dk,
+DK,Royal Danish Library,,Copenhagen Municipality,1,https://www.kb.dk/,https://www.kb.dk/arrangementer/tidligere,Custom Website / HTML,,Newsletter Work List,,kb@kb.dk,

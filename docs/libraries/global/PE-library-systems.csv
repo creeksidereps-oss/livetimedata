@@ -1,0 +1,4 @@
+Jurisdiction,Library System Name,Region,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+PE,Municipal Library of Cusco,,,1,https://www.cusco.gob.pe/bmc/,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+PE,Biblioteca Municipal de Celendín,,Celendín District,1,https://www.gob.pe/municelendin,,No Calendar Found,,Newsletter Work List,https://www.gob.pe/institucion/municelendin/informes-publicaciones/tipos/2-boletin,turismo@municelendin.gob.pe,
+PE,National Library of Peru,,Lima,1,http://www.bnp.gob.pe/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 timeout)

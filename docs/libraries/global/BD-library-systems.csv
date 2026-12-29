@@ -1,0 +1,3 @@
+Jurisdiction,Library System Name,Region,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+BD,National Library of Bangladesh,,Dhaka,1,http://nlb.gov.bd/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+BD,Central Public Library,,,1,https://www.centralpubliclibrarydhaka.org/,,No Calendar Found,,Newsletter Work List,,,

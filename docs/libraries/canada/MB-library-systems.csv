@@ -1,0 +1,14 @@
+Jurisdiction,Library System Name,Region,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+MB,Border Regional Library (Virden),,Virden,3,https://www.borderlibrary.ca/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+MB,Parkland Regional Library,,,1,https://parkandlibrary.ca,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+MB,South Central Regional Library (Winkler/Morden),,Winkler,5,https://scrl.mb.ca/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+MB,Bibliothèque Allard Regional Library,,St. Georges,2,https://allardlibrary.com/,,Fetch Failed (503),,Newsletter Work List,,,Homepage fetch failed (503 )
+MB,Jake Epp Library (Steinbach),,Steinbach,1,https://jakeepplibrary.com/,,Fetch Failed (503),,Newsletter Work List,,,Homepage fetch failed (503 )
+MB,Parkland Regional Library (Dauphin),,Dauphin,17,https://parklandlib.mb.ca/,,Fetch Failed (503),,Newsletter Work List,,,Homepage fetch failed (503 )
+MB,Gaynor Family Regional Library (Selkirk),,Selkirk,1,https://gfrl.org/,https://gfrl.org/events-%26-news,Custom Website / HTML,,Newsletter Work List,https://gfrl.org/events-%26-news#31ce0c8d-8669-47f3-bed5-926f72541b45,filler@godaddy.com; library@gfrl.org,
+MB,South Interlake Regional Library,,Stonewall,2,https://sirlibrary.com/,,Fetch Failed (503),,Newsletter Work List,,,Homepage fetch failed (503 )
+MB,Springfield Public Library (Oakbank),,Oakbank,1,https://springfieldpubliclibrary.com/,,Fetch Failed (421),,Newsletter Work List,,,Homepage fetch failed (421 )
+MB,Winnipeg Public Library,,Winnipeg,20,https://wpl.winnipeg.ca/library/,,No Calendar Found,,Newsletter Work List,,,
+MB,Western Manitoba Regional Library (Brandon),,Brandon,5,https://wmrl.ca/,https://wmrl.ca/events/,JSON-LD Event,,Seeded (Priority Queue -> 30-day Recrawl),https://wmrl.ca/about-us/newsletter/,programs@wmrl.ca; info@wmrl.ca,
+MB,Portage la Prairie Regional Library,,Portage la Prairie,1,https://www.portagelibrary.com/,https://www.portagelibrary.com/calendar/,Custom Website / HTML,,Newsletter Work List,https://www.portagelibrary.com/radon-test-kit-registration/,,
+MB,Thompson Public Library (MB),,Thompson,1,https://thompsonlibrary.com/,https://thompsonlibrary.com/calendar-page/,Custom Website / HTML,,Newsletter Work List,,info@thompsonlibrary.com,

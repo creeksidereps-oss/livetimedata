@@ -1,0 +1,20 @@
+Jurisdiction,Library System Name,Region,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+NO,Deichman (Oslo Public Library),,Oslo,22,https://deichman.no/,,No Calendar Found,,Newsletter Work List,,biblo.holmlia@deichman.no; biblo@deichman.no,
+NO,Arendal Public Library,,,1,http://www.arendal.folkebibl.no/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+NO,Moss bibliotek,,Moss Municipality,1,https://www.mossbibliotek.no/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+NO,Stormen Library,,Bodø Municipality,1,https://stormen.no/biblioteket/,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+NO,Molde Public Library,,Molde Municipality,1,https://www.molde-bibliotek.no/,https://www.molde-bibliotek.no/Kalender/CalendarEvents.aspx?cat=34&MId1=55952,Custom Website / HTML,,Newsletter Work List,,biblioteket@molde.kommune.no; nesset.bibliotek@molde.kommune.no,
+NO,Norwegian Library of Talking Books and Braille,,,1,https://tibi.no/,,No Calendar Found,,Newsletter Work List,,tibi@nb.no,
+NO,Q114349969,,Frøya Municipality,1,https://www.froya.kommune.no/tjenester/kultur-og-idrett/bibliotek,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+NO,Lillesand Public Library,,Lillesand,1,https://lillesandfolkebibliotek.no/,https://lillesandfolkebibliotek.no/events/,WordPress Tribe,,Seeded (Priority Queue -> 30-day Recrawl),,biblioteket@lillesand.kommune.no,
+NO,Trondheim folkebibliotek,,Trondheim,8,https://biblioteket.trondheim.kommune.no/,https://biblioteket.trondheim.kommune.no/innhold/arrangement/arrangement-for-barn/,Custom Website / HTML,,Newsletter Work List,,,
+NO,Kristiansand public library,,Kristiansand Municipality,1,https://krsbib.no/,https://krsbib.no/arrangementer,Custom Website / HTML,,Newsletter Work List,,,
+NO,Bergen Offentlige Bibliotek,,Bergen,10,https://bergenbibliotek.no/nb,https://bergenbibliotek.no/nb/arrangementer/avholdte-arrangementer,Custom Website / HTML,,Newsletter Work List,,fana-ytrebygda.kulturkontor@bergen.kommune.no; John.Ovrebo@bergen.kommune.no,
+NO,Bergen Open Library,,,1,https://bergenbibliotek.no/nb,https://bergenbibliotek.no/nb/arrangementer/avholdte-arrangementer,Custom Website / HTML,,Newsletter Work List,,fana-ytrebygda.kulturkontor@bergen.kommune.no; John.Ovrebo@bergen.kommune.no,
+NO,Vågan Library,,Vågan Municipality,1,https://vagan.bibliotek.io/nb,https://vagan.bibliotek.io/nb/arrangementer/avholdte-arrangementer,Custom Website / HTML,,Newsletter Work List,,bibliotek@vagan.kommune.no,
+NO,Haugesund folkebibliotek,,Haugesund Municipality,1,https://haugesundbibliotek.no/nb,https://haugesundbibliotek.no/nb/arrangementer/avholdte-arrangementer,Custom Website / HTML,,Newsletter Work List,,folkebiblioteket@haugesund.kommune.no,
+NO,National Library of Norway,,Oslo Municipality,1,https://www.nb.no/,https://www.nb.no/programslipp-host-2026/,Custom Website / HTML,,Newsletter Work List,,nb@nb.no; kviss@nb.no,
+NO,Tønsberg and Færder Public Library,,Tønsberg,1,https://tnb.no/nb,https://tnb.no/nb/arrangementer/avholdte-arrangementer,Custom Website / HTML,,Newsletter Work List,,biblioteket@tonsberg.kommune.no; revetal.biblioteket@tonsberg.kommune.no,
+NO,Drammen library,,Drammen,1,https://www.drammensbiblioteket.no/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+NO,Kautokeino Public Library,,Kautokeino Municipality,1,https://kautokeinofolkebibliotek.no/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+NO,Kviteseid Public Library,,Kviteseid Municipality,1,https://vest-telemarkbiblioteka.arena.axiell.com/-/kviteseid-folkebibliotek#/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)

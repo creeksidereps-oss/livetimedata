@@ -1,0 +1,4 @@
+Jurisdiction,Library System Name,Region,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+UY,National Library of Uruguay,,Municipality B,1,https://www.bibna.gub.uy/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+UY,Biblioteca Central de Educación Secundaria Prof. Carlos Real de Azúa,,Municipality B,1,https://accounts.google.com/v3/signin/identifier?continue=https://sites.google.com/site/bibliotecacentraldesecundaria/&followup=https://sites.google.com/site/bibliotecacentraldesecundaria/&osid=1&passive=1209600&service=wise&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-2077619638:1798556373495074,,No Calendar Found,,Newsletter Work List,,,
+UY,Biblioteca Nuestros Hijos,,Montevideo,1,https://bibliotecanuestroshijos.com.uy/,,No Calendar Found,,Newsletter Work List,,,

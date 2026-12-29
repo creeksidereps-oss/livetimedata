@@ -1,0 +1,17 @@
+Jurisdiction,Library System Name,Region,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+IL,Herzliya Public Libraries,,Herzliya,1,https://herzliya-lib.org/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+IL,National Library of Israel,,Jerusalem,1,https://www.nli.org.il/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+IL,Q31197630,,Kfar Saba,1,https://www.kfar-saba.muni.il/%D7%A1%D7%A4%D7%A8%D7%99%D7%99%D7%94-%D7%9E%D7%A8%D7%9B%D7%96%D7%99%D7%AA/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+IL,Tel Aviv Public Libraries,,Tel Aviv,22,https://www.tel-aviv.gov.il/en/Residents/Culture/Pages/Libraries.aspx,,Fetch Failed (472),,Newsletter Work List,,,Homepage fetch failed (472 )
+IL,Beit Ariela,,Tel Aviv,1,http://www.tel-aviv.gov.il/ariela,,Fetch Failed (472),,Newsletter Work List,,,Homepage fetch failed (472 )
+IL,Kiryat Motzkin municipal library,,Kiryat Motzkin,1,https://www.infocenters.co.il/kmpl,,Fetch Failed (405),,Newsletter Work List,,,Homepage fetch failed (405 )
+IL,Q6908420,,Petah Tikva,1,http://ptikva.libraries.co.il/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+IL,Ashdod Public Library,,Ashdod,1,https://www.ironit.org.il/city-cultural-institutions/%D7%94%D7%A1%D7%A4%D7%A8%D7%99%D7%94-%D7%94%D7%A2%D7%99%D7%A8%D7%95%D7%A0%D7%99%D7%AA-%D7%A2%D7%B4%D7%A9-%D7%9E%D7%90%D7%99%D7%A8%D7%94%D7%95%D7%A3/,https://www.ironit.org.il/programs/ashdodshira%202026/mobile/?temp_id=1071,Custom Website / HTML,,Newsletter Work List,,,
+IL,Q31197762,,Kiryat Bialik,1,https://qbialik.agronplus.org/,,No Calendar Found,,Newsletter Work List,,sifriyabialik1@gmail.com,
+IL,Zevulun Hammer library,,Lod,1,https://agronplus.org/,,No Calendar Found,,Newsletter Work List,,,
+IL,Kiryat Yam municipal library,,Kiryat Yam,1,https://kiryatyam.agronplus.org/,https://kiryatyam.agronplus.org/events/,Custom Website / HTML,,Newsletter Work List,,library.ky@gmail.com,
+IL,The Center for Accessible Culture,,Tel Aviv,1,https://www.clfb.org.il/heb/main/,https://calendar.google.com/calendar/embed?src=clfbevents%40gmail.com&ctz=Asia%2FJerusalem,Google Calendar,google_calendar_embed,Seeded (Priority Queue -> 30-day Recrawl),,,
+IL,Q130285209,,Kfar Yona,1,https://kfaryona.agronplus.org/,https://kfaryona.agronplus.org/events/,Custom Website / HTML,,Newsletter Work List,,libyona@gmail.com,
+IL,Rambam Library,,Tel Aviv,1,https://ariela.today/departments/rambam,https://ariela.today/events/audience:events-infants,Custom Website / HTML,,Newsletter Work List,,rambaml1@gmail.com,
+IL,Holon Mediatheque,,Holon,1,https://www.mediatheque.org.il/,https://main-library.org.il/events/,Custom Website / HTML,,Newsletter Work List,,,
+IL,Kotar Rishon,,Rishon LeZion,1,https://www.kotar-rishon-lezion.org.il/,https://www.kotar-rishon-lezion.org.il/events-category/eventsactivities/digitalzooms/,Custom Website / HTML,,Newsletter Work List,https://kotar-rishon-lezion.inwise.net/newsletter,haviv@rishon-lezion.org.il; taf@rishon-lezion.org.il,

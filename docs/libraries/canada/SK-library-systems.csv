@@ -1,0 +1,11 @@
+Jurisdiction,Library System Name,Region,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+SK,Chinook Regional Library,,Swift Current,32,https://chinooklibrary.ca/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+SK,Lakeland Library Region,,North Battleford,31,https://www.lakelandlibrary.ca/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+SK,Palliser Regional Library (Moose Jaw),,Moose Jaw,20,https://palliserlibrary.ca/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+SK,Parkland Regional Library (SK),,Yorkton,46,https://parklandlibrary.ca/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+SK,Saskatoon Public Library,,Saskatoon,9,https://saskatoonlibrary.ca/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+SK,Wapiti Regional Library (Prince Albert),,Prince Albert,45,https://wapitilibrary.ca/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+SK,Southeast Regional Library (Weyburn),,Weyburn,47,https://southeastlibrary.ca/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+SK,Wheatland Regional Library,,Saskatoon,35,https://www.wheatland.sk.ca/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+SK,Regina Public Library,,Regina,9,https://www.reginalibrary.ca/,https://www.reginalibrary.ca/programs,Custom Website / HTML,,Newsletter Work List,https://www.reginalibrary.ca/services/newsletters,askalibrarian@reginalibrary.ca,
+SK,Pahkisimon Nuyeʔáh Library System (Northern SK),,La Ronge,16,https://www.pnls.lib.sk.ca/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)

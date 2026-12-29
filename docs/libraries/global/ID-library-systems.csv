@@ -1,0 +1,6 @@
+Jurisdiction,Library System Name,Region,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+ID,Bung Hatta Library,,Bukittinggi,1,https://upt-perpusbunghatta.perpusnas.go.id/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+ID,Balinese Language Center,,Penatih,1,http://balaibahasaprovinsibali.kemdikbud.go.id/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+ID,National Library of Indonesia,,Central Jakarta,1,https://www.perpusnas.go.id/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+ID,Q124397263,,Pamekasan,1,http://perpustakaan.pamekasankab.go.id/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+ID,Melek Huruf,,,1,https://melekhuruf.com/,,No Calendar Found,,Newsletter Work List,,melekhurufmagelang@gmail.com,

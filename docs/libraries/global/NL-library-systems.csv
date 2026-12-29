@@ -1,0 +1,186 @@
+Jurisdiction,Library System Name,Region,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+NL,Almere Stad public library,,Amstelveen,1,https://www.denieuwebibliotheek.nl/vestigingen-en-openingstijden/detail.163907.html,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+NL,"Amsterdam Public Library, OBA Mercatorplein",,Amsterdam,1,https://oba.nl/nl/locaties/oba-mercatorplein,,Fetch Failed (429),,Newsletter Work List,,,Homepage fetch failed (429 )
+NL,Arnhem public youth library bus stop Malburgen-Oost - Malburcht,,Arnhem,1,"https://www.google.com/maps/dir//51.967023,5.917102999999997",,No Calendar Found,,Newsletter Work List,,,
+NL,Arnhem Public and Gelderland Scientific Library Foundation,,,1,https://www.bibliotheekarnhem.nl,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+NL,Airport Library Schiphol,,Haarlemmermeer,1,http://www.airportlibrary.nl,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+NL,"Bibliotheek Angstel, Vecht en Venen",,,1,https://www.bibliotheekavv.nl/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+NL,Arnhem public youth library bus service,,Arnhem,1,https://www.google.com/maps/d/viewer?mid=11dQVk0f0Tczk3VSQ_9xjkxqOSEA&msa=0,,No Calendar Found,,Newsletter Work List,,,
+NL,Bibliotheek Amstelland,,,1,https://www.debibliotheekamstelland.nl/,,No Calendar Found,,Newsletter Work List,,,
+NL,Arnhem public library external stacks,,Arnhem,1,http://www.bibliotheekarnhem.nl/collecties/aanvragen-en-inzagen-extern-magazijn.html,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+NL,Bibliotheek Den Haag,,The Hague,17,https://www.bibliotheekdenhaag.nl/,https://www.bibliotheekdenhaag.nl/activiteiten/activiteiten.filter.html?l=metatags-activity-location%3Aden-haag%2Fcentrale-bibliotheek&k=den-haag%3Alezenmetdestad,Custom Website / HTML,,Newsletter Work List,,,
+NL,Aalst public library,,Zaltbommel,1,https://www.bibliotheekrivierenland.nl/Openingstijden/openingstijden/detail.11616852.html/bibliotheek-aalst/,https://www.bibliotheekrivierenland.nl/agenda/buren.html,Custom Website / HTML,,Newsletter Work List,,klantenservice@bibliotheekrivierenland.nl; loeki.bruinink@bibliotheekrivierenland.nl,
+NL,Bibliocenter,,,1,https://www.bibliocenter.nl/,https://bibliocenter.op-shop.nl/,Custom Website / HTML,,Newsletter Work List,,info@bibliocenter.nl,
+NL,BiblioPlus,,,1,https://www.biblioplus.nl/,https://biblioplus.op-shop.nl/,Custom Website / HTML,,Newsletter Work List,,,
+NL,Almelo Public Library Foundation,,,1,https://www.bibliotheekalmelo.nl/,https://weblocal.bibliotheekalmelo.nl/agenda?referer=almelo,JSON-LD Event,,Seeded (Priority Queue -> 30-day Recrawl),,,
+NL,Aan den IJssel Public Library Foundation,,,1,https://www.bibliotheekaandenijssel.nl/,https://www.bibliotheekaandenijssel.nl/activiteiten.html,Custom Website / HTML,,Newsletter Work List,,,
+NL,Bibliotheek Bollenstreek,,,1,https://www.bibliotheekbollenstreek.nl/,https://bibliotheekbollenstreek.op-shop.nl/,Custom Website / HTML,,Newsletter Work List,,,
+NL,Bibliorura,,,1,https://bibliorura.nl/,https://bibliorura.nl/voorwaarden-deelname-activiteit,Custom Website / HTML,,Newsletter Work List,https://bibliorura.nl/wise-apps/opac/4799/subscription/newsletter,communicatie@bibliorura.nl; programmering@bibliorura.nl,
+NL,Bibliotheek De Kempen,,,1,https://www.bibliotheekdekempen.nl/,https://www.bibliotheekdekempen.nl/activiteiten.html,Custom Website / HTML,,Newsletter Work List,,,
+NL,Bibliotheek Eemland,,,1,https://www.bibliotheekeemland.nl/,https://bibliotheekeemland.op-shop.nl/,Custom Website / HTML,,Newsletter Work List,,,
+NL,Bibliotheek Hoeksche Waard,,,1,https://www.bibliotheekhoekschewaard.nl/,https://www.bibliotheekhoekschewaard.nl/actueel/agenda/maak-je-eigen-confettikanon-voor-oud---nieuw.html,Custom Website / HTML,,Newsletter Work List,,,
+NL,Bibliotheek Hoorn,,,1,https://www.bibliotheekhoorn.nl/,https://www.bibliotheekhoorn.nl/doen/Agenda.html,Custom Website / HTML,,Newsletter Work List,,,
+NL,Bibliotheek gemeente Barneveld,,,1,https://www.bibliotheekbarneveld.nl/,https://barneveld-kootwijkerbroek-voorthuizen.op-shop.nl/,Custom Website / HTML,,Newsletter Work List,,,
+NL,Almelo public library,,Almelo,1,https://www.bibliotheekalmelo.nl/,https://weblocal.bibliotheekalmelo.nl/agenda?referer=almelo,JSON-LD Event,,Covered by Shared Regional Calendar,,,
+NL,Bibliotheek Landgraaf-Onderbanken,,,1,https://www.bibliotheeklandgraaf.nl/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+NL,BiblioNu,,,1,https://www.biblionu.nl/,https://www.biblionu.nl/agenda/agenda1.html,Custom Website / HTML,,Newsletter Work List,https://webcat.hostedwise.nl/wise-apps/forms/7704/subscription/newsletter/I120/form,,
+NL,Aan de Vliet Public Library Foundation,,,1,https://www.bibliotheekaandevliet.nl/,https://www.bibliotheekaandevliet.nl/activiteiten.html,Custom Website / HTML,,Newsletter Work List,,,
+NL,Bibliotheek De Lage Beemden,,,1,https://www.bibliotheeklagebeemden.nl/,https://delagebeemden.op-shop.nl/,Custom Website / HTML,,Newsletter Work List,,,
+NL,Bibliotheek Gooi+,,,1,https://www.bibliotheekgooiplus.nl/,https://bibliotheekgooiplus.op-shop.nl/,Custom Website / HTML,,Newsletter Work List,,,
+NL,Bibliotheek Nuth,,,1,https://www.bibliotheeknuth.nl/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+NL,Bibliotheek Kennemerwaard,,,1,https://www.bibliotheekkennemerwaard.nl/,,No Calendar Found,,Newsletter Work List,,,
+NL,Assen Public Library Foundation,,,1,https://denieuwekolk.nl/,https://denieuwekolk.nl/bieb/agenda,Custom Website / HTML,,Newsletter Work List,,info@denieuwekolk.nl,
+NL,Bibliotheek Lek & IJssel,,,1,https://www.bibliotheeklekijssel.nl/,https://www.bibliotheeklekijssel.nl/agenda.html,Custom Website / HTML,,Newsletter Work List,,,
+NL,Achterhoekse Poort Public Library Foundation,,,1,https://www.poortvangelre.nl/home.html,https://www.poortvangelre.nl/activiteitenoverzicht.html,Custom Website / HTML,,Newsletter Work List,,,
+NL,Bibliotheek Rotterdam,,Rotterdam,24,https://www.bibliotheek.rotterdam.nl/,,No Calendar Found,,Newsletter Work List,,,
+NL,Bibliotheek Gelderland Zuid,,,1,https://www.obgz.nl/,https://obgz.op-shop.nl/,Custom Website / HTML,,Newsletter Work List,,,
+NL,Arnhem public library plus collection,,Arnhem,1,https://www.plusbibliotheken.nl/vestigingenoverzicht/vestigingen.5376301.html/pluscollectie-bibliotheek-arnhem/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+NL,Beilen public library,,Midden-Drenthe,1,https://www.bibliotheekbeilen.nl/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+NL,Best public library,,Best,1,https://bibliotheek.cultuurspoorbest.nl/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+NL,Bibliotheek Velsen,,,1,https://www.bibliotheekvelsen.nl/,https://www.bibliotheekvelsen.nl/home/agenda/samenlezenCB.31122026.html,Custom Website / HTML,,Newsletter Work List,,info@bibliotheekvelsen.nl,
+NL,Bibliotheek IJmond Noord,,,1,https://www.bibliotheekijmondnoord.nl/,https://obijmond.op-shop.nl/,Custom Website / HTML,,Newsletter Work List,,,
+NL,Biblionet Groningen,,,1,https://www.groningsebibliotheken.nl/,https://ticketing.groningsebibliotheken.nl/agenda,Custom Website / HTML,,Newsletter Work List,,,
+NL,Bibliotheek Het Groene Hart,,,1,https://www.bibliotheekhetgroenehart.nl/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+NL,Bibliotheek Utrecht,,Utrecht,13,https://www.bibliotheekutrecht.nl/,https://www.bibliotheekutrecht.nl/agenda/vakantiefestival.html,Custom Website / HTML,,Newsletter Work List,,,
+NL,Brunssum Public Library Foundation,,,1,https://www.bibliotheekbrunssum.nl,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+NL,Bibliotheek Z-O-U-T,,,1,https://www.bibliotheekzout.nl/,https://www.bibliotheekzout.nl/Agenda/overzichtspagina-s/overzicht-zoute-inval.html,Custom Website / HTML,,Newsletter Work List,,,
+NL,BplusC public library Leiden Het Gebouw,,Leiden,1,https://www.bplusc.nl/bibliotheek/bibliotheek-het-gebouw/,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+NL,Breda Public Library,,,1,https://www.bibliotheekbreda.nl/,,No Calendar Found,,Newsletter Work List,,,
+NL,CultuurSpoor Best Foundation,,,1,https://www.cultuurspoorbest.nl,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+NL,Bibliotheek Oosterschelde,,,1,https://www.bibliotheekoosterschelde.nl/,https://oosterschelde.op-shop.nl/,Custom Website / HTML,,Newsletter Work List,,,
+NL,Borne Public Library Foundation,,,1,https://www.bibliotheekborne.nl/,https://www.bibliotheekborne.nl/activiteiten/raad-en-daad.html,Custom Website / HTML,,Newsletter Work List,,reuring@kulturhusborne.nl,
+NL,Bibliotheek Helmond-Peel,,,1,https://www.bibliotheekhelmondpeel.nl/,https://catalogus.bibliotheekhelmondpeel.nl/airwebopac/www.main.cls?surl=useractivities,Custom Website / HTML,,Newsletter Work List,,,
+NL,Bibliotheek West-Brabant,,,1,https://www.bibliotheekwb.nl/,https://bibliotheekwb.op-shop.nl/,Custom Website / HTML,,Newsletter Work List,,,
+NL,Bibliotheek Noordwest Veluwe,,,1,https://www.bibliotheeknoordwestveluwe.nl/,https://www.bibliotheeknoordwestveluwe.nl/activiteiten.html,Custom Website / HTML,,Newsletter Work List,,,
+NL,Bibliotheek Waterland,,,1,https://www.bibliotheekwaterland.nl/,https://bibliotheekwaterland.op-shop.nl/,Custom Website / HTML,,Newsletter Work List,,,
+NL,de Bibliotheek de Plataan,,Vlaardingen,1,https://www.debibliotheekdeplataan.nl/,https://www.debibliotheekdeplataan.nl/agenda/agenda-jeugd.html,Custom Website / HTML,,Newsletter Work List,,communicatie@debibliotheekdeplataan.nl,
+NL,"De Domijnen Public Library, Art and Culture Foundation",,,1,https://www.dedomijnen.nl/,,Fetch Failed (500),,Newsletter Work List,,,Homepage fetch failed (500 )
+NL,Apeldoorn De Bouwhof public youth library,,Apeldoorn,1,https://www.coda-apeldoorn.nl/plan-je-bezoek,https://www.coda-apeldoorn.nl/agenda,Custom Website / HTML,,Newsletter Work List,,mail@coda-apeldoorn.nl; ledenadministratie@coda-apeldoorn.nl,
+NL,C. Bibliotheek,,,1,https://www.cpunt.nl/bibliotheek,https://www.cpunt.nl/agenda,Custom Website / HTML,,Newsletter Work List,,info@cre8ion.com; info@cpunt.nl,
+NL,Bibliotheken Gemeente Nijkerk,,,1,https://www.bibliotheeknijkerk.nl/,https://www.bibliotheeknijkerk.nl/activiteiten.html,Custom Website / HTML,,Newsletter Work List,,,
+NL,BIJ de Bieb,,,1,https://www.bijdebieb.nl/,https://www.bijdebieb.nl/activiteiten-bij.html,Custom Website / HTML,,Newsletter Work List,,,
+NL,Dalfsen-Nieuwleusen Public Library Foundation,,,1,https://www.bibliotheekdalfsen.nl/,https://weblocal.bibliotheekdalfsen.nl/agenda?referer=dalfsen,JSON-LD Event,,Seeded (Priority Queue -> 30-day Recrawl),,taalpunt@bibliotheekdalfsen.nl,
+NL,De Bibliotheek Maas en Peel,,,1,https://www.debibliotheekmaasenpeel.nl/,https://debibliotheekmaasenpeel.op-shop.nl/,Custom Website / HTML,,Newsletter Work List,,,
+NL,Bibliotheek Idea,,,1,https://kunstenhuisidea.nl/,https://kunstenhuisidea.nl/agenda/bibliotheek/,Custom Website / HTML,,Newsletter Work List,,info@kunstenhuisidea.nl,
+NL,Etten-Leur public library,,Etten-Leur,1,https://bibliotheek.nieuwenobelaer.nl/iguana/www.main.cls?surl=NN,,No Calendar Found,,Newsletter Work List,,,
+NL,de Bibliotheek Venlo,,,1,https://www.bibliotheekvenlo.nl/,https://bibliotheekvenlo.op-shop.nl/,Custom Website / HTML,,Newsletter Work List,,,
+NL,Brummen and Voorst Public Library Foundation,,,1,https://www.bijdebieb.nl/,https://www.bijdebieb.nl/activiteiten-bij.html,Custom Website / HTML,,Newsletter Work List,,,
+NL,Dinkelland Public Library Foundation,,,1,https://www.bibliotheekdinkelland.nl/,https://www.bibliotheekdinkelland.nl/activiteiten/raad-en-daad.html,Custom Website / HTML,,Newsletter Work List,,info@bibliotheekdinkelland.nl,
+NL,de Bibliotheek Schiedam,,,1,https://www.debibliotheekschiedam.nl/,https://debibliotheekschiedam.op-shop.nl/,Custom Website / HTML,,Newsletter Work List,,,
+NL,De Groene Venen Public Library Foundation,,,1,https://www.bibliotheekdegroenevenen.nl/,https://bibliotheekdegroenevenen.op-shop.nl/,Custom Website / HTML,,Newsletter Work List,,basisvaardigheden@bibliotheekdegroenevenen.nl,
+NL,DOK Delft city center public library,,Delft,1,https://www.dok.info/openingstijden/detail.10839635.html,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+NL,Cultura,,Ede,1,https://cultura-ede.nl/,https://cultura-ede.nl/agenda,Custom Website / HTML,,Newsletter Work List,,info@cultura-ede.nl,
+NL,Deventer Public Library Foundation,,,1,https://www.bibliotheekdeventer.nl/,https://www.bibliotheekdeventer.nl/agenda-overzicht.html,Custom Website / HTML,,Newsletter Work List,,,
+NL,de bblthk,,,1,https://www.bblthk.nl/,https://www.bblthk.nl/cultuur/activiteiten.html,Custom Website / HTML,,Newsletter Work List,,programmateam@bblthk.nl,
+NL,FlevoMeer Bibliotheek,,,1,https://www.flevomeerbibliotheek.nl/,,No Calendar Found,,Newsletter Work List,,,
+NL,De Bieb voor de Zaanstreek,,,1,https://debieb.nl/,https://debieb.nl/agenda,Custom Website / HTML,,Newsletter Work List,,,
+NL,Haaksbergen Kulturhus Foundation,,,1,https://www.kulturhushaaksbergen.nl/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+NL,Enschede central public library,,Enschede,1,https://www.bibliotheekenschede.nl/vestigingen-en-openingstijden.html,https://www.bibliotheekenschede.nl/activiteiten.html,Custom Website / HTML,,Newsletter Work List,,,
+NL,de Bibliotheek CultuurPuntAltena,,,1,https://www.bibliotheekaltena.nl/,https://bibliotheekcultuurpuntaltena.op-shop.nl/,Custom Website / HTML,,Newsletter Work List,,,
+NL,Bibliotheek Veluwezoom,,,1,https://www.bibliotheekveluwezoom.nl,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+NL,Bovensmilde public library,,Midden-Drenthe,1,https://www.bibliotheekbovensmilde.nl/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+NL,De Liemers Public Library Foundation,,,1,https://liemerskunstwerk.nl/bibliotheek/,https://liemerskunstwerk.nl/agenda/,Custom Website / HTML,,Newsletter Work List,,info@liemerskunstwerk.nl,
+NL,Bibliotheek Katwijk,,,1,https://cultuurhuisplanck.nl/,https://cultuurhuisplanck.nl/activiteiten/interview-met-splinter-chabot-908/,Custom Website / HTML,,Newsletter Work List,,,
+NL,CODA Apeldoorn Central public library,,Apeldoorn,1,http://www.coda-apeldoorn.nl/bibliotheek,http://www.coda-apeldoorn.nl/agenda,Custom Website / HTML,,Newsletter Work List,,ledenadministratie@coda-apeldoorn.nl; t.gerichhausen@coda-apeldoorn.nl,
+NL,Gulpen-Wittem Public Library Foundation,,,1,https://www.bibliotheekgulpen-wittem.nl/,https://www.bibliotheekgulpen-wittem.nl/agenda/agendaoverzicht/inloopochtend.04012027.html,Custom Website / HTML,,Newsletter Work List,,%20info@bibliotheekgulpen-wittem.nl; info@bibliotheekgulpen-wittem.nl,
+NL,Bibliotheek Dommeldal,,,1,https://www.bibliotheekdommeldal.nl/iguana/www.main.cls?surl=DD_Home,https://www.bibliotheekdommeldal.nl/iguana/www.main.cls?sUrl=UserActivities&t=1589542227725,Custom Website / HTML,,Newsletter Work List,,,
+NL,Karmac Bibliotheek,,,1,https://www.karmacbibliotheek.nl/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+NL,Huis73,,,1,https://www.huis73.nl/,https://live-huis73.pantheonsite.io/agenda,Custom Website / HTML,,Newsletter Work List,,,
+NL,Heiloo Public Library Foundation,,,1,https://www.bibliotheekheiloo.nl/,https://www.bibliotheekheiloo.nl/activiteiten/nieuws/cadeautip---geef-de-bibliotheek-cadeau-.html,Custom Website / HTML,,Newsletter Work List,,,
+NL,Haarlem central public library,,Haarlem,1,https://www.bibliotheekzuidkennemerland.nl/klantenservice/openingstijden-adressen/detail.10111691.html,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+NL,Haaksbergen public library,,Haaksbergen,1,https://www.bibliotheekenschede.nl/overons/debibliotheekhaaksbergen.html,https://www.bibliotheekenschede.nl/activiteiten.html,Custom Website / HTML,,Newsletter Work List,,,
+NL,Bibliotheca Philosophica Hermetica,,Amsterdam,1,https://hermetica.uva.nl/,https://hermetica.uva.nl/news-and-events/past-events,Custom Website / HTML,,Newsletter Work List,,,
+NL,Eygelshoven public library,,Kerkrade,1,https://www.bibliotheekkerkrade.nl/klantenservice/vestigingen-en-openingstijden/overzicht/detail.199374.html/bibliotheek-eygelshoven/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+NL,Alteveer-Kerkenveld public library service point,,De Wolden,1,http://alteveer.bibliotheekzuidwolde.nl/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+NL,Hardenberg Public Library Foundation,,,1,https://www.bibliotheekhardenberg.nl/,https://weblocal.bibliotheekhardenberg.nl/agenda?referer=hardenberg,JSON-LD Event,,Seeded (Priority Queue -> 30-day Recrawl),https://rijnbrink.hostedwise.nl/wise-apps/forms/9019/subscription/newsletter/I009/form?rewrite=1,,
+NL,De tweede verdieping,,,1,https://bibliotheeknieuwegein.nl/,https://bibliotheeknieuwegein.nl/agenda/,Custom Website / HTML,,Newsletter Work List,,klantenservice@bibliotheeknieuwegein.nl,
+NL,Heusden Public Library Foundation,,,1,https://www.bibliotheekheusden.nl/,https://bibliotheekheusden.op-shop.nl/,Custom Website / HTML,,Newsletter Work List,,,
+NL,"Eindhoven public library, location de Witte Dame, city center",,Eindhoven,1,https://www.dbre.nl/over-ons/openingstijden/detail.913988.html,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+NL,Het Groene Hart (Utrecht Zuid West) Public Library Foundation,,,1,https://www.hotelutrecht.net/nl/regiobibliotheekhetgroenehart/,https://www.hotelutrecht.net/nl/agenda/klikentik-oudewater-27032017-p/,Custom Website / HTML,,Newsletter Work List,,,
+NL,Hengelo City public library,,Hengelo,1,https://www.bibliotheektwente.nl/,,No Calendar Found,,Newsletter Work List,,,
+NL,Hof van Twente Public Library Foundation,,,1,https://www.bibliotheektwente.nl/,,No Calendar Found,,Newsletter Work List,,,
+NL,Heuvellandbibliotheken,,,1,https://www.heuvellandbibliotheken.nl/,https://heuvelland.op-shop.nl/,Custom Website / HTML,,Newsletter Work List,,,
+NL,Kruisland public library service point,,Steenbergen,1,https://cat.markiezaatsbibliotheken.nl/iguana/www.main.cls?surl=Servicepunt_Kruisland,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+NL,Gytsjerk public library,,Tytsjerksteradiel,1,https://www.dbieb.nl/openingstijden-overzicht/detail.9663491.html/dbieb-gytsjerk/,https://dbieb.op-shop.nl/,Custom Website / HTML,,Newsletter Work List,,klantenservice@dbieb.nl,
+NL,Hoogeveen Public Library Foundation,,,1,https://www.bibliotheekhoogeveen.nl/,https://www.bibliotheekhoogeveen.nl/activiteiten.html,Custom Website / HTML,,Newsletter Work List,,,
+NL,Maassluis-Midden-Delfland Public Library Foundation,,,1,https://www.debibliotheekmm.nl/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+NL,Kampen Public Library Foundation,,,1,https://stadkamer.nl/,https://stadkamer.nl/agenda,Custom Website / HTML,,Newsletter Work List,,,
+NL,LeesLokaal,,,1,https://leeslokaal-uitgeest.nl/,,No Calendar Found,,Newsletter Work List,,info@leeslokaal-uitgeest.nl,
+NL,Etten-Leur Public Library Foundation,,,1,https://www.denobelaer.nl/bibliotheek,https://www.denobelaer.nl/agenda,Custom Website / HTML,,Newsletter Work List,,info@denobelaer.nl,
+NL,KopGroep Bibliotheken,,,1,https://www.kopgroepbibliotheken.nl/,https://kopgroep.op-shop.nl/,Custom Website / HTML,,Newsletter Work List,,,
+NL,Maastricht Public Library,,,1,https://www.centreceramique.nl/Bibliotheek,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+NL,Ommen Public Library Foundation,,,1,https://www.bibliotheekommen.nl/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+NL,OBA (Openbare Bibliotheek Amsterdam),,Amsterdam,28,https://www.oba.nl/,,Fetch Failed (429),,Newsletter Work List,,,Homepage fetch failed (429 )
+NL,Meerssen Public Library Foundation,,,1,https://www.bibliotheekmeerssen.nl/,https://www.bibliotheekmeerssen.nl/activiteiten/agenda1.html,Custom Website / HTML,,Newsletter Work List,https://eds16.mailcamp.nl/subscribeform.php?form=21&token=1ceb8445108f043c9b05c4634eaed9f11740402654,,
+NL,Kop van Overijssel Public Library Foundation,,,1,https://mijnbieb.nl/,https://mijnbieb.nl/agenda/,WordPress Tribe,,Seeded (Priority Queue -> 30-day Recrawl),,,
+NL,Huizen public library,,Huizen,1,https://www.bibliotheekgooiplus.nl/,https://bibliotheekgooiplus.op-shop.nl/,Custom Website / HTML,,Newsletter Work List,,,
+NL,Noord-Veluwe Public Library Foundation,,,1,https://www.bibliotheeknoord-veluwe.nl/,https://www.bibliotheeknoord-veluwe.nl/activiteiten.html,Custom Website / HTML,,Newsletter Work List,,,
+NL,Groninger Forum Public Library,,Groningen,1,https://forum.nl/nl/bibliotheek,https://forum.nl/nl/agenda?categorie=talks-events#filter-form,Custom Website / HTML,,Newsletter Work List,,info@cre8ion.com,
+NL,Gouda Public Library Foundation,,,1,https://www.bibliotheekgouda.nl/,https://bibliotheekgouda.op-shop.nl/,Custom Website / HTML,,Newsletter Work List,,,
+NL,Oldenzaal Public Library Foundation,,,1,https://www.bibliotheektwente.nl/,,No Calendar Found,,Newsletter Work List,,,
+NL,Krimpenerwaard Public Library Foundation,,,1,https://www.debibliotheekkrimpenerwaard.nl/,https://debibliotheekkrimpenerwaard.op-shop.nl/,Custom Website / HTML,,Newsletter Work List,,,
+NL,Dordrecht Crabbehof public library,,Dordrecht,1,https://www.debibliotheekaanzet.nl/bibliotheek-dordrecht-crabbehof,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+NL,Oostland Public Library Foundation,,,1,https://www.bibliotheekoostland.nl/,https://www.bibliotheekoostland.nl/agenda/agenda-spreekuren.html,Custom Website / HTML,,Newsletter Work List,,,
+NL,Langedijk Public Library Foundation,,,1,https://www.bibliotheekkennemerwaard.nl/,,No Calendar Found,,Newsletter Work List,,,
+NL,Rozet Gelderland public heritage library,,Arnhem,1,https://www.erfgoedcentrumrozet.nl/bezoek,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+NL,Midden-Brabant Public Library Foundation,,,1,https://www.bibliotheekmb.nl/,https://bibliotheekmb.op-shop.nl/,Custom Website / HTML,,Newsletter Work List,,,
+NL,Rijnbrink,,,1,https://www.rijnbrink.nl/,,No Calendar Found,,Newsletter Work List,,info@rijnbrink.nl,
+NL,Stadkamer Zwolle Foundation,,,1,https://stadkamer.nl/,https://stadkamer.nl/agenda,Custom Website / HTML,,Newsletter Work List,,,
+NL,Schiedam WOT Centrum West public library,,Schiedam,1,https://www.debibliotheekschiedam.info/locaties/locaties-van-de-bibliotheek-schiedam/de-bibliotheek-in-wot-west,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+NL,Noord Oost Brabantse Bibliotheken,,,1,https://www.nobb.nl/,https://nobb.op-shop.nl/,Custom Website / HTML,,Newsletter Work List,,,
+NL,SCHUNCK Bibliotheek Heerlen,,,1,https://www.bibliotheekheerlen.nl/,https://www.bibliotheekheerlen.nl/Agenda/tweedehands-boekenmarkt-bibliotheek.html,Custom Website / HTML,,Newsletter Work List,,,
+NL,Rijn en Venen Public Library Foundation,,,1,https://www.bibliotheekrijnenvenen.nl/,https://rijnenvenen.op-shop.nl/,Custom Website / HTML,,Newsletter Work List,,duurzaam@bibliotheekrijnenvenen.nl,
+NL,The Base Schiphol public library,,Haarlemmermeer,1,https://www.schiphol.nl/nl/real-estate/aanbod/the-base/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+NL,"Maastricht public library, service point Malpertuis",,Maastricht,1,https://www.bibliotheekmaastricht.nl/,https://www.centreceramique.nl/praktische-informatie/activiteit-organiseren,Custom Website / HTML,,Newsletter Work List,,,
+NL,Oost-Achterhoek Public Library Foundation,,,1,https://www.oostachterhoek.nl/,https://oostachterhoek.op-shop.nl/,Custom Website / HTML,,Newsletter Work List,,,
+NL,De Nije Skalm,,Leeuwarden,1,https://nijeskalm.nl/,https://www.google.com/calendar/render?cid=webcal%3A%2F%2Fnijeskalm.nl%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist,WordPress Tribe,,Seeded (Priority Queue -> 30-day Recrawl),,info@nijeskalm.nl; i.calsbeek@amaryllisleeuwarden.nl,
+NL,Smallingerland Public Library Foundation,,,1,https://www.bibliotheekdrachten.nl/,https://bibliotheekdrachten.op-shop.nl/,Custom Website / HTML,,Newsletter Work List,,info@bibliotheekdrachten.nl,
+NL,Stichting Openbare Bibliotheek en Volksuniversiteit Hilversum,,,1,https://www.bibliotheekhilversum.nl/,https://www.bibliotheekhilversum.nl/agenda/spreekuren.html,Custom Website / HTML,,Newsletter Work List,,hulp@bibliotheekhilversum.nl,
+NL,Montferland Public Library Foundation,,,1,https://www.poortvangelre.nl/home.html,https://www.poortvangelre.nl/activiteitenoverzicht.html,Custom Website / HTML,,Newsletter Work List,,,
+NL,Rijssen-Holten Public Library Foundation,,,1,https://www.bibliotheekrijssenholten.nl/,https://bibliotheekrijssenholten.op-shop.nl/,Custom Website / HTML,,Newsletter Work List,,,
+NL,Scherpenzeel Public Library Foundation,,,1,https://www.bibliotheekscherpenzeel.nl/,https://bibliotheekscherpenzeel.op-shop.nl/,Custom Website / HTML,,Newsletter Work List,,,
+NL,Royal Library of the Netherlands,,The Hague,1,https://www.kb.nl/,https://www.kb.nl/agenda,JSON-LD Event,,Seeded (Priority Queue -> 30-day Recrawl),,,
+NL,Vlaardingen Public Library Organisation,,,1,https://www.bibliotheek.vlaardingen.nl,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+NL,Stadsarchief en Athenaeumbibliotheek,,Deventer,1,https://www.bibliotheekdeventer.nl/athenaeumbibliotheek/,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+NL,Staphorst Public Library Foundation,,,1,https://mijnbieb.nl/,https://mijnbieb.nl/agenda/,WordPress Tribe,,Covered by Shared Regional Calendar,,,
+NL,Salland Public Library Foundation,,,1,https://www.bibliotheeksalland.nl/,https://bibliotheeksalland.op-shop.nl/,Custom Website / HTML,,Newsletter Work List,,,
+NL,Theek 5,,,1,https://www.theek5.nl/,https://www.theek5.nl/activiteiten/alle-activiteiten,Custom Website / HTML,,Newsletter Work List,,info@cre8ion.com; info@theek5.nl,
+NL,Veldhoven Public Library Foundation,,,1,https://www.bibliotheekveldhoven.nl/,https://www.bibliotheekveldhoven.nl/actueel/agenda/fotograferen-met-je-smartphone.html,Eventbrite,,Newsletter Work List,,info@bibliotheekveldhoven.nl,
+NL,The Hague Public Library,,,1,https://www.bibliotheekdenhaag.nl/,https://www.bibliotheekdenhaag.nl/activiteiten/activiteiten.filter.html?l=metatags-activity-location%3Aden-haag%2Fcentrale-bibliotheek&k=den-haag%3Alezenmetdestad,Custom Website / HTML,,Newsletter Work List,,,
+NL,VANnU Public Library Foundation,,,1,https://bibliotheekvannu.nl/en-us,,No Calendar Found,,Newsletter Work List,,,
+NL,Veenendaal Public Library Foundation,,,1,https://www.bibliotheekveenendaal.nl/,https://www.bibliotheekveenendaal.nl/Agenda/wekelijks/winters-voorleeshalfuurtje.30122026.html,Custom Website / HTML,,Newsletter Work List,,,
+NL,Stadskanaal public library,,Stadskanaal,1,https://www.groningsebibliotheken.nl/bibliotheekvestigingen/stadskanaal.html,https://ticketing.groningsebibliotheken.nl/agenda,Custom Website / HTML,,Newsletter Work List,,klantenservice@groningsebibliotheken.nl; l.waardenburg@biblionetgroningen.nl,
+NL,Spijkenisse Boekenberg public library,,Spijkenisse,1,https://www.bibliotheekzhe.nl/,https://bzhe.op-shop.nl/,Custom Website / HTML,,Newsletter Work List,,,
+NL,Westfriese Bibliotheken,,,1,https://www.westfriesebibliotheken.nl/,https://www.westfriesebibliotheken.nl/activiteiten/hulp-bij-informatie-en-taal.html,Custom Website / HTML,,Newsletter Work List,,,
+NL,Voorschoten-Wassenaar Public Library Foundation,,,1,https://www.obvw.nl/,https://www.obvw.nl/activiteiten1/activiteiten-ovz/spreekuren.html,Custom Website / HTML,,Newsletter Work List,https://app.hellodialog.com/subscribe/e3f38bedfb56a2b511d9a687,fipvoorschoten@gmail.com,
+NL,Twenterand Public Library Foundation,,,1,https://www.bibliotheektwenterand.nl/,https://weblocal.bibliotheektwenterand.nl/agenda?referer=twenterand,JSON-LD Event,,Seeded (Priority Queue -> 30-day Recrawl),https://rijnbrink.hostedwise.nl/wise-apps/forms/9052/subscription/newsletter/I024/form,,
+NL,West-Achterhoek Public Library Foundation,,,1,https://www.bibliotheekwestachterhoek.nl/,https://westachterhoek.op-shop.nl/,Custom Website / HTML,,Newsletter Work List,,,
+NL,Tubbergen Public Library Foundation,,,1,https://www.bibliotheektubbergen.nl/,https://www.bibliotheektubbergen.nl/activiteiten/raad-en-daad.html,Custom Website / HTML,,Newsletter Work List,,info@bibliotheektubbergen.nl,
+NL,Wierden Public Library Foundation,,,1,https://www.bibliotheekwierden.nl/,https://www.bibliotheekwierden.nl/activiteiten/raad-en-daad.html,Custom Website / HTML,,Newsletter Work List,,info@bibliotheekwierden.nl,
+NL,Westland Public Library Foundation,,,1,https://www.bibliotheekwestland.nl/,https://www.bibliotheekwestland.nl/activiteiten.html,Custom Website / HTML,,Newsletter Work List,,,
+NL,ZINiN Hellendoorn-Nijverdal Public Library Foundation,,,1,https://www.zininbibliotheek.nl/,https://agenda.zininbibliotheek.nl/,Custom Website / HTML,,Newsletter Work List,,,
+NL,Zoetermeer Public Library Foundation,,,1,https://www.bibliotheek-zoetermeer.nl/,https://bibliotheek-zoetermeer.op-shop.nl/,Custom Website / HTML,,Newsletter Work List,https://app.hellodialog.com/subscribe/e5a40ce2d93309be7f77ad98,,
+NL,Wijchen Public Library Foundation,,,1,https://www.bibliotheek-wijchen.nl/,https://bibliotheekwijchen.op-shop.nl/,Custom Website / HTML,,Newsletter Work List,,,
+NL,Zuid-Hollandse Delta Public Library Foundation,,,1,https://www.bibliotheekzhe.nl/,https://bzhe.op-shop.nl/,Custom Website / HTML,,Newsletter Work List,,,
+NL,Zeeuws-Vlaanderen Public Library Foundation,,,1,https://www.bibliotheekzeeuwsvlaanderen.nl/,https://biebzvl.op-shop.nl/,Custom Website / HTML,,Newsletter Work List,,,
+NL,Vlissingen public library,,Vlissingen,1,https://www.dezb.nl/openingstijden-en-adressen/detail.12334781.html,https://dezb.op-shop.nl/,Custom Website / HTML,,Newsletter Work List,,vlissingen@dezb.nl,
+NL,Zwartewaterland Public Library Foundation,,,1,https://mijnbieb.nl/,https://mijnbieb.nl/agenda/,WordPress Tribe,,Covered by Shared Regional Calendar,,,
+NL,Losser Public Library Foundation,,,1,https://www.bibliotheeklosser.nl/,https://www.fundamentlosser.nl/agenda/,Custom Website / HTML,,Newsletter Work List,,,
+NL,RegioCultuurCentrum Idea Foundation,,,1,https://kunstenhuisidea.nl/,https://kunstenhuisidea.nl/agenda/bibliotheek/,Custom Website / HTML,,Newsletter Work List,,info@kunstenhuisidea.nl,
+NL,Winschoten public library,,Oldambt,1,https://www.groningsebibliotheken.nl/bibliotheekvestigingen/winschoten.html,https://ticketing.groningsebibliotheken.nl/agenda,Custom Website / HTML,,Newsletter Work List,,klantenservice@groningsebibliotheken.nl; w.couperus@biblionetgroningen.nl,
+NL,s-Hertogenbosch Public Library Foundation,,,1,https://www.bibliotheekdenbosch.nl,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+NL,Ten Boer public library,,Groningen,1,https://forum.nl/nl/bibliotheek-ten-boer,https://forum.nl/nl/agenda?categorie=talks-events#filter-form,Custom Website / HTML,,Newsletter Work List,,info@cre8ion.com; bibliotheek@forum.nl,
+NL,De Wijk public library,,De Wolden,1,http://www.bibliotheekdewijk.nl,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+NL,Diever public library,,Westerveld,1,http://www.bibliotheekdiever.nl,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+NL,Dwingeloo public library,,Westerveld,1,http://www.bibliotheekdwingeloo.nl,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+NL,Vledder public library,,Westerveld,1,https://www.bibliotheekvledder.nl/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+NL,Westerbork public library,,Midden-Drenthe,1,https://www.bibliotheekwesterbork.nl,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+NL,Haarlemmermeer Public Library Edutheek,,Haarlemmermeer,1,http://educatie.debibliotheekhaarlemmermeer.nl,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+NL,Havelte public library,,Westerveld,1,http://www.bibliotheekhavelte.nl/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+NL,Norg public library,,Noordenveld,1,http://www.bibliotheeknorg.nl,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+NL,Peize public library,,Noordenveld,1,http://www.bibliotheekpeize.nl,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+NL,Roden public library,,Noordenveld,1,http://www.bibliotheekroden.nl,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+NL,Ruinen public library,,De Wolden,1,http://www.bibliotheekruinen.nl,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+NL,Ruinerwold public library,,De Wolden,1,http://www.bibliotheekruinerwold.nl,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+NL,Smilde public library,,Midden-Drenthe,1,http://www.bibliotheeksmilde.nl,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+NL,Zuidwolde public library,,De Wolden,1,http://www.bibliotheekzuidwolde.nl,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)

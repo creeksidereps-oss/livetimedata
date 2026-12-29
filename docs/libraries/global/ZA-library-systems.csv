@@ -1,0 +1,8 @@
+Jurisdiction,Library System Name,Region,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+ZA,City of Johannesburg Library & Information Services,,Johannesburg,87,https://cojlibs.net/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+ZA,Burgersdorp public library,,Burgersdorp,1,https://www.wslm.gov.za/libraries-index,https://www.wslm.gov.za/events-index,Custom Website / HTML,,Newsletter Work List,https://www.wslm.gov.za/newsletter-index,,
+ZA,Mossel Bay Municipality Libraries,,Mossel Bay Local Municipality,1,https://www.mosselbay.gov.za/libraries,,No Calendar Found,,Newsletter Work List,,admin@mosselbay.gov.za; mlawack@mosselbay.gov.za,
+ZA,Central Public Library Cape Town,,City of Cape Town,1,https://www.capetown.gov.za/Family%20and%20home/See-all-city-facilities/Our-service-facilities/Libraries/Central%20Public%20Library,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+ZA,City of Cape Town Libraries (100+ Branches),,Cape Town,102,https://www.capetown.gov.za/family-and-home/see-all-city-facilities/our-service-facilities/libraries/,,No Calendar Found,,Newsletter Work List,https://web1.capetown.gov.za/web1/citysubscriptions/citynewsletter,,
+ZA,Randburg Library,,City of Johannesburg Metropolitan Municipality,1,https://www.cojelearning.org.za/librarie/randburg-library/,https://www.cojelearning.org.za/readingprogrammes/,Custom Website / HTML,,Newsletter Work List,,enquiries@cojelearning.org.za,
+ZA,National Library of South Africa,,Pretoria,1,http://www.nlsa.ac.za/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 timeout)

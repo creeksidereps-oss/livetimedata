@@ -1,0 +1,88 @@
+Jurisdiction,Library System Name,Region,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+FR,Astrolabe (Melun),,Melun,1,https://www.astrolabe-melun.fr/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+FR,Annonciades Library,,Bolonha-sobre-o-Mar,1,https://lequadrant.boulogne-sur-mer.fr/iguana/www.main.cls?surl=bibliotheque-des-annonciades,,No Calendar Found,,Newsletter Work List,,bibliotheque@ville-boulogne-sur-mer.fr; mediatheque@ville-boulogne-sur-mer.fr,
+FR,Arles-sur-Tech public library,,Arles-sur-Tech,1,http://www.ville-arles-sur-tech.fr/mediatheque-intercommunale-jean-soler/,,No Calendar Found,,Newsletter Work List,,mediatheque@haut-vallespir.fr; mairie@arles-sur-tech.fr,
+FR,Bibliothèque d'étude,,Verdun,1,https://www.tourisme-verdun.com/decouverte/post/bibliotheque-d-etudes-du-grand-verdun,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+FR,Bibliothèque de Rennes Métropole,,Rennes,1,http://www.bibliotheque-rennesmetropole.fr/,,No Calendar Found,,Newsletter Work List,,,
+FR,Bibliothèque d'Etude et du Patrimoine de Périgord,,Toulouse,1,https://bibliotheque.toulouse.fr/22-bibliotheques/bibliotheque-detude-et-du-patrimoine,https://metropole.toulouse.fr/agenda,Custom Website / HTML,,Newsletter Work List,,mediation.bep@mairie-toulouse.fr,
+FR,Bibliothèque de Toulouse,,Toulouse,22,https://bibliotheque.toulouse.fr/,https://metropole.toulouse.fr/agenda,Custom Website / HTML,,Newsletter Work List,,,
+FR,Bibliothèque départementale du Val d'Oise,,Pontoise,1,https://bibliotheques.valdoise.fr/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+FR,Bibliothèque municipale de  Rodez,,Rodez,1,https://mediatheque.aveyron.fr/vos-mediatheques/bibliotheque/rodez,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+FR,bibliothèque municipale de Beaucaire,,Beaucaire,1,https://beaucaire-pom.c3rb.org/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+FR,Bibliothèque municipale de  Semur-en-Auxois,,Semur-en-Auxois,1,https://www.bibliotheque-semur-en-auxois.net/,,No Calendar Found,,Newsletter Work List,,xe.iaso@techaro.lol,
+FR,Bibliothèque Intercommunale Avranches,,Avranches,1,https://mediatheque.msm-normandie.fr/avranches,https://mediatheque.msm-normandie.fr/evenements,Custom Website / HTML,,Newsletter Work List,,bibliotheque.avranches@msm-normandie.fr; accueil@msm-normandie.fr,
+FR,"Angers, Bibliothèque municipale",,Angers,1,http://bm.angers.fr/accueil/index.html,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+FR,Bibliothèque départementale de la Loire,,Montbrison,1,http://www.loire-mediatheque.fr,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+FR,Bibliothèque municipale de Douai,,Douai,1,https://www.bm-douai.fr/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+FR,Alcazar (Marseille),,Marseille,1,https://www.bmvr.marseille.fr/,,No Calendar Found,,Newsletter Work List,,,
+FR,Bibliothèque municipale de Lyon,,Lyon,16,https://www.bm-lyon.fr/,https://www.bm-lyon.fr/programmes,Custom Website / HTML,,Newsletter Work List,https://www.bm-lyon.fr/articles/k-comme-komplot-comment-la-premiere-fake-news-change-le-cours-de-lhistoire; https://forms.mailling.bm-lyon.fr/623312c2aee38a587b186441/Ax9DA3vlSPqjVRW7PNi5zA/form.html,bm@bm-lyon.fr,
+FR,Bibliothèque départementale du Rhône,,Bron,1,http://www.mediatheque.rhone.fr,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+FR,Bibliothèques de Marseille,,Marseille,8,https://www.bmvr.marseille.fr/,,No Calendar Found,,Newsletter Work List,,,
+FR,bibliothèque municipale de Mulhouse,,,1,https://bibliotheques.mulhouse.fr/,,No Calendar Found,,Newsletter Work List,,xe.iaso@techaro.lol,
+FR,Bibliothèque municipale de Besançon,,Besançon,1,http://www.bm-besancon.fr,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+FR,Bibliothèque francophone multimédia de Limoges,,Limoges,1,https://bfm.limoges.fr/,https://bfm.limoges.fr/agenda,Custom Website / HTML,,Newsletter Work List,,,
+FR,Bibliothèque municipale de Nantes,,Nantes,10,https://bibliotheque.nantes.fr/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+FR,bibliothèque municipale de Belfort,,Belfort,1,http://www.bm.mairie-belfort.fr/,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+FR,Archives nationales,,Paris,1,https://www.archives-nationales.culture.gouv.fr/,https://www.archives-nationales.culture.gouv.fr/agenda,Custom Website / HTML,,Newsletter Work List,,developpement-publics.an@culture.gouv.fr,
+FR,Bibliothèque municipale de Dijon,,Dijon,1,https://bm.dijon.fr/,https://bm.dijon.fr/doc/CALENDAR/6474,Custom Website / HTML,,Newsletter Work List,https://app.novagouv.fr/form_dev/07ae7df4fa1dbe48dab0179d84ce8784/#/formulaire/,jean.dupont@mondomaine.fr,
+FR,bibliothèque municipale de Laval,,Laval,1,http://bibliotheques.laval.fr/site/index.aspx,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+FR,Bibliothèque Vaugirard,,15th arrondissement of Paris,1,https://bibliothequevaugirard.wordpress.com/,https://calendar.google.com/calendar/embed?src=821996e0ea0e5d2774726e6437305c47a4351ec14e81aa901d7237f63820d01f%40group.calendar.google.com&ctz=Europe%2FParis,Google Calendar,google_calendar_embed,Seeded (Priority Queue -> 30-day Recrawl),https://subscribe.wordpress.com/,,
+FR,Bibliothèque municipale de Lyon,,Lyon,1,https://www.bm-lyon.fr/,https://www.bm-lyon.fr/programmes,Custom Website / HTML,,Newsletter Work List,https://www.bm-lyon.fr/articles/k-comme-komplot-comment-la-premiere-fake-news-change-le-cours-de-lhistoire; https://forms.mailling.bm-lyon.fr/623312c2aee38a587b186441/Ax9DA3vlSPqjVRW7PNi5zA/form.html,bm@bm-lyon.fr,
+FR,Bibliothèque municipale de Périgueux,,Périgueux,1,http://www.perigueux-bibliotheque.fr,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+FR,Bibliothèque municipale de Chalon-sur-Saône,,Chalon-sur-Saône,1,https://bm-chalon.fr/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+FR,Bibliothèque municipale du Puy-en-Velay,,Le Puy-en-Velay,1,https://bibliotheque.lepuyenvelay.fr/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+FR,"Amiens, Bibliothèque municipale",,Amiens,1,https://bibliotheques.amiens.fr/medias/medias.aspx,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+FR,Bibliothèques de Bordeaux,,Bordeaux,11,https://bibliotheque.bordeaux.fr/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+FR,Bibliothèque d'Étude et du Patrimoine,,,1,https://bm-grenoble.fr/594-patrimoine.htm,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+FR,Canet-en-Roussillon public library,,Canet-en-Roussillon,1,https://resolu.net/coteradieuse/notice?id=h%3A%3A4d5b982b-e317-4a2c-b4bf-68e37475c79f,,No Calendar Found,,Newsletter Work List,,,
+FR,Bourges Bibliothèque Municipale,,Bourges,1,https://mediatheque.ville-bourges.fr/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+FR,Bibliothèque municipale de Nancy,,Nancy,1,https://www.reseau-colibris.fr/iguana/www.main.cls?sUrl=colibris,,No Calendar Found,,Newsletter Work List,,,
+FR,Louis-Garret library,,Vesoul,1,https://bibliotheque-louis-garret.vesoul.fr/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+FR,Cinema and Short Film Documentation Center La Jetée,,Clermont-Ferrand,1,https://bibliotheques-clermontmetropole.eu/iguana/www.main.cls?surl=INFOS%20PRATIQUES_Centre%20de%20documentation%20de%20La%20Jet%C3%A9e%20(Clermont-Ferrand),https://bibliotheques-clermontmetropole.eu/iguana/www.main.cls?surl=AGENDA_Tout%20lagenda,Custom Website / HTML,,Newsletter Work List,,bibliotheque.lajetee@clermontmetropole.eu,
+FR,médiathèque de Carcassonne,,Carcassonne,1,https://catalogue.carcassonne-agglo.fr/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+FR,Bibliothèque Flora Tristan,,Bordeaux,1,https://www.bordeaux.fr/bibliotheque-flora-tristan,https://www.bordeaux.fr/les-activites-aquatiques-dans-les-piscines-de-bordeaux,Custom Website / HTML,,Newsletter Work List,https://www.bordeaux.fr/newsletters-bordeaux,,
+FR,Bibliothèque municipale de Chambéry,,Chambéry,1,http://www.lebouquetdesbibliotheques.fr/chambery,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+FR,Bibliothèque municipale de Grenoble,,Grenoble,1,https://bm-grenoble.fr/,https://bm-grenoble.fr/detailstatic.aspx?RSC_BASE=CALENDAR&RSC_DOCID=4771&TITLE=gouter-philo,Custom Website / HTML,,Newsletter Work List,,recherche@grenoble.fr; jean.dupont@mondomaine.fr,
+FR,Library of Caen,,Caen,1,https://bibliotheques.caenlamer.fr/,https://bibliotheques.caenlamer.fr/Default/search.aspx?SC=AGENDA&QUERY_LABEL=,Custom Website / HTML,,Newsletter Work List,,jean.dupont@mondomaine.fr,
+FR,médiathèque d'Orléans,,Orléans,1,https://mediatheques.orleans.fr/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+FR,Médiathèque départementale de l'Isère,,Bourgoin-Jallieu,1,https://mediatheque-departementale.isere.fr/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+FR,Bibliothèque municipale de Dinan,,,1,http://www.bm-dinan.fr,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+FR,médiathèque du Trapèze,,Boulogne-Billancourt,1,https://www.boulognebillancourt.com/loisirs/culture/reseau-des-mediatheques/mediatheques-et-catalogue/mediatheque-du-trapeze,,No Calendar Found,,Newsletter Work List,,,
+FR,médiathèque Louis-Aragon,,Le Mans,1,http://www.mediatheque.ville-lemans.fr,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+FR,médiathèque Eugénie Rangier,,Marchiennes,1,https://marchiennes.fr/en/rb/565242/mediatheque-eugenie-rangier,,No Calendar Found,,Newsletter Work List,,mediatheque@marchiennes.fr; secretariat@marchiennes.fr,
+FR,Bibliothèque nationale de France,,13th arrondissement of Paris,1,https://www.bnf.fr/fr,https://www.bnf.fr/fr/agenda,Custom Website / HTML,,Newsletter Work List,,,
+FR,Médiathèque Françoise-Sagan,,10th arrondissement of Paris,1,https://www.paris.fr/lieux/mediatheque-francoise-sagan-8695,https://www.paris.fr/recherche/activites,JSON-LD Event,,Seeded (Priority Queue -> 30-day Recrawl),https://www.paris.fr/newsletter,zrqvngurdhr.senapbvfr-fntna@cnevf.se; ovoyvbgurdhr.urherwblrhfr-cngevzbvar@cnevf.se,
+FR,Le Fanzinarium,,Paris,1,https://www.fanzinarium.fr/fanzinarium/opac_css/index.php?lvl=infopages&pagesid=10,,No Calendar Found,,Newsletter Work List,,,
+FR,Municipal library of Moulins,,,1,https://mediatheques.agglo-moulins.fr/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+FR,"Bordeaux, Bibliothèque municipale",,Bordeaux,1,http://bibliotheque.bordeaux.fr,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+FR,Bibliothèque d'Agglomération du Pays de Saint-Omer,,,1,http://www.bibliotheque-agglo-stomer.fr/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+FR,Clermont Auvergne Métropole Library,,Clermont Auvergne Métropole,1,https://www.bibliotheques-clermontmetropole.eu/iguana/www.main.cls,https://www.bibliotheques-clermontmetropole.eu/iguana/www.main.cls?surl=AGENDA_Tout%20lagenda,Custom Website / HTML,,Newsletter Work List,,,
+FR,Médiathèque Centrale building (Montepellier),,Montpellier Méditerranée Métropole,1,https://mediatheques.montpellier.fr/,,No Calendar Found,,Newsletter Work List,,nom.prenom@exemple.fr; jean.dupont@mondomaine.fr,
+FR,Louis-Nucéra library,,Nice,1,http://www.bmvr.nice.fr/EXPLOITATION/bibliotheque-louis-nucera.aspx,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+FR,Médiathèque José Cabanis,,Toulouse,1,https://bibliotheque.toulouse.fr/,https://metropole.toulouse.fr/agenda,Custom Website / HTML,,Newsletter Work List,,,
+FR,Médiathèques de Strasbourg,,Strasbourg,34,https://www.mediatheques.strasbourg.eu/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+FR,Médiathèque Valery-Larbaud,,,1,https://mediatheques.vichy-communaute.fr/vos-mediatheques/les-mediatheques/41-mediatheque-valery-larbaud,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+FR,Pavillon Blanc Henri Molina,,Colomiers,1,https://www.pavillonblanc-colomiers.fr/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+FR,Médiathèque de l'agglomération troyenne,,Troyes,1,http://troyes-champagne-mediatheque.fr/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+FR,Media library of Saint-Étienne,,Saint-Étienne,1,https://mediatheques.saint-etienne.fr/,https://mediatheques.saint-etienne.fr/Default/doc/CALENDAR/2715/tentative-d-epuisement-d-un-ecrivain-parigot-argentin-a-saint-etienne,Custom Website / HTML,,Newsletter Work List,,jean.dupont@mondomaine.fr,
+FR,Bibliothèques de la Ville de Paris,,Paris,68,https://bibliotheques.paris.fr/,https://bibliotheques.paris.fr/agenda,Custom Website / HTML,,Newsletter Work List,https://bibliotheques.paris.fr/newsletters.aspx; http://feed.informer.com/digests/VMYY9HIFCY/feeder.rss,jean.dupont@mondomaine.fr,
+FR,Bibliothèque municipale de Versailles,,Versailles,1,https://www.versailles.fr/55/culture/reseau-des-bibliotheques.htm,https://www.versailles.fr/762/culture/reseau-des-bibliotheques/agenda.htm,Custom Website / HTML,,Newsletter Work List,https://www.versaillespalaisdescongres.com/inscription-newsletter/,,
+FR,Médiathèque de Chantilly,,Chantilly,1,https://www.mediathequedechantilly.fr/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+FR,Médiathèque Nord de la Ville de Schiltigheim,,Schiltigheim,1,https://www.mediatheques.strasbourg.eu/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+FR,Bibliothèque nationale et universitaire de Strasbourg,,Strasbourg,1,https://www.bnu.fr/fr,https://billetterie.bnu.fr/agenda/687-Noire,JSON-LD Event,,Seeded (Priority Queue -> 30-day Recrawl),https://listes.unistra.fr/sympa/listes.bnu.fr/subscribe/newsletter?previous_action=info,billetterie@bnu.fr,
+FR,Médiathèque municipale François Mitterrand,,Vitry-le-François,1,https://www.mediavitry.com/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+FR,municipal library with regional vocation of Nice,,Nice,1,https://bmvr.nice.fr/,,No Calendar Found,,Newsletter Work List,,bmvr@ville-nice.fr; jean.dupont@mondomaine.fr,
+FR,Médiathèque d’Albi Pierre-Amalric,,Albi,1,https://www.grand-albigeois.fr/vivre-ici/mediatheques/,https://www.grand-albigeois.fr/vivre-ici/agenda/,Custom Website / HTML,,Newsletter Work List,https://www.grand-albigeois.fr/newsletter-signup/,,
+FR,Bibliothèque Municipale de Saint-Germain-en-Laye,,Saint-Germain-en-Laye,1,https://mediatheques.saintgermainenlaye.fr/site/index.aspx,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+FR,Bibliothèque-Musée de Saint-Calais,,Saint-Calais,1,https://www.saint-calais.fr/musee-bibliotheque-fonds-ancien-et-cabinets-curieux/,,Fetch Failed (404),,Newsletter Work List,,,Homepage fetch failed (404 )
+FR,"Metz, Bibliothèque Municipale",,Metz,1,https://bm.metz.fr/,,No Calendar Found,,Newsletter Work List,,,
+FR,Médiathèque de Mâcon,,,1,https://mediatheque.macon.fr/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+FR,médiathèque du Sud Sauvage,,Saint-Joseph,1,https://mediatheque.saintjoseph.re/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+FR,médiathèque François Mitterrand - Les Capucins,,Brest,1,https://bibliotheque.brest-metropole.fr/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+FR,médiathèque Michel Serres,,Saint-Avertin,1,https://mediatheque.ville-saint-avertin.fr/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+FR,public library of Perpignan,,Perpignan,1,https://www.mediatheques.perpignanmediterraneemetropole.fr/in/fr/les-bibliotheques-lecture-publique/mediatheque-centrale,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+FR,Bibliothèque départementale du Bas-Rhin,,Truchtersheim,1,http://www.bas-rhin.fr/bibliotheque,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+FR,Bibliothèque municipale du Havre,,Le Havre,1,https://bibliotheques.lehavre.fr/,https://bibliotheques.lehavre.fr/evenements,Custom Website / HTML,,Newsletter Work List,,,
+FR,Public Information Library,,Paris,1,https://www.bpi.fr/,,No Calendar Found,,Newsletter Work List,,,
+FR,Bompas public library,,Bompas,1,http://www.mediatheques.perpignanmediterraneemetropole.fr/in/en/coteradieuse/bibliotheque-de-bompas,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+FR,Rouen Bibliothèques,,Rouen,1,http://rnbi.rouen.fr/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)

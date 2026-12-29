@@ -1,0 +1,19 @@
+Jurisdiction,Library System Name,Region,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+BR,Biblioteca da Marinha,,Rio de Janeiro,1,https://www.marinha.mil.br/bibliotecadamarinha/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+BR,Biblioteca Mário de Andrade (São Paulo),,São Paulo,1,https://www.prefeitura.sp.gov.br/cidade/secretarias/cultura/bma/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+BR,Biblioteca Pública Estadual Do Ceará - Bece,,Fortaleza,1,https://bece.cultura.ce.gov.br/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+BR,Biblioteca Pública Estadual Estevão de Mendonça,,Cuiabá,1,https://estevaodemendonca.bibliotecapublica.mt.gov.br/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+BR,National Library of Brazil,,Rio de Janeiro,1,https://gov.br/bn,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+BR,Paraná Public Library,,Curitiba,1,https://www.bpp.pr.gov.br/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+BR,RI-SIBI-UFS Author ID,,São Cristóvão,1,https://ri.ufs.br/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+BR,Biblioteca Pública do Estado do Rio de Janeiro,,Rio de Janeiro,1,http://www.bibliotecasparque.org.br/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+BR,Biblioteca Pública Municipal Rubens do Amaral,,Araçatuba,1,http://coruja.ddns.net:3338/wgbibmunata/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+BR,Biblioteca Municipal Avertano Rocha,,Icoaraci,1,http://www.belem.pa.gov.br/bibliotecapublica/?page_id=15,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+BR,Biblioteca Pública Municipal Doutor Gladstone Osório Mársico,,Erechim,1,https://biblioteca.erechim.rs.gov.br/,,No Calendar Found,,Newsletter Work List,,,
+BR,Manguinhos Library Park,,Rio de Janeiro,1,https://cultura.rj.gov.br/biblioteca-parque-de-manguinhos/,,No Calendar Found,,Newsletter Work List,,,
+BR,Rio Grande do Sul State Library,,Porto Alegre,1,https://www.bibliotecapublica.rs.gov.br/,,No Calendar Found,,Newsletter Work List,,,
+BR,Biblioteca Anísio Teixeira,,Salvador,1,http://www.fpc.ba.gov.br/modules/conteudo/conteudo.php?conteudo=56,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+BR,Biblioteca Pública Benedito Leite,,São Luís,1,http://www.cultura.ma.gov.br/portal/bpbl/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+BR,Biblioteca Central Municipal Gabriela Mistral,,Petrópolis,1,http://www.petropolis.rj.gov.br/see/index.php/informativos-culturais/98-bibliotecas-publicas/367-biblioteca-central-municipal-gabriela-mistral.html,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+BR,Biblioteca Pública Municipal Senador Camilo Chaves,,Ituiutaba,1,http://servicos.ituiutaba.mg.gov.br/Biblivre5/single/?action=search_bibliographic,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
+BR,Centro de Documentação - Casa da Memória,,Florianópolis,1,http://www.pmf.sc.gov.br/franklincascaes,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)

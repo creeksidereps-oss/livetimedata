@@ -1,0 +1,3 @@
+Jurisdiction,Library System Name,Region,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+EC,National Library of Ecuador,,Pichincha Province,1,https://biblioteca.casadelacultura.gob.ec/,,No Calendar Found,,Newsletter Work List,,,
+EC,National Library of Ecuador,,Pichincha Province,1,https://www.bne.gob.ec/,https://www.bne.gob.ec/events/,WordPress Tribe,,Seeded (Priority Queue -> 30-day Recrawl),https://wphoot.com/themes/magazine-news-byte/,info@bne.gob.ec,

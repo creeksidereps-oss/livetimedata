@@ -1,0 +1,11 @@
+Jurisdiction,Library System Name,Region,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+MX,Biblioteca Ernesto de la Torre Villar,,Mexico City,1,https://mora.koha.es/,,WAF / HTTP 403,,Newsletter Work List,,,Homepage fetch failed (403 )
+MX,Biblioteca Vasconcelos,,Mexico City,1,https://bibliotecavasconcelos.gob.mx/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+MX,Sor Juana Inés de la Cruz (Biblioteca),,,1,https://dgb.cultura.gob.mx/bibliotecas_publicas_datos_DGB.php?ID=45&estado=,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+MX,National Library of Mexico,,Mexico City,1,https://bnm.iib.unam.mx/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+MX,Antonio Cannan S. Yazbeck Public Library,,"Durango, Mexico",1,http://dgb.cultura.gob.mx/bibliotecas_publicas_mapa_DGB.php,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+MX,National Newspaper Library of Mexico,,Mexico City,1,https://hnm.iib.unam.mx/index.php/hemeroteca-nacional-de-mexico,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+MX,Vasconcelos Library,,Mexico City,1,http://www.bibliotecavasconcelos.gob.mx,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+MX,"Public Library of the State of Jalisco ""Juan José Arreola""",,Zapopan,1,https://bpej.udg.mx/,https://bpej.udg.mx/agenda,Custom Website / HTML,,Newsletter Work List,,,
+MX,Public Library State of Puebla,,Puebla,1,https://sic.cultura.gob.mx/index.php?table=otra_bib,,No Calendar Found,,Newsletter Work List,,,
+MX,Library of México (Ciudadela),,Mexico City,1,http://www.bibliotecademexico.gob.mx/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)

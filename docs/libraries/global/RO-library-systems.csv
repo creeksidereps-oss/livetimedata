@@ -1,0 +1,6 @@
+Jurisdiction,Library System Name,Region,Cities,Branches,Official Website,Calendar URL,Calendar Platform,Adapter,Seed Status,Newsletter Signup URLs,Contact Emails,Notes
+RO,Teleki Library,,Mureș County,1,http://www.telekiteka.ro/,,No Calendar Found,,Newsletter Work List,,telekiteka.ms@gmail.com,
+RO,"V. A. Urechia Library, Galați",,Galați County,1,https://www.bvau.ro,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 fetch failed)
+RO,Satu Mare County Library,,Satu Mare County,1,https://bibliotecasatumare.ro/,,No Calendar Found,,Newsletter Work List,,,
+RO,Q126910315,,Onești,1,https://www.bibliotecaonesti.ro/,https://www.bibliotecaonesti.ro/agenda-culturala-a-lunii-decembrie-la-biblioteca-radu-rosetti,Google Calendar,,Newsletter Work List,,contact@bibliotecaonesti.ro,
+RO,National Library of Romania,,,1,http://www.bibnat.ro/,,Fetch Failed (timeout),,Newsletter Work List,,,Homepage fetch failed (0 The operation was aborted due to timeout)
