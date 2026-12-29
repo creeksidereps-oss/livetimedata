@@ -176,6 +176,55 @@ async function handleGenerate(params: {
       console.warn("Database cache check error in generate-report:", dbErr);
     }
 
+    // 1B. ZERO-COST CITY + DATE SPECIFIC "ON THIS DAY" LOOKUP FROM VERIFIED city_fun_facts
+    if (type === 'on_this_day') {
+      try {
+        const localDateStr = getDateStr(new Date(), timezone); // YYYY-MM-DD in city's own timezone
+        const [, mmStr, ddStr] = localDateStr.split('-');
+        const monthNum = parseInt(mmStr, 10);
+        const dayNum = parseInt(ddStr, 10);
+        const formattedToday = getFormattedDate(timezone);
+
+        if (monthNum >= 1 && monthNum <= 12 && dayNum >= 1 && dayNum <= 31) {
+          const { rows: otdRows } = await sql`
+            SELECT DISTINCT ON (LOWER(title))
+              title, description, event_year, city_name, state_name
+            FROM city_fun_facts
+            WHERE is_approved = TRUE
+              AND event_month = ${monthNum}
+              AND event_day = ${dayNum}
+              AND LOWER(city_name) = LOWER(${cityName})
+              AND (
+                ${effectiveState} = ''
+                OR state_name IS NULL
+                OR state_name = ''
+                OR LOWER(state_name) = LOWER(${effectiveState})
+                OR LOWER(state_name) = LOWER(${stateName})
+                OR LOWER(country_name) = LOWER(${countryName})
+              )
+            ORDER BY LOWER(title), event_year ASC NULLS LAST
+            LIMIT 10
+          `;
+
+          if (otdRows.length > 0) {
+            const sorted = [...otdRows].sort((a, b) => (Number(a.event_year) || 9999) - (Number(b.event_year) || 9999));
+            const bullets = sorted.map((r) => {
+              const cleanTitle = String(r.title || '').replace(/^\[|\]$/g, '').trim();
+              const yearPrefix = r.event_year ? `**${r.event_year} — ${cleanTitle}:**` : `**${cleanTitle}:**`;
+              return `* ${yearPrefix} ${r.description}`;
+            });
+            const report = [
+              `### On This Day in ${cityName} (${formattedToday})`,
+              ...bullets
+            ].join('\n\n');
+            return { report, cached: true };
+          }
+        }
+      } catch (otdErr) {
+        console.warn("On This Day DB lookup warning:", otdErr);
+      }
+    }
+
     // 2. PRODUCTION AI ENGINE AUTONOMOUS GENERATION
     // Policy Guard: Holiday guide & On This Day AI pulls are temporarily disabled to conserve resources.
     if (type === 'holidays' || type === 'on_this_day') {
