@@ -19,6 +19,7 @@ type RightRailProps = {
   flagAtBottom?: boolean;
   initialFact?: any;
   initialAllFacts?: any[];
+  onOpenFactsModal?: () => void;
 };
 
 type RailCard = {
@@ -204,7 +205,7 @@ function RailCardView({ card, detectedCountry, cityName, liveCam, onMapClick, on
   );
 }
 
-export default function RightRail({ cityName, stateName, countryName, lat, lon, flagAtBottom = false, initialFact, initialAllFacts }: RightRailProps) {
+export default function RightRail({ cityName, stateName, countryName, lat, lon, flagAtBottom = false, initialFact, initialAllFacts, onOpenFactsModal }: RightRailProps) {
   const { columnA, columnB } = buildRail(cityName);
   const [currentCountry, setCurrentCountry] = useState<string>(countryName || "United States");
   const [currentCountryCode, setCurrentCountryCode] = useState<string>("US");
@@ -362,6 +363,7 @@ export default function RightRail({ cityName, stateName, countryName, lat, lon, 
           lon={lon}
           initialFact={initialFact}
           initialAllFacts={initialAllFacts}
+          onExploreAll={onOpenFactsModal}
         />
       )}
 

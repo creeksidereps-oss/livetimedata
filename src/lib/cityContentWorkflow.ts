@@ -310,7 +310,7 @@ CRITICAL RULES:
       console.warn(`[CityProvision] Report check failed for ${effectiveCity}:`, repCheckErr);
     }
 
-    // 4. Verify / Reuse existing fun facts
+    // 4. Count existing approved city-specific fun facts (never AI-generate or pad with municipal data)
     try {
       const factRows = await sql`
         SELECT id, city_name, state_name, country_name FROM city_fun_facts
@@ -333,110 +333,7 @@ CRITICAL RULES:
       );
 
       factsCount = matchingFacts.length;
-
-      if (factsCount >= 3) {
-        factsStatus = "existing";
-      } else {
-        // Check if facts report exists in city_reports
-        const repFacts = await sql`
-          SELECT content, state_name, lat, lng FROM city_reports
-          WHERE LOWER(city_name) = LOWER(${effectiveCity})
-            AND report_type = 'facts'
-          ORDER BY updated_at DESC
-          LIMIT 5;
-        `;
-
-        let parsedFacts: Array<{ title: string; description: string }> = [];
-        const matchingRepFacts = repFacts.rows.find((r: any) =>
-          isGeographicMatch(
-            effectiveCity,
-            effectiveAdmin,
-            effectiveCountry,
-            lat ?? undefined,
-            lon ?? undefined,
-            effectiveCity,
-            r.state_name,
-            effectiveCountry,
-            r.lat ? Number(r.lat) : undefined,
-            r.lng ? Number(r.lng) : undefined
-          )
-        );
-
-        if (matchingRepFacts && matchingRepFacts.content) {
-          parsedFacts = parseFactsFromMarkdown(matchingRepFacts.content);
-        }
-
-        // If still no facts and generateFacts is enabled
-        if (parsedFacts.length === 0 && generateFacts) {
-          const apiKey = (
-            process.env.GEMINI_API_KEY ||
-            process.env.GOOGLE_API_KEY ||
-            process.env.GOOGLE_AI_KEY ||
-            process.env.GEMINI_KEY ||
-            ""
-          ).trim().replace(/^["']|["']$/g, "");
-
-          if (apiKey) {
-            const prompt = `Research 12 authentic, historically factual fun facts, unique local landmarks, oddities, or municipal trivia about ${effectiveCity}, ${effectiveAdmin}, ${effectiveCountry}.
-DO NOT hallucinate or invent history, laws, or attractions. Every fact must reflect real municipal, state, and geographic records.
-If deep historical facts are scarce, provide real geographic data (exact coordinates, elevation, climate, regional geography, demographics).
-Format each item starting with a number and bold title: "1. **[Title]**: [2-3 sentences of engaging details]".
-Start immediately with "1. **[Title]**".`;
-
-            try {
-              const aiRes = await fetch(
-                `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
-                {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
-                }
-              );
-
-              if (aiRes.ok) {
-                const aiData = await aiRes.json();
-                const text = aiData.candidates?.[0]?.content?.parts?.[0]?.text || "";
-                parsedFacts = parseFactsFromMarkdown(text);
-
-                if (parsedFacts.length > 0) {
-                  try {
-                    await sql`
-                      INSERT INTO city_reports (
-                        city_name, state_name, report_type, content, lat, lng, created_at, updated_at
-                      ) VALUES (
-                        ${effectiveCity}, ${effectiveAdmin}, 'facts', ${text}, ${lat || 0}, ${lon || 0}, NOW(), NOW()
-                      )
-                      ON CONFLICT (city_name, state_name, report_type)
-                      DO UPDATE SET content = EXCLUDED.content, lat = EXCLUDED.lat, lng = EXCLUDED.lng, updated_at = NOW();
-                    `;
-                  } catch (repErr) {}
-                }
-              }
-            } catch (factAiErr) {
-              console.warn(`[CityProvision] Facts AI generation error for ${effectiveCity}:`, factAiErr);
-            }
-          }
-        }
-
-        // Insert parsed facts into city_fun_facts
-        if (parsedFacts.length > 0) {
-          for (const item of parsedFacts) {
-            try {
-              await sql`
-                INSERT INTO city_fun_facts (
-                  city_name, state_name, country_name, title, description, category, scope,
-                  source_attribution, contributed_by, is_approved, status
-                ) VALUES (
-                  ${effectiveCity}, ${effectiveAdmin}, ${effectiveCountry}, ${item.title}, ${item.description},
-                  'local_history', 'city', 'Regional Gazette & Almanac', 'almanac_curator', TRUE, 'approved'
-                )
-              `;
-              factsCount++;
-            } catch (insErr) {}
-          }
-          factsStatus = "generated";
-        }
-      }
+      factsStatus = factsCount > 0 ? "existing" : "skipped";
     } catch (factCheckErr) {
       console.warn(`[CityProvision] Facts check failed for ${effectiveCity}:`, factCheckErr);
     }

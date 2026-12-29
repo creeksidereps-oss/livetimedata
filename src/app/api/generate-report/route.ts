@@ -55,20 +55,8 @@ function generateFallbackReport(
   const coordText = latStr && lngStr ? `at approximately ${latStr}° latitude and ${lngStr}° longitude` : `in ${sName}`;
 
   if (type === 'facts') {
-    return [
-      `1. **Geographic Coordinates**: ${cName} is situated ${coordText} within ${sName}, ${cntry}.`,
-      `2. **Regional Hub**: ${cName} serves as a key community and commercial center for the surrounding district in ${cntry}.`,
-      `3. **Local Timekeeping**: The area operates on the ${timezone || "local standard"} timezone, coordinating civic and daily routines with regional trade networks.`,
-      `4. **Cultural Heritage**: As a distinguished part of ${cntry}, ${cName} reflects the rich cultural traditions, local folklore, and national identity of the country.`,
-      `5. **Natural Environment**: The territory around ${cName} showcases the distinct terrain and diverse ecosystems characteristic of ${cntry}.`,
-      `6. **Climate Patterns**: ${cName} experiences seasonal weather rhythms typical of ${sName}, influencing local lifestyle, agriculture, and outdoor activities.`,
-      `7. **Transportation Crossroads**: Key transit routes and roadways connect ${cName} with neighboring communities, enabling smooth travel across ${cntry}.`,
-      `8. **Community Spirit**: The city is celebrated for its warm community spirit, welcoming visitors with authentic regional hospitality.`,
-      `9. **Economic Foundations**: Local enterprise in ${cName} is driven by commerce, regional services, skilled craftsmanship, and local trade.`,
-      `10. **Native Biodiversity**: The broader region surrounding ${cName} provides habitat for indigenous flora and notable wildlife native to ${cntry}.`,
-      `11. **Civic History**: Steeped in regional history, ${cName} has grown from an early settlement into a modern cornerstone of local civic life.`,
-      `12. **Visitor Highlights**: Exploring ${cName} gives travelers an authentic glimpse into the daily life, bustling markets, and picturesque scenery of ${cntry}.`
-    ].join('\n\n');
+    // Fun facts must never fall back to generic municipal/geographic boilerplate.
+    return "";
   } else if (type === 'holidays') {
     return [
       `### National & Regional Observances in ${cntry}`,
@@ -134,6 +122,44 @@ async function handleGenerate(params: {
   }
 
   const promise = (async () => {
+    // 0. FUN FACTS POLICY GUARD: Never read city_reports or call AI for fun facts.
+    // Serve strictly approved city-specific entries from city_fun_facts (empty if none exist).
+    if (type === 'facts') {
+      try {
+        const { rows: factRows } = await sql`
+          SELECT title, description, city_name, state_name, country_name
+          FROM city_fun_facts
+          WHERE LOWER(city_name) = LOWER(${cityName})
+            AND is_approved = TRUE
+          ORDER BY id ASC
+        `;
+        const matched = factRows.filter((r: any) =>
+          isGeographicMatch(
+            cityName,
+            stateName,
+            countryName,
+            safeLat,
+            safeLng,
+            r.city_name,
+            r.state_name || "",
+            r.country_name || ""
+          )
+        );
+        if (matched.length > 0) {
+          const md = matched
+            .map((r: any, idx: number) => {
+              const cleanTitle = String(r.title || "").trim().replace(/^\[(.+)\]$/, "$1").trim();
+              return `${idx + 1}. **${cleanTitle}**: ${r.description}`;
+            })
+            .join("\n\n");
+          return { report: md, cached: true };
+        }
+      } catch (factsErr) {
+        console.warn("Fun facts DB lookup warning in generate-report:", factsErr);
+      }
+      return { report: "", cached: true };
+    }
+
     // 1. SURGICAL GEOGRAPHIC CHECK AGAINST DATABASE
     try {
       const { rows } = await sql`

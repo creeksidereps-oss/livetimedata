@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import CityClock from "@/components/CityClock";
 import WeatherPanels from "@/components/WeatherPanels";
 import WebcamRows from "@/components/WebcamRows";
-import EventsBlock from "@/components/EventsBlock";
+import CityActivitiesTabs from "@/components/CityActivitiesTabs";
 import PhotoReel from "@/components/PhotoReel";
 import RightRail from "@/components/RightRail";
 import SectionNavRibbon from "@/components/SectionNavRibbon";
@@ -16,7 +16,7 @@ import AdSlot from "@/components/AdSlot";
 import { AD_SLOTS } from "@/config/adSlots";
 import CityNewsBlock from "@/components/CityNewsBlock";
 import CityReportBlock from "@/components/CityReportBlock";
-import FeaturedFactCard from "@/components/FeaturedFactCard";
+import FeaturedFactCard, { FunFactsModal, type FactItem } from "@/components/FeaturedFactCard";
 import UserPreferencesPills from "@/components/UserPreferencesPills";
 
 export default function Page(props: { 
@@ -33,8 +33,17 @@ export default function Page(props: {
   const [searchParams, setSearchParams] = useState<any>(props.initialData || null);
   const [weather, setWeather] = useState<any>(props.initialWeather || null);
   const [activeModal, setActiveModal] = useState<string | null>(null);
+  const [factsModalOpen, setFactsModalOpen] = useState(false);
   const [improveOpen, setImproveOpen] = useState(false);
   const [tempUnit, setTempUnit] = useState<"f" | "c">("c");
+  const [cityFacts, setCityFacts] = useState<FactItem[]>(
+    props.initialAllFacts !== undefined
+      ? props.initialAllFacts
+      : props.initialFact
+      ? [props.initialFact]
+      : []
+  );
+  const hasFacts = cityFacts.length > 0;
 
   useEffect(() => {
     const handleOpenModal = (e: CustomEvent) => {
@@ -107,7 +116,17 @@ export default function Page(props: {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ cityName: currentCity, stateName: currentState, countryName: currentCountry, countryCode: currentCountryCode, lat: currentLat, lng: currentLon, type: 'about' }),
         }).catch(() => {});
-        fetch(`/api/facts/featured?city=${encodeURIComponent(currentCity)}&state=${encodeURIComponent(currentState)}&country=${encodeURIComponent(currentCountry)}&lat=${currentLat}&lng=${currentLon}`).catch(() => {});
+        // Only check DB for existing approved facts if SSR did not already provide them (no AI generation).
+        if (props.initialAllFacts === undefined) {
+          fetch(`/api/facts/featured?city=${encodeURIComponent(currentCity)}&state=${encodeURIComponent(currentState)}&country=${encodeURIComponent(currentCountry)}&lat=${currentLat}&lng=${currentLon}`)
+            .then((r) => (r.ok ? r.json() : null))
+            .then((d) => {
+              if (d?.ok && Array.isArray(d.allFacts)) {
+                setCityFacts(d.allFacts);
+              }
+            })
+            .catch(() => {});
+        }
         // On this day pre-fetch temporarily disabled per user request
         // Holiday guide pre-fetch temporarily disabled per user request
       } catch (e) {
@@ -177,7 +196,9 @@ export default function Page(props: {
                 >
                   Share insights
                 </button>
-                <button onClick={() => setActiveModal("facts")} className="bg-slate-950 text-white px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-widest hover:bg-blue-600 transition-all cursor-pointer shadow-sm">Fun Facts</button>
+                {hasFacts && (
+                  <button onClick={() => setFactsModalOpen(true)} className="bg-slate-950 text-white px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-widest hover:bg-blue-600 transition-all cursor-pointer shadow-sm">Fun Facts</button>
+                )}
                 <button 
                   onClick={() => {
                     const el = document.getElementById("community-guide");
@@ -194,7 +215,7 @@ export default function Page(props: {
         </div>
       </header>
 
-      <main className={`max-w-[1400px] mx-auto w-full px-4 md:px-8 py-6 transition-all duration-500 ${(activeModal || improveOpen) ? 'blur-xl grayscale opacity-60 pointer-events-none' : ''}`}>
+      <main className={`max-w-[1400px] mx-auto w-full px-4 md:px-8 py-6 transition-all duration-500 ${(activeModal || factsModalOpen || improveOpen) ? 'blur-xl grayscale opacity-60 pointer-events-none' : ''}`}>
         <div className="grid grid-cols-1 lg:grid-cols-[1.65fr_0.95fr] gap-8 items-start">
           <div className="flex flex-col gap-6 min-w-0">
             <div id="clock-section">
@@ -224,23 +245,34 @@ export default function Page(props: {
 
             <div id="events-section">
               <div id="events">
-                <EventsBlock cityName={cityName} stateName={searchParams?.admin1} countryCode={searchParams?.country_code as string} lat={lat} lon={lon} />
+                <CityActivitiesTabs
+                  cityName={cityName}
+                  stateName={searchParams?.admin1}
+                  countryCode={searchParams?.country_code as string}
+                  countryName={searchParams?.country as string}
+                  citySlug={searchParams?.slug as string}
+                  lat={lat}
+                  lon={lon}
+                />
               </div>
             </div>
             <AdSlot slot={AD_SLOTS.DASHBOARD_UNDER_EVENTS} />
 
-            {/* MOBILE ONLY: Fun Facts section positioned directly above Photo Reel so it doesn't get buried */}
-            <div id="fun-facts-mobile" className="block lg:hidden mb-2">
-              <FeaturedFactCard 
-                cityName={cityName} 
-                stateName={searchParams?.admin1} 
-                countryName={searchParams?.country} 
-                lat={lat}
-                lon={lon}
-                initialFact={props.initialFact}
-                initialAllFacts={props.initialAllFacts}
-              />
-            </div>
+            {/* MOBILE ONLY: Fun Facts section positioned directly above Photo Reel when approved city facts exist */}
+            {hasFacts && (
+              <div id="fun-facts-mobile" className="block lg:hidden mb-2">
+                <FeaturedFactCard 
+                  cityName={cityName} 
+                  stateName={searchParams?.admin1} 
+                  countryName={searchParams?.country} 
+                  lat={lat}
+                  lon={lon}
+                  initialFact={cityFacts[0]}
+                  initialAllFacts={cityFacts}
+                  onExploreAll={() => setFactsModalOpen(true)}
+                />
+              </div>
+            )}
 
             <div id="photo-reel-section">
               <PhotoReel 
@@ -271,12 +303,14 @@ export default function Page(props: {
                 >
                   Share insights
                 </button>
-                <button 
-                  onClick={() => setActiveModal("facts")} 
-                  className="bg-slate-950 text-white px-5 py-2.5 rounded-full text-[11px] font-black uppercase tracking-widest hover:bg-blue-600 transition-all cursor-pointer shadow-sm"
-                >
-                  Fun Facts
-                </button>
+                {hasFacts && (
+                  <button 
+                    onClick={() => setFactsModalOpen(true)} 
+                    className="bg-slate-950 text-white px-5 py-2.5 rounded-full text-[11px] font-black uppercase tracking-widest hover:bg-blue-600 transition-all cursor-pointer shadow-sm"
+                  >
+                    Fun Facts
+                  </button>
+                )}
                 <button 
                   onClick={() => {
                     const el = document.getElementById("community-guide");
@@ -289,14 +323,21 @@ export default function Page(props: {
                 </button>
               </div>
 
-              <RightRail cityName={cityName} stateName={searchParams?.admin1} countryName={searchParams?.country} lat={lat} lon={lon} flagAtBottom={true} initialFact={props.initialFact} initialAllFacts={props.initialAllFacts} />
+              <RightRail cityName={cityName} stateName={searchParams?.admin1} countryName={searchParams?.country} lat={lat} lon={lon} flagAtBottom={true} initialFact={cityFacts[0] || null} initialAllFacts={cityFacts} onOpenFactsModal={() => setFactsModalOpen(true)} />
             </div>
           </div>
           <aside id="webcams-desktop" className="hidden lg:block min-w-0">
-            <RightRail cityName={cityName} stateName={searchParams?.admin1} countryName={searchParams?.country} lat={lat} lon={lon} initialFact={props.initialFact} initialAllFacts={props.initialAllFacts} />
+            <RightRail cityName={cityName} stateName={searchParams?.admin1} countryName={searchParams?.country} lat={lat} lon={lon} initialFact={cityFacts[0] || null} initialAllFacts={cityFacts} onOpenFactsModal={() => setFactsModalOpen(true)} />
           </aside>
         </div>
       </main>
+
+      <FunFactsModal
+        isOpen={factsModalOpen}
+        onClose={() => setFactsModalOpen(false)}
+        cityName={cityName}
+        facts={cityFacts}
+      />
 
       {activeModal && (
         <InfoModal 

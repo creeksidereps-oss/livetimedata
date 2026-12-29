@@ -23,10 +23,10 @@ export default function SectionNavRibbon() {
     let resolvedId = targetId;
 
     // 1. Photo Reel Routing:
-    // On mobile (< 1024px), scroll to the Fun Facts section placed just above Photo Reel.
-    // On desktop/tablet, scroll directly to Photo Reel.
+    // On mobile (< 1024px), scroll to the Fun Facts section if present above Photo Reel;
+    // otherwise scroll directly to Photo Reel.
     if (isPhotoReel) {
-      if (typeof window !== "undefined" && window.innerWidth < 1024) {
+      if (typeof window !== "undefined" && window.innerWidth < 1024 && document.getElementById("fun-facts-mobile")) {
         resolvedId = "fun-facts-mobile";
       } else {
         resolvedId = "photo-reel-section";

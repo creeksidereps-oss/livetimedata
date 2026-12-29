@@ -468,32 +468,6 @@ async function fetchInitialFact(
       }));
       return { featured: allFacts[0], allFacts };
     }
-
-    if (stateName) {
-      const normAdmin = normalizeAdminRegion(stateName, countryName);
-      const stateCandidate = normAdmin.fullName || stateName;
-      const stateResult = await sql`
-        SELECT id, title, description, category, scope, source_attribution, contributed_by
-        FROM city_fun_facts
-        WHERE city_name = 'STATE_FACTS'
-          AND (
-            LOWER(state_name) = LOWER(${stateCandidate})
-            OR LOWER(state_name) = LOWER(${stateName})
-          )
-          AND is_approved = TRUE
-        ORDER BY id ASC
-        LIMIT 10
-      `;
-      if (stateResult.rows.length > 0) {
-        const allFacts = stateResult.rows.map((r, idx) => ({
-          ...r,
-          scope: "state",
-          factNumber: idx + 1,
-          totalFacts: stateResult.rows.length,
-        }));
-        return { featured: allFacts[0], allFacts };
-      }
-    }
   } catch (err) {
     console.warn("SSR initial fact fetch warning:", err);
   }
