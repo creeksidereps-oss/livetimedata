@@ -97,7 +97,7 @@ function locs(xml: string): { loc: string; lastmod?: string }[] {
 }
 
 /** Event page URLs the site's own sitemap(s) list (robots.txt Sitemap: lines, /sitemap.xml, /sitemap_index.xml). */
-export async function sitemapEventUrls(pageUrl: string): Promise<string[]> {
+export async function sitemapEventUrls(pageUrl: string, deadline?: number): Promise<string[]> {
   let origin = "";
   try { origin = new URL(pageUrl).origin; } catch { return []; }
   const roots = new Set<string>();
@@ -110,12 +110,16 @@ export async function sitemapEventUrls(pageUrl: string): Promise<string[]> {
   const cutoff = new Date(Date.now() - 400 * 864e5).toISOString().slice(0, 10); // event pages untouched for >13 months are past events
   const visit = async (mapUrl: string, eventMap: boolean) => {
     if (seenMaps.has(mapUrl)) return;
+    if (deadline && Date.now() > deadline) return;
     seenMaps.add(mapUrl);
     const r = await fetchPage(mapUrl, { kind: "data", timeoutMs: 12000, retries: 1 });
     if (r.status !== "ok" || !r.body || !/<(urlset|sitemapindex)/i.test(r.body)) return;
     const entries = locs(r.body);
     if (/<sitemapindex/i.test(r.body)) {
-      for (const e of entries) if (EVENT_SITEMAP.test(e.loc)) await visit(e.loc, true);
+      for (const e of entries) {
+        if (deadline && Date.now() > deadline) break;
+        if (EVENT_SITEMAP.test(e.loc)) await visit(e.loc, true);
+      }
       return;
     }
     for (const e of entries) {
@@ -126,12 +130,15 @@ export async function sitemapEventUrls(pageUrl: string): Promise<string[]> {
       if (c) pages.add(c);
     }
   };
-  for (const root of roots) await visit(root, EVENT_SITEMAP.test(root));
+  for (const root of roots) {
+    if (deadline && Date.now() > deadline) break;
+    await visit(root, EVENT_SITEMAP.test(root));
+  }
   return [...pages];
 }
 
 export async function sitemapEvents(pageUrl: string, deadline?: number) {
-  const urls = await sitemapEventUrls(pageUrl);
+  const urls = await sitemapEventUrls(pageUrl, deadline);
   if (!urls.length) return { events: [] as ExtractedEvent[], leftover: [] as string[], pages: 0 };
   const r = await readEventPages(urls, deadline);
   for (const e of r.events) e.strategy = "sitemap";

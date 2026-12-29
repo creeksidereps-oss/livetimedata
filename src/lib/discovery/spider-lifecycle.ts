@@ -27,7 +27,7 @@
 
 import { sql } from "@vercel/postgres";
 import { crawlUrl, ingestCrawledEvents, type UrlCrawlResult } from "@/lib/events/crawl";
-import { canonicalUrl, pagingInfo } from "@/lib/events/crawl/discover";
+import { canonicalUrl, isCombinatorialFilterUrl, pagingInfo } from "@/lib/events/crawl/discover";
 import { isValidCalendarSourceUrl } from "@/lib/events/crawl/helpers";
 import { spawnSource } from "@/lib/events/crawl/ingest";
 import { looksLikeStreetAddress, type VenueVerifier } from "@/lib/events/crawl/venueLocation";
@@ -247,7 +247,7 @@ function prettyName(url: string): string {
 }
 
 /** Ingest a crawl result for a source (shared by sources and frontier pages). */
-async function ingestCrawl(crawl: UrlCrawlResult, src: SourceRow, stats: LifecycleStats) {
+async function ingestCrawl(crawl: UrlCrawlResult, src: SourceRow, stats: LifecycleStats, deadline?: number) {
   const lineage = { parentSourceId: src.id, rootSourceId: src.root_source_id ?? src.id, depth: src.depth ?? 0 };
   let ingested = 0, retryNeeded = false, outcomeSummary = "", entitySpawned = 0;
   if (crawl.events.length > 0 || crawl.extractedEmails.length > 0 || crawl.entities.some((e) => e.url)) {
@@ -295,12 +295,21 @@ async function ingestCrawl(crawl: UrlCrawlResult, src: SourceRow, stats: Lifecyc
   for (const hub of crawl.subUrls) hubsSpawned += await spawnSource(hub, prettyName(hub), "calendar_hub", HORIZON_MONTHS, lineage);
   stats.subPagesSpawned += hubsSpawned;
 
-  // Pagination not reached inside this run: canonicalize + deduplicate globally (UNIQUE (url) on crawl_frontier)
-  // and batch-insert in chunks of 500 instead of 1-by-1 roundtrips.
+  // Pagination not reached inside this run: canonicalize, strip combinatorial/shortcode filter traps,
+  // deduplicate globally (UNIQUE (url) on crawl_frontier), and batch-insert in chunks of 2,500 with a
+  // deadline guard so huge sitemaps never exceed Vercel's 800s maxDuration.
   if (crawl.paginationUrls.length > 0) {
-    const uniquePages = [...new Set(crawl.paginationUrls.map((u) => canonicalUrl(u) || u))];
-    for (let i = 0; i < uniquePages.length; i += 500) {
-      const chunk = uniquePages.slice(i, i + 500);
+    const uniquePages = [
+      ...new Set(
+        crawl.paginationUrls
+          .map((u) => canonicalUrl(u) || u)
+          .filter((u) => !isCombinatorialFilterUrl(u))
+      ),
+    ];
+    const insertDeadline = deadline ? deadline + 45_000 : undefined;
+    for (let i = 0; i < uniquePages.length; i += 2500) {
+      if (insertDeadline && Date.now() > insertDeadline) break;
+      const chunk = uniquePages.slice(i, i + 2500);
       await sql.query(
         `INSERT INTO crawl_frontier (source_id, url, kind)
          SELECT $1, u, 'pagination' FROM UNNEST($2::text[]) AS u
@@ -337,7 +346,7 @@ async function crawlOneSource(src: SourceRow, stats: LifecycleStats, deadline: n
     }
 
     stats.eventsFound += crawl.events.length;
-    const r = await ingestCrawl(crawl, src, stats);
+    const r = await ingestCrawl(crawl, src, stats, deadline);
 
     // What happens to this source next, by page class:
     //   hub / facility (has events or a venue) -> monthly recrawl
@@ -384,11 +393,18 @@ async function crawlOneSource(src: SourceRow, stats: LifecycleStats, deadline: n
 }
 
 async function crawlFrontierPage(page: { id: number; source_id: number; url: string; attempts: number }, stats: LifecycleStats, deadline: number, log: (m: string) => void) {
+  // Drop legacy combinatorial/shortcode filter-trap URLs immediately instead of spending minutes re-crawling them.
+  if (isCombinatorialFilterUrl(page.url)) {
+    await sql.query(`UPDATE crawl_frontier SET status = 'done', updated_at = NOW() WHERE id = $1`, [page.id]);
+    return;
+  }
   const { rows } = await sql.query(`SELECT id, url, name, scrape_interval_days, scrape_horizon_months, fail_count, parent_source_id, root_source_id, depth FROM sources WHERE id = $1`, [page.source_id]);
   const src = rows[0] as SourceRow | undefined;
   if (!src) { await sql.query(`UPDATE crawl_frontier SET status = 'done', updated_at = NOW() WHERE id = $1`, [page.id]); return; }
   try {
-    const crawl = await crawlUrl(page.url, { deadline, verifyVenue, horizonMonths: src.scrape_horizon_months ?? HORIZON_MONTHS });
+    // Bound each single frontier page crawl to at most 90s so one pathological page cannot stall an entire wave.
+    const pageDeadline = Math.min(deadline, Date.now() + 90_000);
+    const crawl = await crawlUrl(page.url, { deadline: pageDeadline, verifyVenue, horizonMonths: src.scrape_horizon_months ?? HORIZON_MONTHS });
     stats.fetchStatus[crawl.fetchStatus] = (stats.fetchStatus[crawl.fetchStatus] || 0) + 1;
     if (!crawl.events.length && crawl.fetchStatus !== "ok" && crawl.fetchStatus !== "js_shell") {
       await sql.query(`UPDATE crawl_frontier SET status = CASE WHEN attempts >= $2 THEN 'failed' ELSE 'pending' END, last_error = $3, updated_at = NOW() WHERE id = $1`,
@@ -396,7 +412,7 @@ async function crawlFrontierPage(page: { id: number; source_id: number; url: str
       return;
     }
     stats.eventsFound += crawl.events.length;
-    const r = await ingestCrawl(crawl, src, stats);
+    const r = await ingestCrawl(crawl, src, stats, deadline);
     await sql.query(`UPDATE crawl_frontier SET status = 'done', updated_at = NOW() WHERE id = $1`, [page.id]);
     stats.frontierPagesCrawled++;
     log(`frontier #${page.id} (source #${src.id}) ${page.url}: ${crawl.events.length} found, ${r.ingested} new${r.outcomeSummary ? ` (${r.outcomeSummary})` : ""}`);

@@ -999,11 +999,12 @@ export async function crawlUrl(url: string, opts: ExtractOptions = {}): Promise<
   });
 
   if (r.status !== "ok" && r.status !== "js_shell") {
-    // HTML blocked / failing: the site's data APIs or its event sitemap may still answer.
+    // HTML blocked / failing: top-level calendar hubs may still answer via data APIs or event sitemaps.
+    // Deep venue/location sub-pages must NOT invoke domain-wide sitemaps or site-wide Tribe dumps on a 429/5xx.
     const emails = new Set<string>();
-    let probe = await probeDataApis(url, emails, { wordpress: true, simpleview: true });
+    let probe = await probeDataApis(url, emails, { wordpress: isPrimaryCalendarHubUrl(url), simpleview: true });
     let leftover: string[] = [];
-    if (!probe.events.length && r.status !== "not_found") {
+    if (!probe.events.length && r.status !== "not_found" && isTopLevelCalendarUrl(url)) {
       const sm = await sitemapEvents(url, opts.deadline);
       probe = { events: sm.events, strategy: sm.events.length ? "sitemap" : undefined };
       leftover = sm.leftover;
