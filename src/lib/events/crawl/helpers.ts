@@ -193,6 +193,15 @@ export function isAdultContent(text: string): boolean {
  * and internal K-12 school schedule noise (workdays, early release, testing, staff meetings).
  */
 export function isNonEventTitle(title: string): boolean {
+  const t = String(title || "").replace(/\s+/g, " ").trim();
+  if (!t) return true;
+  if (
+    /\b(clubhouse|room|hall|facility|venue|space|center|centre|building|pavilion|auditorium|gym|pool|library|park|stage|ballroom|theater|theatre|gallery|sanctuary|court|field)\s+unavailable\b/i.test(t) ||
+    /\b(private\s+event|private\s+party|private\s+rental|private\s+function|private\s+booking|wedding\s+reception|closed\s+for\s+private|closed\s+to\s+(?:the\s+)?public|not\s+open\s+to\s+(?:the\s+)?public|room\s+booked|booked\s+for\s+private|reserved\s+for\s+private|facility\s+rental|room\s+reservation)\b/i.test(t) ||
+    /^\s*(?:closed\b|closed\s*[-–—:]|closed\s+for\s+|holiday\s+clos(?:ure|ing)\b|(?:the\s+)?(?:library|libraries|museum|office|offices|city\s+hall|town\s+hall|facility|building|center|centre|branch|all\s+branches|county\s+offices|municipal\s+offices|government\s+offices|rec(?:reation)?\s+center|aquatics?(?:\s+area)?|pool|parks?|gallery|theatre|theater|clubhouse|campus)\s+(?:is\s+|are\s+)?closed\b)/i.test(t)
+  ) {
+    return true;
+  }
   return (
     /\b(hours of operation|operating hours|facility hours|open daily|park hours|visitor center hours|guest services hours|box office hours|business hours)\b/i.test(title) ||
     /\b(refund|last day to withdraw|withdraw deadline|grades due|session begin|session end|last day to receive|tuition due|payment deadline|add\/drop|drop\/add|census date|grade of ["']?w["']?|withdrawal processing)\b/i.test(title) ||

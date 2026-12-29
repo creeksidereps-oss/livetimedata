@@ -12,6 +12,8 @@
 //      street addresses, single-venue CAN-SPAM footer addresses) with ZERO location/time fabrication.
 
 import * as cheerio from "cheerio";
+import { isNonEventTitle } from "@/lib/events/crawl/helpers";
+import { extractGoogleCalendarIds } from "@/lib/discovery/library-adapters";
 
 const MONTHS: Record<string, string> = {
   jan: "01", january: "01",
@@ -28,9 +30,9 @@ const MONTHS: Record<string, string> = {
   dec: "12", december: "12"
 };
 
-export const BANNED_SPIDER_DOMAINS = /bandsintown\.com|seated\.com|eventbrite\.com|ticketmaster\.com|livenation\.com|purplepass\.com|stubhub\.com|vividseats\.com|seatgeek\.com|feverup\.com|facebook\.com|instagram\.com|twitter\.com|x\.com|youtube\.com|tiktok\.com|linkedin\.com|pinterest\.com|constantcontact\.com|mailchi\.mp|list-manage\.com|cc\.rs6\.net|r20\.rs6\.net|feedblitz\.com|sendgrid\.net|hubspotlinks\.com|mandrillapp\.com|google\.com|apple\.com|amazon\.com|vimeo\.com|spotify\.com|mailto:|unsubscribe/i;
+export const BANNED_SPIDER_DOMAINS = /bandsintown\.com|seated\.com|eventbrite\.com|ticketmaster\.com|livenation\.com|purplepass\.com|stubhub\.com|vividseats\.com|seatgeek\.com|feverup\.com|facebook\.com|instagram\.com|twitter\.com|x\.com|youtube\.com|tiktok\.com|linkedin\.com|pinterest\.com|constantcontact\.com|mailchi\.mp|list-manage\.com|cc\.rs6\.net|r20\.rs6\.net|feedblitz\.com|sendgrid\.net|hubspotlinks\.com|mandrillapp\.com|google\.com|apple\.com|amazon\.com|vimeo\.com|spotify\.com|mailto:|unsubscribe|(^|\/\/)(?:elink[a-z0-9]*\.|links?-\d+\.govdelivery\.com|link\.email\.|link\.i\.|email\.editor\.|email\.mail\.|e\.marketing\.|sendmail\.|click\.|track\.)|\/e3t\/Ctc\//i;
 
-const TRACKER_WRAPPER_RE = /cc\.rs6\.net\/tn\.jsp|r20\.rs6\.net\/tn\.jsp|list-manage\.com\/track\/click|us\d*\.list-manage\.com\/|sendgrid\.net\/ls\/click|mandrillapp\.com\/track\/click|ctrk\.klclick|trk\.klclick/i;
+const TRACKER_WRAPPER_RE = /cc\.rs6\.net\/tn\.jsp|r20\.rs6\.net\/tn\.jsp|list-manage\.com\/track\/click|us\d*\.list-manage\.com\/|sendgrid\.net\/ls\/click|mandrillapp\.com\/track\/click|ctrk\.klclick|trk\.klclick|(?:^|\/\/)(?:elink[a-z0-9]*\.|links?-\d+\.govdelivery\.com|link\.email\.|link\.i\.|email\.editor\.|email\.mail\.|e\.marketing\.|sendmail\.|marketing\.|go\.[a-z0-9-]+\.[a-z]+\/e3t\/)|\/e3t\/Ctc\//i;
 
 const BAD_PATH_RE = /unsubscribe|opt[-_]?out|privacy|terms|policy|preferences|profile|login|account|subscribe|donate|advertise|careers|contact-us|about-us|shop|store|merch|cart|checkout|gift-?card|\.(png|jpg|jpeg|gif|svg|pdf|css|js|ico|xml|rss)(\?|$)|\/feed\/?$/i;
 
@@ -88,6 +90,14 @@ export function cleanDestinationUrl(rawUrl: string): string | null {
     u = fbMatch[1].startsWith("http") ? fbMatch[1] : `https://${fbMatch[1]}`;
   }
   if (!/^https?:\/\//i.test(u)) return null;
+  // Exempt & normalize public Google Calendar embeds / share links / .ics feeds into direct basic.ics URLs
+  if (/(?:calendar\.google\.com|(?:www\.)?google\.com)\/calendar\//i.test(u)) {
+    const calIds = extractGoogleCalendarIds(u);
+    if (calIds.length > 0) {
+      return `https://calendar.google.com/calendar/ical/${encodeURIComponent(calIds[0])}/public/basic.ics`;
+    }
+    return null;
+  }
   if (BANNED_SPIDER_DOMAINS.test(u) || BAD_PATH_RE.test(u)) return null;
   try {
     const parsed = new URL(u);
@@ -502,9 +512,117 @@ function inferCategory(text: string, isSale: boolean): string {
   return "Community";
 }
 
+const VALID_US_STATES = new Set([
+  "AL","AK","AZ","AR","CA","CO","CT","DE","FL","GA","HI","ID","IL","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY","DC","IN"
+]);
+
+/** Build a map of explicitly stated "City -> { state, country }" pairs found anywhere in the email (including CAN-SPAM footer). */
+function extractCityRegionMap(text: string): Map<string, { state: string; country: string }> {
+  const map = new Map<string, { state: string; country: string }>();
+  if (!text) return map;
+  const normalized = text.replace(/\r?\n/g, ", ").replace(/\s+/g, " ");
+  const re = /\b([A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2})\s*,\s*([A-Z]{2})(?:\s+(\d{5}(?:-\d{4})?))?\b/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(normalized)) !== null) {
+    const city = m[1].trim();
+    const st = m[2].trim().toUpperCase();
+    const zip = m[3] || "";
+    if (!VALID_US_STATES.has(st)) continue;
+    if ((st === "IN" || st === "OR") && !zip) continue;
+    if (/^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December)$/i.test(city)) continue;
+    map.set(city.toLowerCase(), { state: st, country: "US" });
+  }
+  return map;
+}
+
 /**
- * Zero-cost ($0) deterministic inline event extractor for single-event / venue / personal emails.
- * Strictly requires an explicit date and an explicit physical address (never fabricates times or cities).
+ * Parse a street address that omits the state (e.g. "155 Northcross Ln, Statesville") ONLY when
+ * that exact city is explicitly paired with a state elsewhere in the same email (zero defaults).
+ */
+function extractCityMatchedStreetAddress(
+  blockText: string,
+  cityRegionMap: Map<string, { state: string; country: string }>
+): ParsedAddress | null {
+  if (!blockText || cityRegionMap.size === 0) return null;
+  const normalized = blockText.replace(/\r?\n/g, ", ").replace(/\s+/g, " ");
+  const re = /\b(\d{1,6}\s+[A-Za-z0-9.#\- ]{3,55}?(?:St|Street|Rd|Road|Ave|Avenue|Blvd|Boulevard|Dr|Drive|Ln|Lane|Ct|Court|Way|Hwy|Highway|Pkwy|Parkway|Pl|Place|Cir|Circle|Ter|Terrace|Trail|Trl|Pike|Loop|Sq|Square|Run|Pass|Park|Row|Walk)\b\.?(?:\s*(?:Suite|Ste|Unit|Apt|#)\s*[A-Za-z0-9\-]+)?)\s*[,\|]\s*([A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2})\b/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(normalized)) !== null) {
+    const street = m[1].trim();
+    const words = m[2].trim().split(/\s+/);
+    // Try longest multi-word city match first (e.g. "Salt Lake City" -> "New York" -> "Statesville")
+    for (let len = words.length; len >= 1; len--) {
+      const city = words.slice(0, len).join(" ");
+      const hit = cityRegionMap.get(city.toLowerCase());
+      if (hit) {
+        return {
+          street,
+          city,
+          state: hit.state,
+          zip: "",
+          full: `${street}, ${city}, ${hit.state}`
+        };
+      }
+    }
+  }
+  return null;
+}
+
+const GENERIC_CTA_RE = /^(?:event details|more details(?: here)?|read more|learn more|click here|register(?: now)?|get tickets|buy tickets|rsvp|sign up|view details|view calendar|see more|details|tickets|last chance|special event|upcoming events?|save the date|plan ahead|featured event|member events?|view as webpage)$/i;
+
+const NON_EVENT_NEWSLETTER_RE = /\b(webinar|zoom meeting|virtual only|online only|online(?:\s+\w+){0,2}\s+auction|ships!|ministry budget|budget meeting|annual budget|a season of |holiday hours|will be closed|order by |deadline for|save \d+%|discount tickets|gift subscription|unsubscribe)\b/i;
+
+function extractVenueFromBlock(blockText: string, addr: ParsedAddress, allowFooterAddress: boolean, fromName: string): string {
+  // 1. "📍 Venue Name, 155 Northcross Ln" or "Location: Venue Name, 155 Northcross Ln"
+  const pinMatch = blockText.match(/(?:📍|Location\s*:|Venue\s*:|Where\s*:)\s*([^,\n|]{3,70}?)\s*[,\-–|]\s*\d{1,6}\s+/i);
+  if (pinMatch && !/^\d/.test(pinMatch[1].trim())) {
+    return pinMatch[1].trim();
+  }
+  // 2. "at Venue Name, 155 Northcross Ln" or "at Venue Name (155 Northcross Ln)"
+  const atMatch = blockText.match(/\bat\s+([A-Z][A-Za-z0-9 '&.\-]{2,65}?)\s*(?:,|\()\s*\d{1,6}\s+/);
+  if (atMatch && !/^\d/.test(atMatch[1].trim())) {
+    return atMatch[1].trim();
+  }
+  if (allowFooterAddress && fromName && fromName.length >= 3) {
+    return fromName.replace(/^["']|["']$/g, "").trim();
+  }
+  return addr.street;
+}
+
+function cleanCandidateTitle(raw: string): string {
+  return raw
+    .replace(/^(?:Fwd:\s*|Re:\s*)+/i, "")
+    .replace(/^[\s•·\-–—*📅🗓📍🎉🎶🎵🎸🍽🍺🍷]+/, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function pickTitleFromBlock(lines: string[], fallbackTitle: string): string | null {
+  for (const rawLine of lines) {
+    const line = cleanCandidateTitle(rawLine);
+    if (line.length < 4 || line.length > 140) continue;
+    if (GENERIC_CTA_RE.test(line)) continue;
+    // Skip lines that are pure date/time/address metadata
+    if (/^(?:📅|📍|when\s*:|where\s*:|time\s*:|date\s*:|location\s*:|\d{1,5}\s+[A-Za-z])/i.test(rawLine.trim())) continue;
+    if (/^(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*,?\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/i.test(line) && line.length < 45) continue;
+    // Handle "December 15 - Chamber Connection Eat-N-Meet Networking"
+    const datePrefix = line.match(/^(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2}(?:st|nd|rd|th)?(?:,?\s*202\d)?)\s*[-–—:|]\s*(.{5,120})$/i);
+    if (datePrefix) {
+      const t = cleanCandidateTitle(datePrefix[1]);
+      if (t.length >= 4 && !GENERIC_CTA_RE.test(t)) return t;
+    }
+    // Skip long narrative sentences (>120 chars with multiple sentences)
+    if (line.length > 110 && /[.!?]\s+[A-Z]/.test(line)) continue;
+    return line;
+  }
+  const fb = cleanCandidateTitle(fallbackTitle);
+  return fb.length >= 4 ? fb : null;
+}
+
+/**
+ * Zero-cost ($0) deterministic inline event extractor supporting BOTH multi-event newsletters
+ * (Chambers, Downtown Associations, Tourism Digests, Breweries) and single-event / personal emails.
+ * Strictly requires an explicit date and an explicit physical address (never fabricates times, dates, or cities).
  */
 export function extractInlineEventDeterministic(params: {
   subject: string;
@@ -518,65 +636,204 @@ export function extractInlineEventDeterministic(params: {
   forceSaleCheck?: boolean;
 }): ZeroCostEventCandidate[] {
   const { subject, fromName, text, html, internalDate, fallbackOfficialUrl, allowFooterAddress, forceSaleCheck } = params;
-  const fullText = (text || html.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
+  const rawFullText = (text || html.replace(/<[^>]+>/g, " ")).trim();
+  const fullText = rawFullText.replace(/\s+/g, " ").trim();
   if (fullText.length < 40) return [];
 
   // Split body from CAN-SPAM footer (Unsubscribe / Manage Preferences / Constant Contact)
-  const footerSplit = fullText.split(/\b(unsubscribe|update profile|manage preferences|constant contact data notice|sent by\b|our mailing address is)\b/i);
-  const bodyOnly = footerSplit[0] || fullText;
-  const footerOnly = footerSplit.slice(1).join(" ");
+  const footerSplit = rawFullText.split(/\b(unsubscribe|update profile|manage preferences|constant contact data notice|sent by\b|our mailing address is)\b/i);
+  const bodyRaw = footerSplit[0] || rawFullText;
+  const bodyOnly = bodyRaw.replace(/\s+/g, " ").trim();
+  const footerOnly = footerSplit.slice(1).join(" ").replace(/\s+/g, " ").trim();
 
   const todayIso = new Date().toISOString().slice(0, 10);
-  const isSale = !!forceSaleCheck || /\b(yard sale|garage sale|estate sale|moving sale|rummage sale|tag sale|flea market|auction)\b/i.test(`${subject} ${bodyOnly.slice(0, 400)}`);
-
-  // Look for an explicit street address in the main body first; only use footer for single-venue orgs
-  const bodyAddress = extractStreetAddressFromText(bodyOnly);
+  const cityRegionMap = extractCityRegionMap(`${bodyOnly} ${footerOnly}`);
   const footerAddress = allowFooterAddress ? extractStreetAddressFromText(footerOnly) : null;
-  const chosenAddress = bodyAddress || footerAddress;
-  if (!chosenAddress) return [];
+  const genericSubjectRe = /^(the latest news|your afternoon update|this morning|weekly update|newsletter|happening around|monthly newsletter|upcoming events|your chamber|save the dates?|what'?s happening|weekly roundup|weekend guide|your .* update)/i;
 
-  // Look for explicit date & start time in subject + body
-  const { isoDate, startTime } = extractDateAndTimeFromText(`${subject} ${bodyOnly.slice(0, 2000)}`, internalDate);
-  if (!isoDate || isoDate < todayIso) return [];
+  const results: ZeroCostEventCandidate[] = [];
+  const seenKeys = new Set<string>();
 
-  // Clean title from subject (avoid generic newsletter names like "The latest news for you")
-  const genericSubjectRe = /^(the latest news|your afternoon update|this morning|weekly update|newsletter|happening around|monthly newsletter|upcoming events)/i;
-  let title = subject.replace(/^(?:Fwd:\s*|Re:\s*)+/i, "").trim();
-  if (genericSubjectRe.test(title) && html) {
-    const $ = cheerio.load(html);
-    const heading = $("h1, h2, h3").first().text().replace(/\s+/g, " ").trim();
-    if (heading.length >= 6 && heading.length <= 120) title = heading;
+  const tryPushBlock = (
+    blockText: string,
+    candidateLines: string[],
+    blockUrl: string | null,
+    allowSubjectFallback: boolean
+  ): boolean => {
+    const cleanBlock = blockText.replace(/\s+/g, " ").trim();
+    if (cleanBlock.length < 25) return false;
+
+    const addr =
+      extractStreetAddressFromText(cleanBlock) ||
+      extractCityMatchedStreetAddress(cleanBlock, cityRegionMap) ||
+      footerAddress;
+    if (!addr) return false;
+
+    const { isoDate, startTime } = extractDateAndTimeFromText(cleanBlock, internalDate);
+    if (!isoDate || isoDate < todayIso) return false;
+
+    const rawTitle = pickTitleFromBlock(candidateLines, allowSubjectFallback && !genericSubjectRe.test(subject) ? subject : "");
+    if (!rawTitle || rawTitle.length < 4 || genericSubjectRe.test(rawTitle)) return false;
+    if (isNonEventTitle(rawTitle)) return false;
+    if (NON_EVENT_NEWSLETTER_RE.test(`${rawTitle} ${cleanBlock.slice(0, 400)}`)) return false;
+
+    const isSale = !!forceSaleCheck || /\b(yard sale|garage sale|estate sale|moving sale|rummage sale|tag sale|flea market|auction)\b/i.test(`${rawTitle} ${cleanBlock.slice(0, 300)}`);
+    const venueName = extractVenueFromBlock(cleanBlock, addr, allowFooterAddress, fromName);
+
+    const dedupeKey = `${rawTitle.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 32)}|${isoDate}|${addr.city.toLowerCase()}`;
+    if (seenKeys.has(dedupeKey)) return false;
+    seenKeys.add(dedupeKey);
+
+    const detailsSnippet = cleanBlock
+      .replace(/View (this email )?in your browser\s*\([^)]+\)/gi, "")
+      .replace(/https?:\/\/\S+/g, "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 500);
+
+    results.push({
+      title: rawTitle.slice(0, 180),
+      eventDate: isoDate,
+      startTime, // Truth only: null if unstated (Owner Option A)
+      venue: venueName,
+      venueAddress: addr.full,
+      city: addr.city,
+      region: addr.state,
+      country: "US",
+      details: detailsSnippet || null,
+      officialInfoUrl: blockUrl || fallbackOfficialUrl,
+      category: inferCategory(`${rawTitle} ${detailsSnippet}`, isSale),
+      kind: isSale ? "sale" : "event"
+    });
+    return true;
+  };
+
+  // --- PASS 1: Multi-event HTML block segmentation ---
+  if (html && html.length >= 100) {
+    try {
+      const $ = cheerio.load(html);
+      $("style, script, head, noscript").remove();
+      // Collect candidate event containers (prefer tightest leaf-most blocks that carry both date + address)
+      const containers = $("tr, li, article, section, td, div").toArray();
+      const blocks: Array<{ el: any; text: string; lines: string[]; url: string | null }> = [];
+      for (const el of containers) {
+        const $el = $(el);
+        // Skip wrapper containers that have child containers with multiple dates
+        const rawT = $el.text().replace(/\u00a0/g, " ").trim();
+        if (rawT.length < 35 || rawT.length > 1500) continue;
+        if (/\b(unsubscribe|update profile|constant contact data notice)\b/i.test(rawT)) continue;
+        // Require a date AND either an explicit street address or a city-matched street address
+        const hasDate = !!extractDateAndTimeFromText(rawT, internalDate).isoDate;
+        if (!hasDate) continue;
+        const hasAddr = !!(extractStreetAddressFromText(rawT) || extractCityMatchedStreetAddress(rawT, cityRegionMap) || footerAddress);
+        if (!hasAddr) continue;
+        // Skip if a nested child element already has both date + address (prefer tightest card)
+        const hasTighterChild = $el.find("tr, li, article, section, td, div").toArray().some((child) => {
+          const ct = $(child).text().replace(/\u00a0/g, " ").trim();
+          if (ct.length < 35 || ct.length >= rawT.length - 10) return false;
+          return !!extractDateAndTimeFromText(ct, internalDate).isoDate &&
+            !!(extractStreetAddressFromText(ct) || extractCityMatchedStreetAddress(ct, cityRegionMap) || footerAddress);
+        });
+        if (hasTighterChild) continue;
+
+        const headingLines: string[] = [];
+        $el.find("h1, h2, h3, h4, strong, b").each((_, h) => {
+          const ht = $(h).text().replace(/\s+/g, " ").trim();
+          if (ht.length >= 4 && ht.length <= 130) headingLines.push(ht);
+        });
+        // Also check immediately preceding heading sibling if the card itself lacks a heading
+        const prevHeading = $el.prev("h1, h2, h3, h4").text().replace(/\s+/g, " ").trim();
+        if (prevHeading.length >= 4 && prevHeading.length <= 130) headingLines.unshift(prevHeading);
+
+        const textLines = rawT.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        let blockUrl: string | null = null;
+        $el.find("a[href]").each((_, a) => {
+          if (blockUrl) return;
+          const cleaned = cleanDestinationUrl($(a).attr("href") || "");
+          if (cleaned) blockUrl = cleaned;
+        });
+
+        blocks.push({ el, text: rawT, lines: [...headingLines, ...textLines], url: blockUrl });
+      }
+
+      for (const b of blocks) {
+        tryPushBlock(b.text, b.lines, b.url, false);
+      }
+    } catch { /* fallback to plain-text segmentation */ }
   }
-  if (!title || title.length < 4 || genericSubjectRe.test(title)) return [];
 
-  // Skip obvious online/virtual-only events or non-event internal notices / tourism digests
-  if (/\b(webinar|zoom meeting|virtual only|online only|online(\s+\w+){0,2}\s+auction|ships!|ministry budget|budget meeting|annual budget|a season of )\b/i.test(`${title} ${bodyOnly.slice(0, 500)}`)) {
-    return [];
+  // --- PASS 2: Multi-event plain-text / emoji-marker segmentation ---
+  // Splits newsletters separated by blank lines, dividers, or "📅" date pins
+  const textSections = bodyRaw
+    .split(/\r?\n\s*(?:[-–—_=*]{3,}\s*\r?\n|\r?\n)+/)
+    .map(s => s.trim())
+    .filter(s => s.length >= 35);
+
+  for (let i = 0; i < textSections.length; i++) {
+    const sec = textSections[i];
+    // If a section is a short heading followed by a date/address section, combine them
+    const secLines = sec.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    const hasDate = !!extractDateAndTimeFromText(sec, internalDate).isoDate;
+    const hasAddr = !!(extractStreetAddressFromText(sec) || extractCityMatchedStreetAddress(sec, cityRegionMap) || footerAddress);
+
+    if (hasDate && hasAddr) {
+      const prevShort = i > 0 && textSections[i - 1].length <= 140 ? textSections[i - 1].split(/\r?\n/).map(l => l.trim()).filter(Boolean) : [];
+      tryPushBlock(sec, [...secLines, ...prevShort], null, false);
+    } else if (hasDate && !hasAddr && i + 1 < textSections.length) {
+      // Check if address is on the immediately following paragraph
+      const combined = `${sec}\n${textSections[i + 1]}`;
+      if (combined.length <= 1200 && (extractStreetAddressFromText(combined) || extractCityMatchedStreetAddress(combined, cityRegionMap))) {
+        const prevShort = i > 0 && textSections[i - 1].length <= 140 ? textSections[i - 1].split(/\r?\n/).map(l => l.trim()).filter(Boolean) : [];
+        tryPushBlock(combined, [...secLines, ...prevShort], null, false);
+      }
+    }
   }
 
-  const venueName = (allowFooterAddress && fromName && fromName.length >= 3)
-    ? fromName.replace(/^["']|["']$/g, "").trim()
-    : chosenAddress.street;
+  // --- PASS 3: Single-event fallback (single-venue orgs, personal submissions, flyer emails) ---
+  if (results.length === 0) {
+    const chosenAddress =
+      extractStreetAddressFromText(bodyOnly) ||
+      extractCityMatchedStreetAddress(bodyOnly, cityRegionMap) ||
+      footerAddress;
+    if (!chosenAddress) return [];
 
-  const detailsSnippet = bodyOnly
-    .replace(/View (this email )?in your browser\s*\([^)]+\)/gi, "")
-    .replace(/https?:\/\/\S+/g, "")
-    .replace(/\s+/g, " ")
-    .trim()
-    .slice(0, 500);
+    const { isoDate, startTime } = extractDateAndTimeFromText(`${subject} ${bodyOnly.slice(0, 2000)}`, internalDate);
+    if (!isoDate || isoDate < todayIso) return [];
 
-  return [{
-    title: title.slice(0, 180),
-    eventDate: isoDate,
-    startTime: isSale ? startTime : startTime, // Truth only: null if unstated
-    venue: venueName,
-    venueAddress: chosenAddress.full,
-    city: chosenAddress.city,
-    region: chosenAddress.state,
-    country: "US",
-    details: detailsSnippet || null,
-    officialInfoUrl: fallbackOfficialUrl,
-    category: inferCategory(`${title} ${detailsSnippet}`, isSale),
-    kind: isSale ? "sale" : "event"
-  }];
+    let title = subject.replace(/^(?:Fwd:\s*|Re:\s*)+/i, "").trim();
+    if (genericSubjectRe.test(title) && html) {
+      const $ = cheerio.load(html);
+      const heading = $("h1, h2, h3").first().text().replace(/\s+/g, " ").trim();
+      if (heading.length >= 6 && heading.length <= 120) title = heading;
+    }
+    if (!title || title.length < 4 || genericSubjectRe.test(title)) return [];
+    if (isNonEventTitle(title)) return [];
+    if (NON_EVENT_NEWSLETTER_RE.test(`${title} ${bodyOnly.slice(0, 500)}`)) return [];
+
+    const isSale = !!forceSaleCheck || /\b(yard sale|garage sale|estate sale|moving sale|rummage sale|tag sale|flea market|auction)\b/i.test(`${subject} ${bodyOnly.slice(0, 400)}`);
+    const venueName = extractVenueFromBlock(bodyOnly, chosenAddress, allowFooterAddress, fromName);
+    const detailsSnippet = bodyOnly
+      .replace(/View (this email )?in your browser\s*\([^)]+\)/gi, "")
+      .replace(/https?:\/\/\S+/g, "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 500);
+
+    results.push({
+      title: title.slice(0, 180),
+      eventDate: isoDate,
+      startTime,
+      venue: venueName,
+      venueAddress: chosenAddress.full,
+      city: chosenAddress.city,
+      region: chosenAddress.state,
+      country: "US",
+      details: detailsSnippet || null,
+      officialInfoUrl: fallbackOfficialUrl,
+      category: inferCategory(`${title} ${detailsSnippet}`, isSale),
+      kind: isSale ? "sale" : "event"
+    });
+  }
+
+  return results;
 }

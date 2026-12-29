@@ -634,7 +634,7 @@ async function parseOnePage(
       use("adapter_civicplus", r.events);
     } catch (err: any) { console.error(`[CIVICPLUS_CRAWL_ERROR] ${err.message}`); }
   }
-  if (!events.length && network && opts.firstPage) {
+  if (!events.length && network) {
     const gcalIds = extractGoogleCalendarIds(url, body);
     if (gcalIds.length) {
       try {

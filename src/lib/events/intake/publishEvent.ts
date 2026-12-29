@@ -17,7 +17,7 @@ import { areEventsDuplicates } from "@/lib/events/dedup";
 import { resolveLocation, type LocationHints, type VerifiedLocation } from "@/lib/events/location/resolveLocation";
 import { distanceKm, isRealCoordinate, normalizeGeoText } from "@/lib/events/location/geoReference";
 import { canonicalUrl } from "@/lib/events/crawl/discover";
-import { formatTimeFromDate } from "@/lib/events/crawl/helpers";
+import { formatTimeFromDate, isNonEventTitle } from "@/lib/events/crawl/helpers";
 import { resolveTourCategoryOverride } from "@/lib/events/tourClassifier";
 import { resolveLibraryCategoryOverride } from "@/lib/events/libraryClassifier";
 
@@ -188,6 +188,7 @@ async function evaluateAndWrite(sub: EventSubmission): Promise<IntakeResult> {
   // --- hard rejects (any origin) ---
   const tp = titleProblem(title, venue);
   if (tp && tp !== "title_is_venue") return { outcome: "rejected", reasons: [tp] };
+  if (isNonEventTitle(title)) return { outcome: "rejected", reasons: ["non_event_or_private_notice"] };
   if (ONLINE_RE.test(fullText) || /^(online|virtual|zoom)$/i.test(venue)) return { outcome: "rejected", reasons: ["online_or_virtual"] };
   if (ADULT_RE.test(fullText)) return { outcome: "rejected", reasons: ["adult_content"] };
   const isoDate = eventIsoDate(sub.eventDate);

@@ -47,7 +47,9 @@ const GENERAL_NEWS_DOMAINS = [
   "hickoryrecord.com",
   "postandcourier.com",
   "jointheflyover.com",
-  "flyovernorthcarolina.com"
+  "flyovernorthcarolina.com",
+  "lkninsider.com",
+  "lknscoop.com"
 ];
 
 const KNOWN_NEWSLETTER_DOMAINS = [
@@ -58,7 +60,7 @@ const KNOWN_NEWSLETTER_DOMAINS = [
   "govdelivery.com",
   "mshpa.org",
   "greaterstatesvillechamber",
-  "lknscoop.com",
+  "iredellnc.com",
   "richmondregiontourism",
   "johnstoncountync.org",
   "wixemails.com",

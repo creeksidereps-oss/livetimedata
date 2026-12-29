@@ -992,40 +992,106 @@ export async function civicPlusLibraryEvents(cfg: {
 }
 
 // ---------------------------------------------------------------------------
-// 4. Google Calendar Embed Adapter (`google_calendar_embed`)
+// 4. Universal Google Calendar Embed & Public iCal Discovery (`google_calendar_embed`)
+//    Works globally on ANY venue, brewery, bar, food truck, church, school,
+//    downtown association, or library page that embeds or links a public Google Calendar.
 // ---------------------------------------------------------------------------
 
-/** Decode public Google Calendar IDs from embed URLs or iframe HTML (skipping holiday/contact calendars). */
-export function extractGoogleCalendarIds(url: string, html?: string): string[] {
-  const urls: string[] = [];
-  if (/calendar\.google\.com\/calendar\/embed/i.test(url)) urls.push(url);
-  if (html) {
-    for (const m of html.matchAll(/https?:\/\/calendar\.google\.com\/calendar\/embed\?[^"'\s<>]+/gi)) {
-      urls.push(m[0].replace(/&amp;/g, "&").replace(/&#038;/g, "&"));
+function decodeGoogleCalendarParam(raw: string): string | null {
+  let decoded = raw.trim();
+  if (!decoded) return null;
+  try { decoded = decodeURIComponent(decoded).trim(); } catch { /* keep as-is */ }
+  // Google Calendar embed `src=` / `cid=` is often URL-safe base64 without padding (unless it already contains `@`)
+  if (decoded && !decoded.includes("@")) {
+    try {
+      const b64 = decoded.replace(/-/g, "+").replace(/_/g, "/");
+      const pad = b64.length % 4 ? "=".repeat(4 - (b64.length % 4)) : "";
+      const candidate = Buffer.from(b64 + pad, "base64").toString("utf8").trim();
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(candidate)) decoded = candidate;
+    } catch { /* keep as-is */ }
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(decoded)) return null;
+  if (/(?:holiday|contacts)@group\.v\.calendar\.google\.com$/i.test(decoded)) return null;
+  return decoded;
+}
+
+function unescapeEmbedHtml(html: string): string {
+  // Decode JSON-escaped slashes/ampersands, HTML entities, and iframe srcdoc payloads
+  let out = html
+    .replace(/\\u0026/gi, "&")
+    .replace(/\\\//g, "/")
+    .replace(/&amp;/gi, "&")
+    .replace(/&#0*38;|&#x0*26;/gi, "&");
+  const srcdocs: string[] = [];
+  for (const m of out.matchAll(/srcdoc=(?:"([^"]*)"|'([^']*)')/gi)) {
+    const raw = m[1] ?? m[2] ?? "";
+    if (/calendar\.google\.com|google\.com\/calendar/i.test(raw)) {
+      srcdocs.push(
+        raw
+          .replace(/&lt;/gi, "<")
+          .replace(/&gt;/gi, ">")
+          .replace(/&quot;/gi, '"')
+          .replace(/&#x27;|&#0*39;|&apos;/gi, "'")
+          .replace(/&amp;/gi, "&")
+      );
     }
   }
+  return srcdocs.length ? `${srcdocs.join("\n")}\n${out}` : out;
+}
+
+/**
+ * Discover all public Google Calendar IDs from ANY embed iframe, legacy google.com/calendar/embed URL,
+ * share link (?cid=...), direct public .ics link, JSON-escaped script config, or iframe srcdoc.
+ */
+export function extractGoogleCalendarIds(url: string, html?: string): string[] {
+  const urls: string[] = [];
   const ids = new Set<string>();
+
+  const pushCandidateUrl = (raw: string) => {
+    const cleaned = raw.trim().replace(/^\/\//, "https://");
+    if (/^https?:\/\//i.test(cleaned)) urls.push(cleaned);
+  };
+
+  if (/(?:calendar\.google\.com\/calendar|google\.com\/calendar)\/(?:(?:[bu]\/\d+\/)?(?:embed|r|ical)|\?)/i.test(url)) {
+    pushCandidateUrl(url);
+  }
+
+  if (html) {
+    const scan = unescapeEmbedHtml(html);
+    // 1. Standard & legacy embed iframes, /b/0/embed, /u/0/embed, and /r?cid= share links
+    for (const m of scan.matchAll(/(?:https?:)?\/\/(?:calendar\.google\.com|(?:www\.)?google\.com)\/calendar\/(?:[bu]\/\d+\/)?(?:embed|r)?\?[^"'\s<>\\]+/gi)) {
+      pushCandidateUrl(m[0]);
+    }
+    // 2. Direct public iCal feed URLs embedded or linked in HTML/scripts
+    for (const m of scan.matchAll(/(?:https?:)?\/\/calendar\.google\.com\/calendar\/ical\/([^/"'\s<>\\]+)\/public\/(?:basic|full)\.ics/gi)) {
+      const id = decodeGoogleCalendarParam(m[1]);
+      if (id) ids.add(id);
+    }
+  }
+
   for (const raw of urls) {
+    // Direct .ics URL passed as `url`
+    const icsMatch = raw.match(/calendar\.google\.com\/calendar\/ical\/([^/?#]+)\/public\/(?:basic|full)\.ics/i);
+    if (icsMatch) {
+      const id = decodeGoogleCalendarParam(icsMatch[1]);
+      if (id) ids.add(id);
+      continue;
+    }
     try {
       const u = new URL(raw);
-      for (const s of u.searchParams.getAll("src")) {
-        let decoded = s.trim();
-        // Google Calendar embed `src=` is often URL-safe base64 without padding (unless it already contains `@`)
-        if (decoded && !decoded.includes("@")) {
-          try {
-            const b64 = decoded.replace(/-/g, "+").replace(/_/g, "/");
-            const candidate = Buffer.from(b64, "base64").toString("utf8").trim();
-            if (candidate.includes("@")) decoded = candidate;
-          } catch { /* keep as-is */ }
-        }
-        if (!decoded.includes("@")) continue;
-        if (/holiday@group\.v\.calendar\.google\.com|contacts@group\.v\.calendar\.google\.com/i.test(decoded)) continue;
-        ids.add(decoded);
+      for (const s of [...u.searchParams.getAll("src"), ...u.searchParams.getAll("cid")]) {
+        const id = decodeGoogleCalendarParam(s);
+        if (id) ids.add(id);
       }
     } catch { /* ignore */ }
   }
+
   return [...ids];
 }
+
+const LIBRARY_HOST_HINT_RE = /\b(lib(rary|cal|net|guides)?|public\s+library|county\s+library|bibliothe[ck]|biblioth[èe]que|bücherei)\b/i;
+const FOOD_TRUCK_CAL_RE = /\b(food\s*trucks?|food\s*schedule|food\s*calendar|food\s*vendors?|mobile\s*food|street\s*food|truck\s*schedule|truck\s*locations?|find\s+our\s+truck|\blknb\s*food\b)\b/i;
+const LIVE_MUSIC_CAL_RE = /\b(live\s*music|bands?|concerts?|music\s*schedule|music\s*calendar|live\s*entertainment)\b/i;
 
 export async function googleCalendarEmbedEvents(cfg: {
   url: string;
@@ -1049,7 +1115,23 @@ export async function googleCalendarEmbedEvents(cfg: {
     return res;
   }
 
-  const branches = cfg.branches?.length ? cfg.branches : extractBranchAddressesFromHtml(pageHtml);
+  const pageTitle = cleanStr((pageHtml.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || "");
+  const ogSiteName = cleanStr(
+    (pageHtml.match(/<meta[^>]+property=["']og:site_name["'][^>]+content=["']([^"']+)["']/i) ||
+     pageHtml.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:site_name["']/i) ||
+     [])[1] || ""
+  );
+  const hostVenueName = ogSiteName || cleanStr(pageTitle.split(/\s*[\|\-–—:]\s*/).pop() || pageTitle);
+  const isLibraryHost = LIBRARY_HOST_HINT_RE.test(`${cfg.url} ${pageTitle}`);
+  const isMobileVendorSite = /\b(find-our-truck|food-truck|foodtruck|mobile\s+catering|truck\s+schedule|where\s+to\s+find\s+us)\b/i.test(`${cfg.url} ${pageTitle}`);
+  // Library sites use multi-branch matching; single-venue non-library sites (breweries, bars, churches, theaters)
+  // use their own page-stated address + real hostVenueName (never "<City> Library" and never on roving food truck sites).
+  const rawHtmlAddrs = pageHtml ? extractBranchAddressesFromHtml(pageHtml) : [];
+  const branches: LibraryBranchAddress[] = isLibraryHost
+    ? (cfg.branches?.length ? cfg.branches : rawHtmlAddrs)
+    : (!isMobileVendorSite && rawHtmlAddrs.length === 1 && hostVenueName
+        ? [{ ...rawHtmlAddrs[0], name: hostVenueName }]
+        : []);
   const seen = new Set<string>();
 
   for (const calId of ids) {
@@ -1066,9 +1148,24 @@ export async function googleCalendarEmbedEvents(cfg: {
     const ics = await r.text();
     if (!/BEGIN:VCALENDAR/i.test(ics)) continue;
 
+    // Read calendar-level metadata (e.g. X-WR-CALNAME: "LKNB Food" or "Live Music")
+    const calName = cleanStr((ics.match(/^X-WR-CALNAME(?:;[^:]*)?:(.*)$/im) || [])[1] || "");
+    const calDesc = cleanStr((ics.match(/^X-WR-CALDESC(?:;[^:]*)?:(.*)$/im) || [])[1] || "");
+    const calMeta = `${calName} ${calDesc}`;
+    const isFoodTruckCal = !isLibraryHost && (FOOD_TRUCK_CAL_RE.test(calMeta) || /\b(find-our-truck|food-truck|foodtruck)\b/i.test(cfg.url));
+    const isLiveMusicCal = !isLibraryHost && !isFoodTruckCal && LIVE_MUSIC_CAL_RE.test(calMeta);
+
     const parsed = parseICalEvents(ics, icsUrl);
     for (const ev of parsed) {
-      if (LIBRARY_ADMIN_NOISE_RE.test(ev.title)) continue;
+      if (isNonEventTitle(ev.title)) continue;
+      if (isLibraryHost && LIBRARY_ADMIN_NOISE_RE.test(ev.title)) continue;
+      if (isOnlineOrVirtualEvent(ev.title, ev.details, ev.venue, ev.officialInfoUrl)) continue;
+
+      // Prefer the host webpage as officialInfoUrl instead of downloading raw basic.ics
+      if (!ev.officialInfoUrl || /\/basic\.ics(?:$|\?)/i.test(ev.officialInfoUrl)) {
+        ev.officialInfoUrl = !/calendar\.google\.com\/calendar\/ical\//i.test(cfg.url) ? cfg.url : icsUrl;
+      }
+
       if (!ev.address && !ev.city && branches.length) {
         const matched = matchLibraryBranch(ev.venue, branches, ev.details);
         if (matched) {
@@ -1080,10 +1177,21 @@ export async function googleCalendarEmbedEvents(cfg: {
           if (!ev.venue) ev.venue = matched.name;
         }
       }
+
       const key = `${ev.title}|${ev.eventDate}|${ev.startTime}|${ev.venue}`;
       if (seen.has(key)) continue;
       seen.add(key);
-      ev.category = categorizeLibraryEvent(ev.title, ev.details, ev.category);
+
+      if (isLibraryHost) {
+        ev.category = categorizeLibraryEvent(ev.title, ev.details, ev.category);
+      } else if (isFoodTruckCal) {
+        ev.category = "Food Trucks";
+      } else if (isLiveMusicCal && !/\b(trivia|bingo|karaoke|yoga|run\s+club|comedy|wrestling|market|paint|craft)\b/i.test(ev.title)) {
+        ev.category = "Concerts & Live Music";
+      } else {
+        ev.category = categorizeEvent(ev.title, `${calName} ${ev.details}`, ev.venue);
+      }
+
       ev.strategy = "adapter_google_calendar";
       res.events.push(ev);
     }
